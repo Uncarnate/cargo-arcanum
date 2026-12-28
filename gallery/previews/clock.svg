@@ -93,8 +93,59 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-</metadata></g><g id="sector0"><path d="M0.000 -454.000L0.000 -463.000" stroke="#f9e2af" stroke-width="0.850"/>
-<circle cx="20.021" cy="-458.563" r="1.000" fill="#cdd6f4"/>
+</metadata></g><g id="sector0"><g class="public">
+<path d="M4.111 -452.981A453.000 453.000 0 0 1 394.349 222.930" stroke="#cdd6f4" stroke-width="0.850"/>
+<path d="M4.220 -464.981A465.000 465.000 0 0 1 404.795 228.836" stroke="#f9e2af" stroke-width="1.650"/>
+<path d="M4.120 -453.981L4.220 -464.981" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="24.009" cy="-458.372" r="1.000" fill="#cdd6f4"/>
+<path d="M43.330 -451.928L44.380 -462.877" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="63.523" cy="-454.583" r="1.000" fill="#cdd6f4"/>
+<path d="M82.215 -446.494L84.207 -457.312" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="102.563" cy="-447.395" r="1.000" fill="#cdd6f4"/>
+<path d="M120.486 -437.720L123.405 -448.326" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="140.835" cy="-436.860" r="1.000" fill="#cdd6f4"/>
+<path d="M157.856 -425.673L161.680 -435.987" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="178.054" cy="-423.058" r="1.000" fill="#cdd6f4"/>
+<path d="M194.044 -410.442L198.746 -420.387" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="213.942" cy="-406.091" r="1.000" fill="#cdd6f4"/>
+<path d="M228.782 -392.141L234.325 -401.643" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="248.229" cy="-386.087" r="1.000" fill="#cdd6f4"/>
+<path d="M261.808 -370.908L268.152 -379.894" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="280.659" cy="-363.196" r="1.000" fill="#cdd6f4"/>
+<path d="M292.876 -346.900L299.972 -355.305" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="310.991" cy="-337.588" r="1.000" fill="#cdd6f4"/>
+<path d="M321.754 -320.297L329.550 -328.058" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="338.996" cy="-309.455" r="1.000" fill="#cdd6f4"/>
+<path d="M348.225 -291.299L356.662 -298.357" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="364.466" cy="-279.008" r="1.000" fill="#cdd6f4"/>
+<path d="M372.092 -260.122L381.107 -266.425" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="387.210" cy="-246.474" r="1.000" fill="#cdd6f4"/>
+<path d="M393.176 -227.000L402.702 -232.500" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="407.058" cy="-212.097" r="1.000" fill="#cdd6f4"/>
+<path d="M411.319 -192.180L421.284 -196.836" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="423.861" cy="-176.133" r="1.000" fill="#cdd6f4"/>
+<path d="M426.385 -155.922L436.716 -159.700" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="437.494" cy="-138.851" r="1.000" fill="#cdd6f4"/>
+<path d="M438.263 -118.499L448.881 -121.370" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="447.855" cy="-100.532" r="1.000" fill="#cdd6f4"/>
+<path d="M446.862 -80.189L457.689 -82.131" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="454.867" cy="-61.460" r="1.000" fill="#cdd6f4"/>
+<path d="M452.120 -41.279L463.074 -42.279" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="458.476" cy="-21.929" r="1.000" fill="#cdd6f4"/>
+<path d="M453.995 -2.060L464.995 -2.110" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="458.656" cy="17.767" r="1.000" fill="#cdd6f4"/>
+<path d="M452.476 37.174L463.439 38.074" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="455.406" cy="57.329" r="1.000" fill="#cdd6f4"/>
+<path d="M447.572 76.130L458.416 77.974" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="448.749" cy="96.463" r="1.000" fill="#cdd6f4"/>
+<path d="M439.320 114.516L449.964 117.291" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="438.736" cy="134.875" r="1.000" fill="#cdd6f4"/>
+<path d="M427.783 152.046L438.147 155.730" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="425.442" cy="172.279" r="1.000" fill="#cdd6f4"/>
+<path d="M413.046 188.439L423.053 193.005" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="408.966" cy="208.394" r="1.000" fill="#cdd6f4"/>
+<path d="M395.219 223.422L404.795 228.836" stroke="#f9e2af" stroke-width="0.900"/>
+</g>
 </g>
 <g id="sector1"><path d="M0.000 -476.000L3.000 -461.000 0.000 -446.000 -3.000 -461.000Z" fill="#f9e2af"/>
 </g>
@@ -207,8 +258,155 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 <circle cx="26.870" cy="-26.870" r="1.000" fill="#f9e2af"/>
 </g>
-<g id="sector8"><path d="M0.000 -454.000L0.000 -463.000" stroke="#f9e2af" stroke-width="0.850"/>
-<circle cx="20.021" cy="-458.563" r="1.000" fill="#cdd6f4"/>
+<g id="sector8"><g class="public">
+<path d="M4.111 -452.981A453.000 453.000 0 1 1 -4.111 -452.981" stroke="#cdd6f4" stroke-width="0.850"/>
+<path d="M4.220 -464.981A465.000 465.000 0 1 1 -4.220 -464.981" stroke="#f9e2af" stroke-width="1.650"/>
+<path d="M4.120 -453.981L4.220 -464.981" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="24.124" cy="-458.366" r="1.000" fill="#cdd6f4"/>
+<path d="M43.558 -451.906L44.613 -462.855" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="63.867" cy="-454.535" r="1.000" fill="#cdd6f4"/>
+<path d="M82.666 -446.411L84.669 -457.227" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="103.127" cy="-447.265" r="1.000" fill="#cdd6f4"/>
+<path d="M121.148 -437.538L124.083 -448.139" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="141.606" cy="-436.611" r="1.000" fill="#cdd6f4"/>
+<path d="M158.714 -425.354L162.559 -435.660" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="179.014" cy="-422.652" r="1.000" fill="#cdd6f4"/>
+<path d="M195.078 -409.952L199.805 -419.884" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="215.067" cy="-405.496" r="1.000" fill="#cdd6f4"/>
+<path d="M229.967 -391.447L235.539 -400.932" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="249.493" cy="-385.272" r="1.000" fill="#cdd6f4"/>
+<path d="M263.116 -369.981L269.491 -378.946" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="282.031" cy="-362.132" r="1.000" fill="#cdd6f4"/>
+<path d="M294.273 -345.716L301.403 -354.092" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="312.435" cy="-336.252" r="1.000" fill="#cdd6f4"/>
+<path d="M323.204 -318.834L331.035 -326.559" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="340.474" cy="-307.828" r="1.000" fill="#cdd6f4"/>
+<path d="M349.690 -289.540L358.162 -296.555" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="365.938" cy="-277.075" r="1.000" fill="#cdd6f4"/>
+<path d="M373.529 -258.055L382.579 -264.307" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="388.633" cy="-244.225" r="1.000" fill="#cdd6f4"/>
+<path d="M394.542 -224.617L404.101 -230.059" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="408.386" cy="-209.527" r="1.000" fill="#cdd6f4"/>
+<path d="M412.569 -189.480L422.566 -194.071" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="425.050" cy="-173.243" r="1.000" fill="#cdd6f4"/>
+<path d="M427.475 -152.909L437.832 -156.613" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="438.498" cy="-135.649" r="1.000" fill="#cdd6f4"/>
+<path d="M439.146 -115.181L449.786 -117.971" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="448.627" cy="-97.029" r="1.000" fill="#cdd6f4"/>
+<path d="M447.495 -76.581L458.337 -78.436" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="455.362" cy="-57.674" r="1.000" fill="#cdd6f4"/>
+<path d="M452.457 -37.402L463.419 -38.308" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="458.652" cy="-17.882" r="1.000" fill="#cdd6f4"/>
+<path d="M453.995 2.060L464.995 2.110" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="458.470" cy="22.044" r="1.000" fill="#cdd6f4"/>
+<path d="M452.099 41.507L463.053 42.512" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="454.820" cy="61.804" r="1.000" fill="#cdd6f4"/>
+<path d="M446.781 80.639L457.606 82.593" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="447.728" cy="101.096" r="1.000" fill="#cdd6f4"/>
+<path d="M438.083 119.161L448.697 122.048" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="437.249" cy="139.623" r="1.000" fill="#cdd6f4"/>
+<path d="M426.070 156.782L436.393 160.581" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="423.460" cy="177.094" r="1.000" fill="#cdd6f4"/>
+<path d="M410.833 193.216L420.787 197.898" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="406.468" cy="213.225" r="1.000" fill="#cdd6f4"/>
+<path d="M392.487 228.188L401.997 233.717" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="386.400" cy="247.742" r="1.000" fill="#cdd6f4"/>
+<path d="M371.171 261.434L380.165 267.768" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="363.408" cy="280.384" r="1.000" fill="#cdd6f4"/>
+<path d="M347.047 292.701L355.456 299.793" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="337.667" cy="310.906" r="1.000" fill="#cdd6f4"/>
+<path d="M320.297 321.754L328.058 329.550" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="309.370" cy="339.074" r="1.000" fill="#cdd6f4"/>
+<path d="M291.124 348.372L298.177 356.813" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="278.732" cy="364.677" r="1.000" fill="#cdd6f4"/>
+<path d="M259.747 372.354L266.040 381.376" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="245.986" cy="387.520" r="1.000" fill="#cdd6f4"/>
+<path d="M226.405 393.518L231.891 403.053" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="211.378" cy="407.431" r="1.000" fill="#cdd6f4"/>
+<path d="M191.350 411.705L195.986 421.680" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="175.171" cy="424.260" r="1.000" fill="#cdd6f4"/>
+<path d="M154.847 426.777L158.599 437.117" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="137.638" cy="437.878" r="1.000" fill="#cdd6f4"/>
+<path d="M117.172 438.619L120.011 449.246" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="99.063" cy="448.182" r="1.000" fill="#cdd6f4"/>
+<path d="M78.611 447.142L80.515 457.976" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="59.739" cy="455.096" r="1.000" fill="#cdd6f4"/>
+<path d="M39.455 452.282L40.411 463.241" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="19.963" cy="458.566" r="1.000" fill="#cdd6f4"/>
+<path d="M0.000 454.000L0.000 465.000" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-19.963" cy="458.566" r="1.000" fill="#cdd6f4"/>
+<path d="M-39.455 452.282L-40.411 463.241" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-59.739" cy="455.096" r="1.000" fill="#cdd6f4"/>
+<path d="M-78.611 447.142L-80.515 457.976" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-99.063" cy="448.182" r="1.000" fill="#cdd6f4"/>
+<path d="M-117.172 438.619L-120.011 449.246" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-137.638" cy="437.878" r="1.000" fill="#cdd6f4"/>
+<path d="M-154.847 426.777L-158.599 437.117" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-175.171" cy="424.260" r="1.000" fill="#cdd6f4"/>
+<path d="M-191.350 411.705L-195.986 421.680" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-211.378" cy="407.431" r="1.000" fill="#cdd6f4"/>
+<path d="M-226.405 393.518L-231.891 403.053" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-245.986" cy="387.520" r="1.000" fill="#cdd6f4"/>
+<path d="M-259.747 372.354L-266.040 381.376" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-278.732" cy="364.677" r="1.000" fill="#cdd6f4"/>
+<path d="M-291.124 348.372L-298.177 356.813" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-309.370" cy="339.074" r="1.000" fill="#cdd6f4"/>
+<path d="M-320.297 321.754L-328.058 329.550" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-337.667" cy="310.906" r="1.000" fill="#cdd6f4"/>
+<path d="M-347.047 292.701L-355.456 299.793" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-363.408" cy="280.384" r="1.000" fill="#cdd6f4"/>
+<path d="M-371.171 261.434L-380.165 267.768" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-386.400" cy="247.742" r="1.000" fill="#cdd6f4"/>
+<path d="M-392.487 228.188L-401.997 233.717" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-406.468" cy="213.225" r="1.000" fill="#cdd6f4"/>
+<path d="M-410.833 193.216L-420.787 197.898" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-423.460" cy="177.094" r="1.000" fill="#cdd6f4"/>
+<path d="M-426.070 156.782L-436.393 160.581" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-437.249" cy="139.623" r="1.000" fill="#cdd6f4"/>
+<path d="M-438.083 119.161L-448.697 122.048" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-447.728" cy="101.096" r="1.000" fill="#cdd6f4"/>
+<path d="M-446.781 80.639L-457.606 82.593" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-454.820" cy="61.804" r="1.000" fill="#cdd6f4"/>
+<path d="M-452.099 41.507L-463.053 42.512" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-458.470" cy="22.044" r="1.000" fill="#cdd6f4"/>
+<path d="M-453.995 2.060L-464.995 2.110" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-458.652" cy="-17.882" r="1.000" fill="#cdd6f4"/>
+<path d="M-452.457 -37.402L-463.419 -38.308" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-455.362" cy="-57.674" r="1.000" fill="#cdd6f4"/>
+<path d="M-447.495 -76.581L-458.337 -78.436" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-448.627" cy="-97.029" r="1.000" fill="#cdd6f4"/>
+<path d="M-439.146 -115.181L-449.786 -117.971" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-438.498" cy="-135.649" r="1.000" fill="#cdd6f4"/>
+<path d="M-427.475 -152.909L-437.832 -156.613" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-425.050" cy="-173.243" r="1.000" fill="#cdd6f4"/>
+<path d="M-412.569 -189.480L-422.566 -194.071" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-408.386" cy="-209.527" r="1.000" fill="#cdd6f4"/>
+<path d="M-394.542 -224.617L-404.101 -230.059" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-388.633" cy="-244.225" r="1.000" fill="#cdd6f4"/>
+<path d="M-373.529 -258.055L-382.579 -264.307" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-365.938" cy="-277.075" r="1.000" fill="#cdd6f4"/>
+<path d="M-349.690 -289.540L-358.162 -296.555" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-340.474" cy="-307.828" r="1.000" fill="#cdd6f4"/>
+<path d="M-323.204 -318.834L-331.035 -326.559" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-312.435" cy="-336.252" r="1.000" fill="#cdd6f4"/>
+<path d="M-294.273 -345.716L-301.403 -354.092" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-282.031" cy="-362.132" r="1.000" fill="#cdd6f4"/>
+<path d="M-263.116 -369.981L-269.491 -378.946" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-249.493" cy="-385.272" r="1.000" fill="#cdd6f4"/>
+<path d="M-229.967 -391.447L-235.539 -400.932" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-215.067" cy="-405.496" r="1.000" fill="#cdd6f4"/>
+<path d="M-195.078 -409.952L-199.805 -419.884" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-179.014" cy="-422.652" r="1.000" fill="#cdd6f4"/>
+<path d="M-158.714 -425.354L-162.559 -435.660" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-141.606" cy="-436.611" r="1.000" fill="#cdd6f4"/>
+<path d="M-121.148 -437.538L-124.083 -448.139" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-103.127" cy="-447.265" r="1.000" fill="#cdd6f4"/>
+<path d="M-82.666 -446.411L-84.669 -457.227" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-63.867" cy="-454.535" r="1.000" fill="#cdd6f4"/>
+<path d="M-43.558 -451.906L-44.613 -462.855" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-24.124" cy="-458.366" r="1.000" fill="#cdd6f4"/>
+<path d="M-4.120 -453.981L-4.220 -464.981" stroke="#f9e2af" stroke-width="0.900"/>
+</g>
 </g>
 <g id="sector9"><path d="M0.000 -476.000L3.000 -461.000 0.000 -446.000 -3.000 -461.000Z" fill="#f9e2af"/>
 </g>
@@ -327,8 +525,155 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 <circle cx="26.870" cy="-26.870" r="1.000" fill="#f9e2af"/>
 </g>
-<g id="sector14"><path d="M0.000 -454.000L0.000 -463.000" stroke="#f9e2af" stroke-width="0.850"/>
-<circle cx="20.021" cy="-458.563" r="1.000" fill="#cdd6f4"/>
+<g id="sector14"><g class="public">
+<path d="M4.111 -452.981A453.000 453.000 0 1 1 -4.111 -452.981" stroke="#cdd6f4" stroke-width="0.850"/>
+<path d="M4.220 -464.981A465.000 465.000 0 1 1 -4.220 -464.981" stroke="#f9e2af" stroke-width="1.650"/>
+<path d="M4.120 -453.981L4.220 -464.981" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="24.124" cy="-458.366" r="1.000" fill="#cdd6f4"/>
+<path d="M43.558 -451.906L44.613 -462.855" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="63.867" cy="-454.535" r="1.000" fill="#cdd6f4"/>
+<path d="M82.666 -446.411L84.669 -457.227" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="103.127" cy="-447.265" r="1.000" fill="#cdd6f4"/>
+<path d="M121.148 -437.538L124.083 -448.139" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="141.606" cy="-436.611" r="1.000" fill="#cdd6f4"/>
+<path d="M158.714 -425.354L162.559 -435.660" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="179.014" cy="-422.652" r="1.000" fill="#cdd6f4"/>
+<path d="M195.078 -409.952L199.805 -419.884" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="215.067" cy="-405.496" r="1.000" fill="#cdd6f4"/>
+<path d="M229.967 -391.447L235.539 -400.932" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="249.493" cy="-385.272" r="1.000" fill="#cdd6f4"/>
+<path d="M263.116 -369.981L269.491 -378.946" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="282.031" cy="-362.132" r="1.000" fill="#cdd6f4"/>
+<path d="M294.273 -345.716L301.403 -354.092" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="312.435" cy="-336.252" r="1.000" fill="#cdd6f4"/>
+<path d="M323.204 -318.834L331.035 -326.559" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="340.474" cy="-307.828" r="1.000" fill="#cdd6f4"/>
+<path d="M349.690 -289.540L358.162 -296.555" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="365.938" cy="-277.075" r="1.000" fill="#cdd6f4"/>
+<path d="M373.529 -258.055L382.579 -264.307" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="388.633" cy="-244.225" r="1.000" fill="#cdd6f4"/>
+<path d="M394.542 -224.617L404.101 -230.059" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="408.386" cy="-209.527" r="1.000" fill="#cdd6f4"/>
+<path d="M412.569 -189.480L422.566 -194.071" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="425.050" cy="-173.243" r="1.000" fill="#cdd6f4"/>
+<path d="M427.475 -152.909L437.832 -156.613" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="438.498" cy="-135.649" r="1.000" fill="#cdd6f4"/>
+<path d="M439.146 -115.181L449.786 -117.971" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="448.627" cy="-97.029" r="1.000" fill="#cdd6f4"/>
+<path d="M447.495 -76.581L458.337 -78.436" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="455.362" cy="-57.674" r="1.000" fill="#cdd6f4"/>
+<path d="M452.457 -37.402L463.419 -38.308" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="458.652" cy="-17.882" r="1.000" fill="#cdd6f4"/>
+<path d="M453.995 2.060L464.995 2.110" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="458.470" cy="22.044" r="1.000" fill="#cdd6f4"/>
+<path d="M452.099 41.507L463.053 42.512" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="454.820" cy="61.804" r="1.000" fill="#cdd6f4"/>
+<path d="M446.781 80.639L457.606 82.593" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="447.728" cy="101.096" r="1.000" fill="#cdd6f4"/>
+<path d="M438.083 119.161L448.697 122.048" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="437.249" cy="139.623" r="1.000" fill="#cdd6f4"/>
+<path d="M426.070 156.782L436.393 160.581" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="423.460" cy="177.094" r="1.000" fill="#cdd6f4"/>
+<path d="M410.833 193.216L420.787 197.898" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="406.468" cy="213.225" r="1.000" fill="#cdd6f4"/>
+<path d="M392.487 228.188L401.997 233.717" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="386.400" cy="247.742" r="1.000" fill="#cdd6f4"/>
+<path d="M371.171 261.434L380.165 267.768" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="363.408" cy="280.384" r="1.000" fill="#cdd6f4"/>
+<path d="M347.047 292.701L355.456 299.793" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="337.667" cy="310.906" r="1.000" fill="#cdd6f4"/>
+<path d="M320.297 321.754L328.058 329.550" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="309.370" cy="339.074" r="1.000" fill="#cdd6f4"/>
+<path d="M291.124 348.372L298.177 356.813" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="278.732" cy="364.677" r="1.000" fill="#cdd6f4"/>
+<path d="M259.747 372.354L266.040 381.376" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="245.986" cy="387.520" r="1.000" fill="#cdd6f4"/>
+<path d="M226.405 393.518L231.891 403.053" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="211.378" cy="407.431" r="1.000" fill="#cdd6f4"/>
+<path d="M191.350 411.705L195.986 421.680" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="175.171" cy="424.260" r="1.000" fill="#cdd6f4"/>
+<path d="M154.847 426.777L158.599 437.117" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="137.638" cy="437.878" r="1.000" fill="#cdd6f4"/>
+<path d="M117.172 438.619L120.011 449.246" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="99.063" cy="448.182" r="1.000" fill="#cdd6f4"/>
+<path d="M78.611 447.142L80.515 457.976" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="59.739" cy="455.096" r="1.000" fill="#cdd6f4"/>
+<path d="M39.455 452.282L40.411 463.241" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="19.963" cy="458.566" r="1.000" fill="#cdd6f4"/>
+<path d="M0.000 454.000L0.000 465.000" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-19.963" cy="458.566" r="1.000" fill="#cdd6f4"/>
+<path d="M-39.455 452.282L-40.411 463.241" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-59.739" cy="455.096" r="1.000" fill="#cdd6f4"/>
+<path d="M-78.611 447.142L-80.515 457.976" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-99.063" cy="448.182" r="1.000" fill="#cdd6f4"/>
+<path d="M-117.172 438.619L-120.011 449.246" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-137.638" cy="437.878" r="1.000" fill="#cdd6f4"/>
+<path d="M-154.847 426.777L-158.599 437.117" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-175.171" cy="424.260" r="1.000" fill="#cdd6f4"/>
+<path d="M-191.350 411.705L-195.986 421.680" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-211.378" cy="407.431" r="1.000" fill="#cdd6f4"/>
+<path d="M-226.405 393.518L-231.891 403.053" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-245.986" cy="387.520" r="1.000" fill="#cdd6f4"/>
+<path d="M-259.747 372.354L-266.040 381.376" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-278.732" cy="364.677" r="1.000" fill="#cdd6f4"/>
+<path d="M-291.124 348.372L-298.177 356.813" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-309.370" cy="339.074" r="1.000" fill="#cdd6f4"/>
+<path d="M-320.297 321.754L-328.058 329.550" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-337.667" cy="310.906" r="1.000" fill="#cdd6f4"/>
+<path d="M-347.047 292.701L-355.456 299.793" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-363.408" cy="280.384" r="1.000" fill="#cdd6f4"/>
+<path d="M-371.171 261.434L-380.165 267.768" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-386.400" cy="247.742" r="1.000" fill="#cdd6f4"/>
+<path d="M-392.487 228.188L-401.997 233.717" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-406.468" cy="213.225" r="1.000" fill="#cdd6f4"/>
+<path d="M-410.833 193.216L-420.787 197.898" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-423.460" cy="177.094" r="1.000" fill="#cdd6f4"/>
+<path d="M-426.070 156.782L-436.393 160.581" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-437.249" cy="139.623" r="1.000" fill="#cdd6f4"/>
+<path d="M-438.083 119.161L-448.697 122.048" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-447.728" cy="101.096" r="1.000" fill="#cdd6f4"/>
+<path d="M-446.781 80.639L-457.606 82.593" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-454.820" cy="61.804" r="1.000" fill="#cdd6f4"/>
+<path d="M-452.099 41.507L-463.053 42.512" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-458.470" cy="22.044" r="1.000" fill="#cdd6f4"/>
+<path d="M-453.995 2.060L-464.995 2.110" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-458.652" cy="-17.882" r="1.000" fill="#cdd6f4"/>
+<path d="M-452.457 -37.402L-463.419 -38.308" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-455.362" cy="-57.674" r="1.000" fill="#cdd6f4"/>
+<path d="M-447.495 -76.581L-458.337 -78.436" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-448.627" cy="-97.029" r="1.000" fill="#cdd6f4"/>
+<path d="M-439.146 -115.181L-449.786 -117.971" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-438.498" cy="-135.649" r="1.000" fill="#cdd6f4"/>
+<path d="M-427.475 -152.909L-437.832 -156.613" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-425.050" cy="-173.243" r="1.000" fill="#cdd6f4"/>
+<path d="M-412.569 -189.480L-422.566 -194.071" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-408.386" cy="-209.527" r="1.000" fill="#cdd6f4"/>
+<path d="M-394.542 -224.617L-404.101 -230.059" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-388.633" cy="-244.225" r="1.000" fill="#cdd6f4"/>
+<path d="M-373.529 -258.055L-382.579 -264.307" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-365.938" cy="-277.075" r="1.000" fill="#cdd6f4"/>
+<path d="M-349.690 -289.540L-358.162 -296.555" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-340.474" cy="-307.828" r="1.000" fill="#cdd6f4"/>
+<path d="M-323.204 -318.834L-331.035 -326.559" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-312.435" cy="-336.252" r="1.000" fill="#cdd6f4"/>
+<path d="M-294.273 -345.716L-301.403 -354.092" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-282.031" cy="-362.132" r="1.000" fill="#cdd6f4"/>
+<path d="M-263.116 -369.981L-269.491 -378.946" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-249.493" cy="-385.272" r="1.000" fill="#cdd6f4"/>
+<path d="M-229.967 -391.447L-235.539 -400.932" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-215.067" cy="-405.496" r="1.000" fill="#cdd6f4"/>
+<path d="M-195.078 -409.952L-199.805 -419.884" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-179.014" cy="-422.652" r="1.000" fill="#cdd6f4"/>
+<path d="M-158.714 -425.354L-162.559 -435.660" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-141.606" cy="-436.611" r="1.000" fill="#cdd6f4"/>
+<path d="M-121.148 -437.538L-124.083 -448.139" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-103.127" cy="-447.265" r="1.000" fill="#cdd6f4"/>
+<path d="M-82.666 -446.411L-84.669 -457.227" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-63.867" cy="-454.535" r="1.000" fill="#cdd6f4"/>
+<path d="M-43.558 -451.906L-44.613 -462.855" stroke="#f9e2af" stroke-width="0.900"/>
+<circle cx="-24.124" cy="-458.366" r="1.000" fill="#cdd6f4"/>
+<path d="M-4.120 -453.981L-4.220 -464.981" stroke="#f9e2af" stroke-width="0.900"/>
+</g>
 </g>
 <g id="sector15"><path d="M0.000 -476.000L3.000 -461.000 0.000 -446.000 -3.000 -461.000Z" fill="#f9e2af"/>
 </g>
@@ -703,81 +1048,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="0.000" cy="0.000" r="86.000" stroke="#eba0ac" stroke-width="1.400"/>
 <g transform="translate(0.000 0.000) rotate(0.0000) scale(0.172000)">
 <g class="bezel">
-<circle cx="0.000" cy="0.000" r="453.000" stroke="#cdd6f4" stroke-width="0.800"/>
-<circle cx="0.000" cy="0.000" r="465.000" stroke="#f9e2af" stroke-width="1.250"/>
-<circle cx="0.000" cy="0.000" r="469.000" stroke="#9399b2" stroke-width="0.700"/>
-<use xlink:href="#sector0" transform="rotate(0.0000)"/>
-<use xlink:href="#sector0" transform="rotate(5.0000)"/>
-<use xlink:href="#sector0" transform="rotate(10.0000)"/>
-<use xlink:href="#sector0" transform="rotate(15.0000)"/>
-<use xlink:href="#sector0" transform="rotate(20.0000)"/>
-<use xlink:href="#sector0" transform="rotate(25.0000)"/>
-<use xlink:href="#sector0" transform="rotate(30.0000)"/>
-<use xlink:href="#sector0" transform="rotate(35.0000)"/>
-<use xlink:href="#sector0" transform="rotate(40.0000)"/>
-<use xlink:href="#sector0" transform="rotate(45.0000)"/>
-<use xlink:href="#sector0" transform="rotate(50.0000)"/>
-<use xlink:href="#sector0" transform="rotate(55.0000)"/>
-<use xlink:href="#sector0" transform="rotate(60.0000)"/>
-<use xlink:href="#sector0" transform="rotate(65.0000)"/>
-<use xlink:href="#sector0" transform="rotate(70.0000)"/>
-<use xlink:href="#sector0" transform="rotate(75.0000)"/>
-<use xlink:href="#sector0" transform="rotate(80.0000)"/>
-<use xlink:href="#sector0" transform="rotate(85.0000)"/>
-<use xlink:href="#sector0" transform="rotate(90.0000)"/>
-<use xlink:href="#sector0" transform="rotate(95.0000)"/>
-<use xlink:href="#sector0" transform="rotate(100.0000)"/>
-<use xlink:href="#sector0" transform="rotate(105.0000)"/>
-<use xlink:href="#sector0" transform="rotate(110.0000)"/>
-<use xlink:href="#sector0" transform="rotate(115.0000)"/>
 <use xlink:href="#sector0" transform="rotate(120.0000)"/>
-<use xlink:href="#sector0" transform="rotate(125.0000)"/>
-<use xlink:href="#sector0" transform="rotate(130.0000)"/>
-<use xlink:href="#sector0" transform="rotate(135.0000)"/>
-<use xlink:href="#sector0" transform="rotate(140.0000)"/>
-<use xlink:href="#sector0" transform="rotate(145.0000)"/>
-<use xlink:href="#sector0" transform="rotate(150.0000)"/>
-<use xlink:href="#sector0" transform="rotate(155.0000)"/>
-<use xlink:href="#sector0" transform="rotate(160.0000)"/>
-<use xlink:href="#sector0" transform="rotate(165.0000)"/>
-<use xlink:href="#sector0" transform="rotate(170.0000)"/>
-<use xlink:href="#sector0" transform="rotate(175.0000)"/>
-<use xlink:href="#sector0" transform="rotate(180.0000)"/>
-<use xlink:href="#sector0" transform="rotate(185.0000)"/>
-<use xlink:href="#sector0" transform="rotate(190.0000)"/>
-<use xlink:href="#sector0" transform="rotate(195.0000)"/>
-<use xlink:href="#sector0" transform="rotate(200.0000)"/>
-<use xlink:href="#sector0" transform="rotate(205.0000)"/>
-<use xlink:href="#sector0" transform="rotate(210.0000)"/>
-<use xlink:href="#sector0" transform="rotate(215.0000)"/>
-<use xlink:href="#sector0" transform="rotate(220.0000)"/>
-<use xlink:href="#sector0" transform="rotate(225.0000)"/>
-<use xlink:href="#sector0" transform="rotate(230.0000)"/>
-<use xlink:href="#sector0" transform="rotate(235.0000)"/>
 <use xlink:href="#sector0" transform="rotate(240.0000)"/>
-<use xlink:href="#sector0" transform="rotate(245.0000)"/>
-<use xlink:href="#sector0" transform="rotate(250.0000)"/>
-<use xlink:href="#sector0" transform="rotate(255.0000)"/>
-<use xlink:href="#sector0" transform="rotate(260.0000)"/>
-<use xlink:href="#sector0" transform="rotate(265.0000)"/>
-<use xlink:href="#sector0" transform="rotate(270.0000)"/>
-<use xlink:href="#sector0" transform="rotate(275.0000)"/>
-<use xlink:href="#sector0" transform="rotate(280.0000)"/>
-<use xlink:href="#sector0" transform="rotate(285.0000)"/>
-<use xlink:href="#sector0" transform="rotate(290.0000)"/>
-<use xlink:href="#sector0" transform="rotate(295.0000)"/>
-<use xlink:href="#sector0" transform="rotate(300.0000)"/>
-<use xlink:href="#sector0" transform="rotate(305.0000)"/>
-<use xlink:href="#sector0" transform="rotate(310.0000)"/>
-<use xlink:href="#sector0" transform="rotate(315.0000)"/>
-<use xlink:href="#sector0" transform="rotate(320.0000)"/>
-<use xlink:href="#sector0" transform="rotate(325.0000)"/>
-<use xlink:href="#sector0" transform="rotate(330.0000)"/>
-<use xlink:href="#sector0" transform="rotate(335.0000)"/>
-<use xlink:href="#sector0" transform="rotate(340.0000)"/>
-<use xlink:href="#sector0" transform="rotate(345.0000)"/>
-<use xlink:href="#sector0" transform="rotate(350.0000)"/>
-<use xlink:href="#sector0" transform="rotate(355.0000)"/>
+<circle cx="0.000" cy="0.000" r="469.000" stroke="#9399b2" stroke-width="0.700"/>
 <use xlink:href="#sector1" transform="rotate(0.0000)"/>
 <use xlink:href="#sector1" transform="rotate(45.0000)"/>
 <use xlink:href="#sector1" transform="rotate(90.0000)"/>
@@ -995,81 +1268,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="0.000" cy="0.000" r="86.000" stroke="#f9e2af" stroke-width="1.400"/>
 <g transform="translate(0.000 0.000) rotate(0.0000) scale(0.172000)">
 <g class="bezel">
-<circle cx="0.000" cy="0.000" r="453.000" stroke="#cdd6f4" stroke-width="0.800"/>
-<circle cx="0.000" cy="0.000" r="465.000" stroke="#f9e2af" stroke-width="1.250"/>
-<circle cx="0.000" cy="0.000" r="469.000" stroke="#9399b2" stroke-width="0.700"/>
 <use xlink:href="#sector8" transform="rotate(0.0000)"/>
-<use xlink:href="#sector8" transform="rotate(5.0000)"/>
-<use xlink:href="#sector8" transform="rotate(10.0000)"/>
-<use xlink:href="#sector8" transform="rotate(15.0000)"/>
-<use xlink:href="#sector8" transform="rotate(20.0000)"/>
-<use xlink:href="#sector8" transform="rotate(25.0000)"/>
-<use xlink:href="#sector8" transform="rotate(30.0000)"/>
-<use xlink:href="#sector8" transform="rotate(35.0000)"/>
-<use xlink:href="#sector8" transform="rotate(40.0000)"/>
-<use xlink:href="#sector8" transform="rotate(45.0000)"/>
-<use xlink:href="#sector8" transform="rotate(50.0000)"/>
-<use xlink:href="#sector8" transform="rotate(55.0000)"/>
-<use xlink:href="#sector8" transform="rotate(60.0000)"/>
-<use xlink:href="#sector8" transform="rotate(65.0000)"/>
-<use xlink:href="#sector8" transform="rotate(70.0000)"/>
-<use xlink:href="#sector8" transform="rotate(75.0000)"/>
-<use xlink:href="#sector8" transform="rotate(80.0000)"/>
-<use xlink:href="#sector8" transform="rotate(85.0000)"/>
-<use xlink:href="#sector8" transform="rotate(90.0000)"/>
-<use xlink:href="#sector8" transform="rotate(95.0000)"/>
-<use xlink:href="#sector8" transform="rotate(100.0000)"/>
-<use xlink:href="#sector8" transform="rotate(105.0000)"/>
-<use xlink:href="#sector8" transform="rotate(110.0000)"/>
-<use xlink:href="#sector8" transform="rotate(115.0000)"/>
-<use xlink:href="#sector8" transform="rotate(120.0000)"/>
-<use xlink:href="#sector8" transform="rotate(125.0000)"/>
-<use xlink:href="#sector8" transform="rotate(130.0000)"/>
-<use xlink:href="#sector8" transform="rotate(135.0000)"/>
-<use xlink:href="#sector8" transform="rotate(140.0000)"/>
-<use xlink:href="#sector8" transform="rotate(145.0000)"/>
-<use xlink:href="#sector8" transform="rotate(150.0000)"/>
-<use xlink:href="#sector8" transform="rotate(155.0000)"/>
-<use xlink:href="#sector8" transform="rotate(160.0000)"/>
-<use xlink:href="#sector8" transform="rotate(165.0000)"/>
-<use xlink:href="#sector8" transform="rotate(170.0000)"/>
-<use xlink:href="#sector8" transform="rotate(175.0000)"/>
-<use xlink:href="#sector8" transform="rotate(180.0000)"/>
-<use xlink:href="#sector8" transform="rotate(185.0000)"/>
-<use xlink:href="#sector8" transform="rotate(190.0000)"/>
-<use xlink:href="#sector8" transform="rotate(195.0000)"/>
-<use xlink:href="#sector8" transform="rotate(200.0000)"/>
-<use xlink:href="#sector8" transform="rotate(205.0000)"/>
-<use xlink:href="#sector8" transform="rotate(210.0000)"/>
-<use xlink:href="#sector8" transform="rotate(215.0000)"/>
-<use xlink:href="#sector8" transform="rotate(220.0000)"/>
-<use xlink:href="#sector8" transform="rotate(225.0000)"/>
-<use xlink:href="#sector8" transform="rotate(230.0000)"/>
-<use xlink:href="#sector8" transform="rotate(235.0000)"/>
-<use xlink:href="#sector8" transform="rotate(240.0000)"/>
-<use xlink:href="#sector8" transform="rotate(245.0000)"/>
-<use xlink:href="#sector8" transform="rotate(250.0000)"/>
-<use xlink:href="#sector8" transform="rotate(255.0000)"/>
-<use xlink:href="#sector8" transform="rotate(260.0000)"/>
-<use xlink:href="#sector8" transform="rotate(265.0000)"/>
-<use xlink:href="#sector8" transform="rotate(270.0000)"/>
-<use xlink:href="#sector8" transform="rotate(275.0000)"/>
-<use xlink:href="#sector8" transform="rotate(280.0000)"/>
-<use xlink:href="#sector8" transform="rotate(285.0000)"/>
-<use xlink:href="#sector8" transform="rotate(290.0000)"/>
-<use xlink:href="#sector8" transform="rotate(295.0000)"/>
-<use xlink:href="#sector8" transform="rotate(300.0000)"/>
-<use xlink:href="#sector8" transform="rotate(305.0000)"/>
-<use xlink:href="#sector8" transform="rotate(310.0000)"/>
-<use xlink:href="#sector8" transform="rotate(315.0000)"/>
-<use xlink:href="#sector8" transform="rotate(320.0000)"/>
-<use xlink:href="#sector8" transform="rotate(325.0000)"/>
-<use xlink:href="#sector8" transform="rotate(330.0000)"/>
-<use xlink:href="#sector8" transform="rotate(335.0000)"/>
-<use xlink:href="#sector8" transform="rotate(340.0000)"/>
-<use xlink:href="#sector8" transform="rotate(345.0000)"/>
-<use xlink:href="#sector8" transform="rotate(350.0000)"/>
-<use xlink:href="#sector8" transform="rotate(355.0000)"/>
+<circle cx="0.000" cy="0.000" r="469.000" stroke="#9399b2" stroke-width="0.700"/>
 <use xlink:href="#sector9" transform="rotate(0.0000)"/>
 <use xlink:href="#sector9" transform="rotate(45.0000)"/>
 <use xlink:href="#sector9" transform="rotate(90.0000)"/>
@@ -1184,81 +1384,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="0.000" cy="0.000" r="86.000" stroke="#fab387" stroke-width="1.400"/>
 <g transform="translate(0.000 0.000) rotate(0.0000) scale(0.172000)">
 <g class="bezel">
-<circle cx="0.000" cy="0.000" r="453.000" stroke="#cdd6f4" stroke-width="0.800"/>
-<circle cx="0.000" cy="0.000" r="465.000" stroke="#f9e2af" stroke-width="1.250"/>
-<circle cx="0.000" cy="0.000" r="469.000" stroke="#9399b2" stroke-width="0.700"/>
 <use xlink:href="#sector14" transform="rotate(0.0000)"/>
-<use xlink:href="#sector14" transform="rotate(5.0000)"/>
-<use xlink:href="#sector14" transform="rotate(10.0000)"/>
-<use xlink:href="#sector14" transform="rotate(15.0000)"/>
-<use xlink:href="#sector14" transform="rotate(20.0000)"/>
-<use xlink:href="#sector14" transform="rotate(25.0000)"/>
-<use xlink:href="#sector14" transform="rotate(30.0000)"/>
-<use xlink:href="#sector14" transform="rotate(35.0000)"/>
-<use xlink:href="#sector14" transform="rotate(40.0000)"/>
-<use xlink:href="#sector14" transform="rotate(45.0000)"/>
-<use xlink:href="#sector14" transform="rotate(50.0000)"/>
-<use xlink:href="#sector14" transform="rotate(55.0000)"/>
-<use xlink:href="#sector14" transform="rotate(60.0000)"/>
-<use xlink:href="#sector14" transform="rotate(65.0000)"/>
-<use xlink:href="#sector14" transform="rotate(70.0000)"/>
-<use xlink:href="#sector14" transform="rotate(75.0000)"/>
-<use xlink:href="#sector14" transform="rotate(80.0000)"/>
-<use xlink:href="#sector14" transform="rotate(85.0000)"/>
-<use xlink:href="#sector14" transform="rotate(90.0000)"/>
-<use xlink:href="#sector14" transform="rotate(95.0000)"/>
-<use xlink:href="#sector14" transform="rotate(100.0000)"/>
-<use xlink:href="#sector14" transform="rotate(105.0000)"/>
-<use xlink:href="#sector14" transform="rotate(110.0000)"/>
-<use xlink:href="#sector14" transform="rotate(115.0000)"/>
-<use xlink:href="#sector14" transform="rotate(120.0000)"/>
-<use xlink:href="#sector14" transform="rotate(125.0000)"/>
-<use xlink:href="#sector14" transform="rotate(130.0000)"/>
-<use xlink:href="#sector14" transform="rotate(135.0000)"/>
-<use xlink:href="#sector14" transform="rotate(140.0000)"/>
-<use xlink:href="#sector14" transform="rotate(145.0000)"/>
-<use xlink:href="#sector14" transform="rotate(150.0000)"/>
-<use xlink:href="#sector14" transform="rotate(155.0000)"/>
-<use xlink:href="#sector14" transform="rotate(160.0000)"/>
-<use xlink:href="#sector14" transform="rotate(165.0000)"/>
-<use xlink:href="#sector14" transform="rotate(170.0000)"/>
-<use xlink:href="#sector14" transform="rotate(175.0000)"/>
-<use xlink:href="#sector14" transform="rotate(180.0000)"/>
-<use xlink:href="#sector14" transform="rotate(185.0000)"/>
-<use xlink:href="#sector14" transform="rotate(190.0000)"/>
-<use xlink:href="#sector14" transform="rotate(195.0000)"/>
-<use xlink:href="#sector14" transform="rotate(200.0000)"/>
-<use xlink:href="#sector14" transform="rotate(205.0000)"/>
-<use xlink:href="#sector14" transform="rotate(210.0000)"/>
-<use xlink:href="#sector14" transform="rotate(215.0000)"/>
-<use xlink:href="#sector14" transform="rotate(220.0000)"/>
-<use xlink:href="#sector14" transform="rotate(225.0000)"/>
-<use xlink:href="#sector14" transform="rotate(230.0000)"/>
-<use xlink:href="#sector14" transform="rotate(235.0000)"/>
-<use xlink:href="#sector14" transform="rotate(240.0000)"/>
-<use xlink:href="#sector14" transform="rotate(245.0000)"/>
-<use xlink:href="#sector14" transform="rotate(250.0000)"/>
-<use xlink:href="#sector14" transform="rotate(255.0000)"/>
-<use xlink:href="#sector14" transform="rotate(260.0000)"/>
-<use xlink:href="#sector14" transform="rotate(265.0000)"/>
-<use xlink:href="#sector14" transform="rotate(270.0000)"/>
-<use xlink:href="#sector14" transform="rotate(275.0000)"/>
-<use xlink:href="#sector14" transform="rotate(280.0000)"/>
-<use xlink:href="#sector14" transform="rotate(285.0000)"/>
-<use xlink:href="#sector14" transform="rotate(290.0000)"/>
-<use xlink:href="#sector14" transform="rotate(295.0000)"/>
-<use xlink:href="#sector14" transform="rotate(300.0000)"/>
-<use xlink:href="#sector14" transform="rotate(305.0000)"/>
-<use xlink:href="#sector14" transform="rotate(310.0000)"/>
-<use xlink:href="#sector14" transform="rotate(315.0000)"/>
-<use xlink:href="#sector14" transform="rotate(320.0000)"/>
-<use xlink:href="#sector14" transform="rotate(325.0000)"/>
-<use xlink:href="#sector14" transform="rotate(330.0000)"/>
-<use xlink:href="#sector14" transform="rotate(335.0000)"/>
-<use xlink:href="#sector14" transform="rotate(340.0000)"/>
-<use xlink:href="#sector14" transform="rotate(345.0000)"/>
-<use xlink:href="#sector14" transform="rotate(350.0000)"/>
-<use xlink:href="#sector14" transform="rotate(355.0000)"/>
+<circle cx="0.000" cy="0.000" r="469.000" stroke="#9399b2" stroke-width="0.700"/>
 <use xlink:href="#sector15" transform="rotate(0.0000)"/>
 <use xlink:href="#sector15" transform="rotate(45.0000)"/>
 <use xlink:href="#sector15" transform="rotate(90.0000)"/>

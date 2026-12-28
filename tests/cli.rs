@@ -74,8 +74,8 @@ fn mark(svg: &str, kind: &str, label: &str) -> Vec<String> {
 
 #[test]
 fn the_two_euclids_share_a_name_and_an_operator() {
-    let iterative = render(include_str!("../gallery/source/euclid.rs"));
-    let recursive = render(include_str!("../gallery/source/recursive.rs"));
+    let iterative = render(include_str!("../gallery/euclid/euclid.rs"));
+    let recursive = render(include_str!("../gallery/recursive/recursive.rs"));
     assert!(iterative.contains("12 spokes in 12 points"));
     assert!(recursive.contains("10 spokes in 10 points"));
     for (kind, label) in [("operator", "%"), ("function", "gcd")] {
@@ -92,7 +92,7 @@ fn the_two_euclids_share_a_name_and_an_operator() {
 
 #[test]
 fn tide_shows_the_declared_variants_and_method_once_each() {
-    let svg = render(include_str!("../gallery/source/automaton.rs"));
+    let svg = render(include_str!("../gallery/automaton/automaton.rs"));
     let doc = Document::parse(&svg).unwrap();
     let labels: Vec<_> = doc
         .descendants()
@@ -194,8 +194,11 @@ fn standalone_svg_embeds_one_font_and_keeps_curved_names_as_text() {
 
 #[test]
 fn ink_is_transparent_and_wallpaper_supports_a_solid_background() {
-    let dir = Path::new("gallery/source");
-    let svg = draw(dir, &["quicksort.rs", "--theme", "ink", "-o", "-"]);
+    let dir = Path::new("gallery");
+    let svg = draw(
+        dir,
+        &["quicksort/quicksort.rs", "--theme", "ink", "-o", "-"],
+    );
     let doc = Document::parse(&svg).unwrap();
     for node in doc.descendants() {
         assert!(!node.has_tag_name("rect"));
@@ -206,7 +209,7 @@ fn ink_is_transparent_and_wallpaper_supports_a_solid_background() {
     let svg = draw(
         dir,
         &[
-            "automaton.rs",
+            "automaton/automaton.rs",
             "--canvas",
             "wallpaper",
             "--background",
@@ -529,7 +532,7 @@ fn cargo_writes_an_offline_map_by_default_and_svg_on_request() {
     .unwrap();
     fs::write(
         dir.join("src/lib.rs"),
-        include_str!("../gallery/source/clock.rs"),
+        include_str!("../gallery/clock/clock.rs"),
     )
     .unwrap();
 

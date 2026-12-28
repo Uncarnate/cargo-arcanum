@@ -1,17 +1,17 @@
 ---
 name: arcanum-gallery
-description: Refresh and review cargo-arcanum’s checked-in SVG gallery and public workspace WebP examples. Use when Rust changes affect self-portraits, artwork or call counts, or when updating README examples and project captures.
+description: Refresh and review cargo-arcanum’s offline HTML examples, SVG previews and public workspace WebPs. Use after viewer changes, when Rust changes affect artwork or call counts, or when updating README examples and project captures.
 ---
 
 # Refresh the gallery
 
 Choose the relevant set below. Review `git status --short` first so you can distinguish your output from existing work.
 
-## Local SVGs
+## Local examples
 
-Run `sh gallery/render.sh` from the checkout. It draws the examples in `gallery/source/` and two views of the current crate. `gallery/arcanum.svg` is the constellation and `gallery/calls.svg` is the `art` call chart. The latter can change when one of its neighbours changes.
+Run `sh gallery/render.sh` from the checkout. Each [small example](../../../gallery/) pairs `gallery/<name>/<name>.rs` with the default `arcanum.html` in the same directory. The script also draws the SVGs in `gallery/previews/`. Two show the current crate. `arcanum.svg` is the constellation and `calls.svg` is the `art` call chart. The latter can change when one of its neighbours changes.
 
-Review `git diff --stat -- gallery` and inspect affected drawings at fit and up close. Check lettering, clipping, arrow direction and the legend. Fix the generator or source example and rerun the script. For changes to the examples also run `cargo test --locked --test gallery`. Repeating the render on the same source should give identical files.
+Review `git diff --stat -- gallery` and inspect affected drawings at fit and up close. Open the HTML files offline and check lettering, clipping, arrow direction and the legend. Fix the generator or source example and rerun the script. For changes to the examples also run `cargo test --locked --test gallery`. Repeating the render on the same source should give identical files.
 
 ## Public project images
 

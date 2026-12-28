@@ -33,7 +33,7 @@ pub(super) fn draw(
     let children = children(graph);
     let suffix = children.scope.strip_prefix(&group.scope).unwrap_or("");
     let title = format!("{}{suffix}", group.name);
-    chart::module_heading(s, &title, graph, scope_color(&group.path), 72);
+    chart::module_heading(s, &title, graph, group);
 
     let disks = layout::constellation(&children, canvas);
     let mut ends = chart::Terminals::new(&children);

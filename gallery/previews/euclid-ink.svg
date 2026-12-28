@@ -104,8 +104,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="0.000" cy="-65.000" r="2.000" fill="#000"/>
 <path d="M24.874 -65.052L26.774 -60.052 24.874 -55.052 22.974 -60.052Z" fill="#000"/>
 </g>
-<g id="sector3"><path d="M0.000 -454.000L0.000 -463.000" stroke="#000" stroke-width="0.850"/>
-<circle cx="20.021" cy="-458.563" r="1.000" fill="#000"/>
+<g id="sector3"><circle cx="20.021" cy="-458.563" r="1.000" fill="#000"/>
 </g>
 <g id="sector4"><path d="M0.000 -476.000L3.000 -461.000 0.000 -446.000 -3.000 -461.000Z" fill="#000"/>
 </g>
@@ -477,7 +476,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <g class="syntax">
 <circle cx="0.000" cy="0.000" r="453.000" stroke="#000" stroke-width="0.800"/>
 <circle cx="0.000" cy="0.000" r="465.000" stroke="#000" stroke-width="1.250"/>
-<circle cx="0.000" cy="0.000" r="469.000" stroke="#000" stroke-width="0.700"/>
 <use xlink:href="#sector3" transform="rotate(0.0000)"/>
 <use xlink:href="#sector3" transform="rotate(5.0000)"/>
 <use xlink:href="#sector3" transform="rotate(10.0000)"/>
@@ -550,6 +548,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <use xlink:href="#sector3" transform="rotate(345.0000)"/>
 <use xlink:href="#sector3" transform="rotate(350.0000)"/>
 <use xlink:href="#sector3" transform="rotate(355.0000)"/>
+<circle cx="0.000" cy="0.000" r="469.000" stroke="#000" stroke-width="0.700"/>
 <use xlink:href="#sector4" transform="rotate(0.0000)"/>
 <use xlink:href="#sector4" transform="rotate(45.0000)"/>
 <use xlink:href="#sector4" transform="rotate(90.0000)"/>
@@ -630,6 +629,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 <path class="region" pointer-events="all" d="M3.338 -449.988A450.000 450.000 0 0 1 222.103 -391.370L199.893 -352.233A405.000 405.000 0 0 0 3.004 -404.989Z"/>
 <g data-kind="type" data-radius="0"><title>u64</title>
+<desc>3 occurrences</desc>
 <!--spoke--><g transform="translate(74.540 -278.187) rotate(0.0000) scale(2.333333)">
 <circle cx="0.000" cy="0.000" r="12.000" stroke="#000" stroke-width="1.150"/>
 <g class="sigil">
@@ -769,6 +769,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 <path class="region" pointer-events="all" d="M388.032 227.885A450.000 450.000 0 0 1 -222.103 391.370L-199.893 352.233A405.000 405.000 0 0 0 349.229 205.096Z"/>
 <g data-kind="reference" data-radius="0"><title>b</title>
+<desc>4 occurrences</desc>
 <!--spoke--><g transform="translate(203.647 203.647) rotate(0.0000) scale(2.333333)">
 <circle cx="0.000" cy="0.000" r="12.000" stroke="#000" stroke-width="1.150"/>
 <g class="sigil">
@@ -800,6 +801,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <path class="region" pointer-events="all" d="M349.008 201.500A403.000 403.000 0 0 1 201.500 349.008L124.500 215.640A249.000 249.000 0 0 0 215.640 124.500Z"/>
 </g>
 <g data-kind="reference" data-radius="0"><title>a</title>
+<desc>3 occurrences</desc>
 <!--spoke--><g transform="translate(74.540 278.187) rotate(0.0000) scale(2.333333)">
 <circle cx="0.000" cy="0.000" r="12.000" stroke="#000" stroke-width="1.150"/>
 <g class="sigil">
@@ -916,6 +918,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <path class="region" pointer-events="all" d="M-403.000 0.000A403.000 403.000 0 0 1 -349.008 -201.500L-215.640 -124.500A249.000 249.000 0 0 0 -249.000 0.000Z"/>
 </g>
 <g data-kind="operator" data-radius="0"><title>=</title>
+<desc>2 occurrences</desc>
 <!--spoke--><g transform="translate(-203.647 -203.647) rotate(0.0000) scale(2.333333)">
 <circle cx="0.000" cy="0.000" r="12.000" stroke="#000" stroke-width="1.150"/>
 <g class="sigil">

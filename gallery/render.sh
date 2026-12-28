@@ -4,14 +4,22 @@ set -eu
 cd "$(dirname "$0")/.."
 
 draw() {
-    cargo run --quiet --locked -- --background "$@"
+    cargo run --quiet --locked -- "$@"
 }
 
-for name in euclid recursive quicksort parser automaton clock; do
-    draw "gallery/source/$name.rs" -o "gallery/$name.svg"
+preview() {
+    output="gallery/previews/$1.svg"
+    shift
+    draw --background "$@" -o "$output"
+}
+
+mkdir -p gallery/previews
+for name in automaton clock euclid orbits parser quicksort recursive; do
+    file="gallery/$name/$name.rs"
+    draw "$file" -o "gallery/$name/arcanum.html"
+    preview "$name" "$file"
 done
-draw gallery/source/euclid.rs --canvas poster --theme ink -o gallery/euclid-ink.svg
-draw gallery/source/orbits.rs --view constellation -o gallery/orrery.svg
-draw gallery/source/orbits.rs --view calls --item orrery -o gallery/orrery-calls.svg
-draw --view constellation -o gallery/arcanum.svg
-draw --view calls --item art --canvas wallpaper -o gallery/calls.svg
+preview euclid-ink gallery/euclid/euclid.rs --canvas poster --theme ink
+preview orbits-calls gallery/orbits/orbits.rs --view calls --item orrery
+preview arcanum --view constellation
+preview calls --view calls --item art --canvas wallpaper

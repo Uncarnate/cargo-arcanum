@@ -142,11 +142,10 @@ pub(super) fn draw(s: &mut Svg, name: &str, graph: &Graph<'_>, module: Option<&G
     // A chart focused on a function repeats the colour and sigil of
     // its spoke, even when the heading includes a disambiguating suffix.
     let (title, color, summary) = if let Some(group) = module {
-        let color = scope_color(&group.path);
-        module_heading(s, &group.name, graph, color, n);
+        let color = module_heading(s, &group.name, graph, group);
         (group.name.as_str(), color, None)
     } else {
-        bezel(s, n);
+        function_rim(s, graph);
         let focused = graph
             .nodes
             .iter()
@@ -341,11 +340,15 @@ pub(super) fn module_heading(
     s: &mut Svg,
     title: &str,
     graph: &Graph<'_>,
-    color: &str,
-    ticks: usize,
-) {
+    group: &Group,
+) -> &'static str {
+    let color = scope_color(&group.path);
     s.group("bezel", |s| {
-        bezel(s, ticks);
+        if group.shows_children() {
+            bezel(s, 72);
+        } else {
+            function_rim(s, graph);
+        }
         s.ring(450., color, 2.5);
         s.ring(446., SILVER, 0.8);
         s.ring(MODULE_RIM, SILVER, 0.85);
@@ -358,6 +361,7 @@ pub(super) fn module_heading(
         }
     });
     s.inscription(title, TITLE_RADIUS, 153., 56., color);
+    color
 }
 
 // The next level of the module tree occupies a continuous arc. The
@@ -567,15 +571,50 @@ fn band(s: &mut Svg, group: &str, owner: Option<&Item>, r: f64, from: f64, to: f
 }
 
 pub(super) fn bezel(s: &mut Svg, n: usize) {
+    // A syntax seal or a circle of child modules has no function slots.
+    // Keep the dotted border and reserve the divisions for declarations.
     s.ring(453., SILVER, 0.8);
     s.ring(465., GOLD, 1.25);
-    s.ring(469., DIM, 0.7);
     let ticks = n * 72usize.div_ceil(n);
     let pen = (440. / ticks as f64).min(1.);
     s.repeat(ticks, 0., |s| {
-        s.line(polar(454., 0.), polar(463., 0.), GOLD, 0.85 * pen);
         s.dot(polar(459., 180. / ticks as f64), pen, SILVER);
     });
+    compass(s);
+}
+
+// Each public function keeps its own section of the graduated rim.
+// The call ports farther out are independent of the declaration.
+fn function_rim(s: &mut Svg, graph: &Graph<'_>) {
+    let n = graph.nodes.len();
+    let step = 360. / n as f64;
+    let gap = (step * 0.095).min(0.52);
+    let ticks = 72usize.div_ceil(n);
+    let pitch = (step - 2. * gap) / ticks as f64;
+    let pen = (440. / (n * ticks) as f64).min(1.);
+    let angles = graph
+        .nodes
+        .iter()
+        .enumerate()
+        .filter_map(|(i, node)| node.item.declared_pub().then_some(i as f64 * step));
+    s.repeat_at(angles, |s| {
+        s.group("public", |s| {
+            s.arc(453., gap, step - gap, SILVER, 0.85 * pen);
+            s.arc(465., gap, step - gap, GOLD, 1.65 * pen);
+            for i in 0..=ticks {
+                let a = gap + pitch * i as f64;
+                s.line(polar(454., a), polar(465., a), GOLD, 0.9 * pen);
+                if i < ticks {
+                    s.dot(polar(459., a + pitch / 2.), pen, SILVER);
+                }
+            }
+        });
+    });
+    compass(s);
+}
+
+fn compass(s: &mut Svg) {
+    s.ring(469., DIM, 0.7);
     s.repeat(8, 0., |s| {
         diamond(s, polar(461., 0.), 3., 15., GOLD);
     });

@@ -36,7 +36,7 @@ fn assert_edges<const N: usize>(svg: &str, expected: [((&str, &str), usize); N])
     assert_eq!(result, BTreeMap::from(expected));
 }
 
-const CLOCK: &str = include_str!("../gallery/source/clock.rs");
+const CLOCK: &str = include_str!("../gallery/clock/clock.rs");
 
 #[test]
 fn even_a_small_project_uses_one_constellation_with_directed_calls() {
@@ -73,6 +73,61 @@ fn even_a_small_project_uses_one_constellation_with_directed_calls() {
         .collect();
     assert_eq!(scopes, ["crate", "dial", "dial::hands"]);
     assert_edges(&draw(CLOCK, &["--item", "dial", "--view", "seal"]), []);
+}
+
+#[test]
+fn the_rim_follows_pub_declarations_even_without_callers() {
+    let source = r#"
+        mod api {
+            pub fn unused() {}
+            pub(crate) fn crate_only() {}
+            pub(super) fn parent_only() {}
+            pub(in crate) fn restricted() {}
+            fn helper() {}
+            pub struct Lens;
+            impl Lens { pub fn focus(&self) {} fn reset(&self) {} }
+            mod child { pub fn open() { super::helper(); } }
+        }
+    "#;
+    for args in [&[][..], &["--item", "api", "--view", "calls"]] {
+        let svg = draw(source, args);
+        assert!(svg.contains("<title>api::child::open → api::helper × 1</title>"));
+        let doc = Document::parse(&svg).unwrap();
+        let slot = doc
+            .descendants()
+            .find(|n| n.attribute("class") == Some("public"))
+            .unwrap();
+        let href = format!("#{}", slot.parent().unwrap().attribute("id").unwrap());
+        let rotations: BTreeSet<_> = doc
+            .descendants()
+            .filter(|n| n.attribute(("http://www.w3.org/1999/xlink", "href")) == Some(&href))
+            .map(|n| n.attribute("transform").unwrap())
+            .collect();
+        let spokes: Vec<_> = doc
+            .descendants()
+            .filter(|n| n.has_attribute("data-wave"))
+            .map(|n| {
+                n.parent()
+                    .unwrap()
+                    .first_element_child()
+                    .unwrap()
+                    .text()
+                    .unwrap()
+            })
+            .collect();
+        assert_eq!(spokes.len(), 8);
+        for (i, name) in spokes.iter().enumerate() {
+            let angle = format!("rotate({:.4})", i as f64 * 360. / spokes.len() as f64);
+            assert_eq!(
+                rotations.contains(angle.as_str()),
+                matches!(
+                    *name,
+                    "api::unused" | "api::Lens::focus" | "api::child::open"
+                ),
+                "{name}"
+            );
+        }
+    }
 }
 
 fn translation(node: roxmltree::Node<'_, '_>) -> (f64, f64) {

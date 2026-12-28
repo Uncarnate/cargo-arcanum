@@ -94,11 +94,15 @@ pub(in crate::art) fn draw(s: &mut Svg, item: &Item, path: &str) {
         );
         for (i, name) in (start..end).zip(names) {
             let angle = (i as f64 + 0.5) * step;
-            let text = match counts[&(role, name)] {
+            let count = counts[&(role, name)];
+            let text = match count {
                 1 => name.to_owned(),
                 count => format!("{name} × {count}"),
             };
             s.subject(name, title, 0., |s| {
+                if count > 1 {
+                    s.description(format_args!("{count} occurrences"));
+                }
                 spoke(
                     s,
                     (name, &text),

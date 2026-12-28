@@ -4,7 +4,7 @@ use std::{collections::BTreeMap, rc::Rc};
 
 use ra_ap_syntax::{
     AstNode, SyntaxNode, WalkEvent,
-    ast::{self, HasLoopBody, HasName},
+    ast::{self, HasLoopBody, HasName, HasVisibility},
     match_ast,
 };
 
@@ -13,6 +13,7 @@ pub(super) struct Names {
     pub imports: Vec<Import>,
     pub calls: Vec<Call>,
     pub function: bool,
+    pub unrestricted: bool,
     pub crate_root: bool,
     pub implementation: Option<String>,
 }
@@ -208,6 +209,10 @@ impl Names {
     pub fn function(function: &ast::Fn) -> Self {
         let mut names = Self {
             function: true,
+            unrestricted: matches!(
+                function.visibility().map(|v| v.kind()),
+                Some(ast::VisibilityKind::Pub)
+            ),
             ..Self::default()
         };
         let mut locals = Bindings::new();

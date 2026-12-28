@@ -11,7 +11,7 @@ Use a fresh HTML file after each change. The viewer script and drawing are embed
 
 ```sh
 out=$(mktemp -d)
-cargo run --locked -- gallery/source/clock.rs -o "$out/clock.html"
+cargo run --locked -- gallery/clock/clock.rs -o "$out/clock.html"
 cargo run --locked -- -o "$out/map.html"
 ```
 

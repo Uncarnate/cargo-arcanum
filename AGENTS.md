@@ -8,11 +8,11 @@ Arcanum draws Rust source as SVG and as a single offline HTML file. Start with [
 - `src/art/` lays out and draws the map, call chart and syntax seal. `src/svg/` handles lettering. Keep a function’s sigil and colour consistent across scales.
 - `src/viewer.rs` assembles the HTML, drawing, indexes and JavaScript. The viewer keeps one map in place as the reader zooms. Preserve offline use, vector print and SVG download.
 
-Prefer small changes to the shared code over another rendering mode. Reproduce problems with a small Rust example before reaching for a whole workspace. Use public examples for the gallery. Keep private source, paths, screenshots and generated HTML out of Git.
+Prefer small changes to the shared code over another rendering mode. Reproduce problems with a small Rust example before reaching for a whole workspace. Only check in generated HTML for the small public examples in [the gallery](gallery/). Keep private source, paths, screenshots and drawings out of Git.
 
 ## Checks
 
 From the repository root, run the relevant checks in [Development](README.md#development). Respect `rust-version` in `Cargo.toml` and use the lockfile. For a regression, add a test at the layer where it is visible.
 
 - [arcanum-viewer](.agents/skills/arcanum-viewer/SKILL.md) covers browser interactions, lazy detail, tracing, print and export.
-- [arcanum-gallery](.agents/skills/arcanum-gallery/SKILL.md) covers the generated SVGs and the pinned public project examples. Two SVGs depict this crate, so even a Rust refactor can change them.
+- [arcanum-gallery](.agents/skills/arcanum-gallery/SKILL.md) covers the offline examples, SVG previews and pinned public projects. Rebuild the examples after viewer changes. Two SVGs depict this crate, so even a Rust refactor can change them.

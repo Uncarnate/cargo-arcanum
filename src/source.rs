@@ -62,6 +62,11 @@ impl Item {
         self.names.function
     }
 
+    /// Only the written `pub`. Enclosing modules and re-exports can affect reachability.
+    pub fn declared_pub(&self) -> bool {
+        self.names.unrestricted
+    }
+
     /// A module root is the context for a drawing. A standalone type,
     /// however, is part of the name of every one of its methods.
     pub fn root_prefix(&self) -> String {

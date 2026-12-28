@@ -93,8 +93,7 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-</metadata></g><g id="sector0"><path d="M0.000 -454.000L0.000 -463.000" stroke="#f9e2af" stroke-width="0.850"/>
-<circle cx="19.221" cy="-458.597" r="1.000" fill="#cdd6f4"/>
+</metadata></g><g id="sector0"><circle cx="19.221" cy="-458.597" r="1.000" fill="#cdd6f4"/>
 </g>
 <g id="sector1"><path d="M0.000 -476.000L3.000 -461.000 0.000 -446.000 -3.000 -461.000Z" fill="#f9e2af"/>
 </g>
@@ -297,7 +296,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <g class="syntax">
 <circle cx="0.000" cy="0.000" r="453.000" stroke="#cdd6f4" stroke-width="0.800"/>
 <circle cx="0.000" cy="0.000" r="465.000" stroke="#f9e2af" stroke-width="1.250"/>
-<circle cx="0.000" cy="0.000" r="469.000" stroke="#9399b2" stroke-width="0.700"/>
 <use xlink:href="#sector0" transform="rotate(0.0000)"/>
 <use xlink:href="#sector0" transform="rotate(4.8000)"/>
 <use xlink:href="#sector0" transform="rotate(9.6000)"/>
@@ -373,6 +371,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <use xlink:href="#sector0" transform="rotate(345.6000)"/>
 <use xlink:href="#sector0" transform="rotate(350.4000)"/>
 <use xlink:href="#sector0" transform="rotate(355.2000)"/>
+<circle cx="0.000" cy="0.000" r="469.000" stroke="#9399b2" stroke-width="0.700"/>
 <use xlink:href="#sector1" transform="rotate(0.0000)"/>
 <use xlink:href="#sector1" transform="rotate(45.0000)"/>
 <use xlink:href="#sector1" transform="rotate(90.0000)"/>

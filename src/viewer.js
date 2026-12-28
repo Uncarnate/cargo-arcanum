@@ -133,6 +133,10 @@ function mount({svg, waves}) {
     if (atlas) mountRing(element, label);
     else {
       element.region = element.querySelector(':scope > .region');
+      if (!graph && element.region) {
+        const count = element.querySelector('desc')?.textContent;
+        element.title = [label, element.dataset.kind, count].filter(Boolean).join(' · ');
+      }
       element.inverse = world(element).inverse();
       targets.push(element);
     }

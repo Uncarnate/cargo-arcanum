@@ -375,6 +375,14 @@ impl Svg {
 
     /// Engrave a sector once, then rotate copies around its centre.
     pub fn repeat(&mut self, n: usize, phase: f64, draw: impl FnOnce(&mut Self)) {
+        self.repeat_at((0..n).map(|i| phase + i as f64 * 360. / n as f64), draw);
+    }
+
+    pub fn repeat_at(&mut self, angles: impl Iterator<Item = f64>, draw: impl FnOnce(&mut Self)) {
+        let mut angles = angles.peekable();
+        if angles.peek().is_none() {
+            return;
+        }
         let id = self.symbols;
         self.symbols += 1;
         let start = self.body.len();
@@ -386,8 +394,7 @@ impl Svg {
         )
         .unwrap();
         self.body.truncate(start);
-        for i in 0..n {
-            let a = phase + i as f64 * 360. / n as f64;
+        for a in angles {
             writeln!(
                 self.body,
                 r##"<use xlink:href="#sector{id}" transform="rotate({a:.4})"/>"##

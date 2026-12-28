@@ -2,16 +2,18 @@
 
 Turn Rust source into a spell circle. Follow the calls between modules, print a function in black ink, or make a wallpaper from your favourite crate.
 
-<a href="gallery/follow-a-call.mp4?raw=true">
+<a href="gallery/film/follow-a-call.mp4?raw=true">
   <picture>
-    <source media="(prefers-reduced-motion: no-preference)" srcset="gallery/follow-a-call.webp">
-    <img src="gallery/follow-a-call-still.webp" alt="Follow a Rust call in cargo-semver-checks. A gold star traces the thread from main in the binary to SemverQuery::all_queries in the library.">
+    <source media="(prefers-reduced-motion: no-preference)" srcset="gallery/film/follow-a-call.webp">
+    <img src="gallery/film/follow-a-call-still.webp" alt="Follow a Rust call in cargo-semver-checks. A gold star traces the thread from main in the binary to SemverQuery::all_queries in the library.">
   </picture>
 </a>
 
-[Full film with sound (24 seconds, MP4)](gallery/follow-a-call.mp4?raw=true) · [Why two call sites share one thread](#cargo-semver-checks)
+[Full film with sound (24 seconds, MP4)](gallery/film/follow-a-call.mp4?raw=true) · [Why two calls in `main` share one thread](#cargo-semver-checks)
 
 ## Try it
+
+Start with [the clock](gallery/clock/arcanum.html?raw=true). Download the HTML file and open it in a browser. Each [small example](gallery/) pairs a Rust source file with the interactive drawing it produces.
 
 With Rust 1.98 or newer, install from Git or run `cargo install --path . --locked` from a checkout.
 
@@ -29,9 +31,9 @@ Open **`arcanum.html`** in your browser. The whole map works offline. Zoom into 
 
 ## Read the map
 
-| [A constellation of this crate](gallery/arcanum.svg) | [The calls inside a clock](gallery/source/clock.rs) |
+| [A constellation of this crate](gallery/previews/arcanum.svg) | [The calls inside a clock](gallery/clock/clock.rs) |
 | --- | --- |
-| [![Module circles with submodules inscribed inside them](gallery/arcanum.svg)](gallery/arcanum.svg) | [![The functions of a clock connected to their callers](gallery/clock.svg)](gallery/clock.svg) |
+| [![Module circles with submodules inscribed inside them](gallery/previews/arcanum.svg)](gallery/previews/arcanum.svg) | [![The functions of a clock connected to their callers](gallery/previews/clock.svg)](gallery/previews/clock.svg) |
 
 A dot marks the caller and an arrow points to the callee. Each curve takes the caller’s colour. Repeated calls from one function to another share a curve. Select it to see how many **call sites** appear in the source. On the small child maps, the dot and arrow appear when you select the curve. Busy areas use finer lines to keep neighbouring paths distinct.
 
@@ -46,7 +48,7 @@ To explore the example on the left without installing anything, run `cargo run -
 | What to draw | Command |
 | --- | --- |
 | A whole project | `cargo arcanum` |
-| A standalone source file | `cargo arcanum gallery/source/clock.rs -o clock.html` |
+| A standalone source file | `cargo arcanum gallery/clock/clock.rs -o clock.html` |
 | Available item paths | `cargo arcanum --list` |
 | The modules and calls inside `art` | `cargo arcanum --item art -o art.html` |
 | One item with its direct callers and callees | `cargo arcanum --item main --view calls -o neighbours.html` |
@@ -92,21 +94,23 @@ The [project gallery](gallery/projects) follows a call in each project and links
 
 **Each function gets a spoke**, including functions with no calls. Longer names get longer strokes. Select a spoke or find the name under **Functions**. Choose **Zoom to function** to see its sigil and read the name.
 
+**Gold ticks on a function ring** mark functions and methods declared with an unrestricted `pub`. In the [orrery](gallery/orbits/orbits.rs), compare `pub fn velocity` with the plain rim over `fn rate`. The mark describes the declaration. [Module visibility and re-exports](https://doc.rust-lang.org/reference/visibility-and-privacy.html) also affect who can call it.
+
 **The outer bands on a function ring** name types and child modules. Initials and prefixes expand as space permits. Numbers distinguish large groups and repeated prefixes. Functions defined directly in the root belong to `crate`. Inside a module they belong to `self`. Each sibling module gets its own circle on the map. Large flat files split into numbered circles.
 
 **Between circles**, a faint thread continues across the rim and follows the call down to its function. Select a thread to light up the whole route. **Show trace** fits both ends and the bends between them into the window. For a call between top-level circles, **All calls to** lists the pairs in that direction.
 
 **Compare calls.** Hold Shift while clicking a function, a circle or a thread to add it to your selection. Shift-click it again to remove it. This also works on function names in **Find** and the caller and callee lists. In **Find**, press Shift+Enter to toggle the first result. Up to three names appear at the bottom right. At four, they fold into one list. Open a name and choose **Show all selected** to frame the comparison. A plain click picks a new selection.
 
-Try `cargo arcanum gallery/source/clock.rs -o clock.html`. Follow the two curves from `clock` in `crate` to `dial::hands::hour` and `dial::hands::minute` in `dial`. Inside `dial`, two more curves lead from those functions to `dial::angle`.
+In [the clock](gallery/clock/), follow the two curves from `clock` in `crate` to `dial::hands::hour` and `dial::hands::minute` in `dial`. Inside `dial`, two more curves lead from those functions to `dial::angle`.
 
 ### Follow a sigil
 
-| [The orrery on the map](gallery/orrery.svg) | [The same nine functions up close](gallery/orrery-calls.svg) |
+| [The orrery on the map](gallery/previews/orbits.svg) | [The same nine functions up close](gallery/previews/orbits-calls.svg) |
 | --- | --- |
-| [![An orrery with four methods under the Orbit band](gallery/orrery.svg)](gallery/orrery.svg) | [![Detail chart with the same sigils in the same order](gallery/orrery-calls.svg)](gallery/orrery-calls.svg) |
+| [![An orrery with four methods under the Orbit band](gallery/previews/orbits.svg)](gallery/previews/orbits.svg) | [![Detail chart with the same sigils in the same order](gallery/previews/orbits-calls.svg)](gallery/previews/orbits-calls.svg) |
 
-Try `cargo run --locked -- gallery/source/orbits.rs --view constellation -o orbits.html`. Pick the [orrery](gallery/source/orbits.rs), open its details and choose **Zoom here**. Find `position` on the left and follow its arrows to `polar` and `angle`. Shift-click the second thread to see both calls together.
+Open [the orbits example](gallery/orbits/arcanum.html?raw=true). Pick the [orrery](gallery/orbits/orbits.rs), open its details and choose **Zoom here**. Find `position` on the left and follow its arrows to `polar` and `angle`. Shift-click the second thread to see both calls together.
 
 The rose band groups the four methods of `Orbit`. A free function takes its module’s colour. A method takes its type’s colour. As you zoom in, each stroke opens into a sigil and name in the same colour. Colours can repeat, and identical names share a sigil. Check the path to tell them apart.
 
@@ -116,25 +120,25 @@ The index covers structs, enums, unions, traits and type aliases. Methods stay w
 
 ## Two drawings of the same algorithm
 
-| [Euclid with a loop](gallery/source/euclid.rs) | [Euclid with recursion](gallery/source/recursive.rs) |
+| [Euclid with a loop](gallery/euclid/euclid.rs) | [Euclid with recursion](gallery/recursive/recursive.rs) |
 | --- | --- |
-| [![The loop, bindings and operators of iterative gcd](gallery/euclid.svg)](gallery/euclid.svg) | [![The branch and recursive call of gcd](gallery/recursive.svg)](gallery/recursive.svg) |
+| [![The loop, bindings and operators of iterative gcd](gallery/previews/euclid.svg)](gallery/previews/euclid.svg) | [![The branch and recursive call of gcd](gallery/previews/recursive.svg)](gallery/previews/recursive.svg) |
 
 Look for the matching `gcd` sigil in the centre and the little turquoise `%` in both rings. On the left, find `while` in the loop band and `remainder` among the bindings. On the right, the recursive call repeats the centre sigil. Select `a` in the viewer to see its parameter and references together.
 
-**Each spoke** shows one spelling in a named band. Read `b × 4` as four written occurrences in that band. Literal values appear by kind, such as `integer` or `string`. A call here is a piece of syntax and can include an external function or macro. Use the call chart to follow resolved links.
+**Each spoke** shows one spelling in a named band. The number after × counts occurrences in the source. In the [hex colour parser](gallery/parser/), `channel × 3` counts three calls on the last line of the body. In the operator band, `? × 4` counts four uses of `?`, and `&` borrows a slice of `digits`. Literal values appear by kind, such as `integer` or `string`. Calls here can include external functions and macros. Use the call chart to follow resolved links.
 
 **The name sets the sigil. The code shapes the lines around it.** The [same drawing routine](src/art/chart/weave.rs) takes its colours from the spokes. It repeats once per spoke, with at least four points, halving large counts and rounding up until they fit within twelve. Loops and calls pull one end of each curve, branches and recursive calls pull the other. A module averages this across its functions. These patterns are decorative. Read the labels and arrows for exact relationships.
 
-| [Quicksort](gallery/source/quicksort.rs) | [Hex colour parser](gallery/source/parser.rs) | [Tidal state machine](gallery/source/automaton.rs) |
+| [Quicksort](gallery/quicksort/quicksort.rs) | [Hex colour parser](gallery/parser/parser.rs) | [Tidal state machine](gallery/automaton/automaton.rs) |
 | --- | --- | --- |
-| [![Quicksort with two recursive calls](gallery/quicksort.svg)](gallery/quicksort.svg) | [![The operators and calls inside hex_colour](gallery/parser.svg)](gallery/parser.svg) | [![The four states of Tide and its advance method](gallery/automaton.svg)](gallery/automaton.svg) |
+| [![Quicksort with two recursive calls](gallery/previews/quicksort.svg)](gallery/previews/quicksort.svg) | [![The operators and calls inside hex_colour](gallery/previews/parser.svg)](gallery/previews/parser.svg) | [![The four states of Tide and its advance method](gallery/previews/automaton.svg)](gallery/previews/automaton.svg) |
 
-The `Tide` drawing shows an enum with four variants and one method, `advance`. Its [source](gallery/source/automaton.rs) spells out the cycle `Low → Flood → High → Ebb → Low`. The picture lists the declarations in their bands. It makes no inference about state transitions.
+The `Tide` drawing shows an enum with four variants and one method, `advance`. Its [source](gallery/automaton/automaton.rs) spells out the cycle `Low → Flood → High → Ebb → Low`. The picture lists the declarations in their bands. It makes no inference about state transitions.
 
 ## Explore and print
 
-[![The drawing functions of cargo-arcanum, between the sun and the moon](gallery/calls.svg)](gallery/calls.svg)
+[![The drawing functions of cargo-arcanum, between the sun and the moon](gallery/previews/calls.svg)](gallery/previews/calls.svg)
 
 *The `art` module and its neighbours · `cargo arcanum --view calls --item art --canvas wallpaper --background -o calls.svg`*
 
@@ -143,7 +147,7 @@ The `Tide` drawing shows an enum with four variants and one method, `advance`. I
 | `-o plate.html` | An offline viewer with pan, zoom, tracing, SVG download and printing. The default filename is `arcanum.html`. |
 | `-o plate.svg` | A standalone vector drawing. Use `-o -` for SVG on stdout. |
 | `--canvas square` | A 2160 × 2160 square, the default. |
-| `--canvas poster` | A framed portrait in the A-series paper ratio. See the [ink example](gallery/euclid-ink.svg). |
+| `--canvas poster` | A framed portrait in the A-series paper ratio. See the [ink example](gallery/previews/euclid-ink.svg). |
 | `--canvas wallpaper` | A 3840 × 2160 landscape. Seals and call charts have a sun and a crescent moon. |
 | `--theme mocha` | [Catppuccin Mocha](https://catppuccin.com/palette/) colours for dark surfaces, the default. |
 | `--theme latte` | [Catppuccin Latte](https://catppuccin.com/palette/) colours for light surfaces. |
@@ -201,6 +205,6 @@ cargo test --locked
 ./gallery/render.sh
 ```
 
-The gallery script regenerates the checked-in SVGs from [the example sources](gallery/source) and the project itself. The tests also run the examples as Rust code.
+The gallery script rebuilds the [offline examples](gallery/) and the [SVG previews](gallery/previews/). The tests also run the examples as Rust code.
 
 For the optional offline viewer checks, install [Playwright for Python](https://playwright.dev/python/docs/intro) and its Chromium and Firefox browsers. Run `python3 tests/viewer.py` from the repository root. The checks load the drawings from disk with networking disabled, trace calls inside and between circles, and verify type and method lookup, touch controls, nested zoom, Shift-click selections, browser history, print styles and the exported SVG.

@@ -262,6 +262,8 @@ async function refreshProof() {
   $('#save').hidden = !download;
   $('#print-now').hidden = download;
   $('#fill-option').hidden = !download;
+  $('#crop-note').textContent = download && area !== 'whole' ?
+    'Cropped SVGs may include names outside the frame.' : '';
   $('#output-help').textContent = download ? '' :
     'Choose Save as PDF in the print dialog. Turn off headers and footers to keep the page clear.';
   const title = area === 'whole' ? regions[0].heading : captions().join(' · ');
@@ -276,7 +278,7 @@ async function refreshProof() {
     if (ratio) setSheetShape(svg, ratio);
     if (download) {
       $('#output-help').textContent = svg.width.baseVal.value + ' × ' + svg.height.baseVal.value +
-        ' · SVG with embedded lettering';
+        ' · Embedded lettering';
     }
     setBackground(svg, fill);
     const xml = new XMLSerializer().serializeToString(inPalette(svg, theme));

@@ -48,7 +48,7 @@ Start at `rust-analyzer::syntax`, the crate Arcanum uses to read Rust. For a cro
 | --- | --- |
 | [![The ripgrep binary and its sibling crates](ripgrep.webp)](ripgrep.webp) | [![The modules of rg and their calls to neighbouring crates](ripgrep-rg.webp)](ripgrep-rg.webp) |
 
-Find `rg::flags::hiargs::HiArgs::matcher_rust`. The [caller](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/crates/core/flags/hiargs.rs#L479-L480) spells the path `grep::regex::RegexMatcherBuilder::new`. The [`grep` crate re-exports `grep_regex` as `regex`](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/crates/grep/src/lib.rs#L14-L20), so the thread leads to the [constructor in `grep_regex`](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/crates/regex/src/matcher.rs#L36).
+Why is the `grep` hexagon on its own? [It re-exports other crates](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/crates/grep/src/lib.rs#L15-L21) and defines no functions. Find `rg::flags::hiargs::HiArgs::matcher_rust`. The [caller](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/crates/core/flags/hiargs.rs#L479-L480) spells the path `grep::regex::RegexMatcherBuilder::new`. Follow the thread straight to the [constructor in `grep_regex`](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/crates/regex/src/matcher.rs#L36).
 
 ## Make the interactive files
 

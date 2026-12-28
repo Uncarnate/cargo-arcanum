@@ -214,15 +214,23 @@ def check_output(page):
     page.locator("#output input[value=whole]").check()
     page.wait_for_function("proof && proof.svg.querySelector('.map-key')")
     assert page.evaluate("!proof.svg.querySelector('.selected')")
-    selection.check()
     page.locator("#output input[value=svg]").check()
+    save = page.locator("#save")
+    note = page.locator("#crop-note")
+    expect(note).to_be_hidden()
+    page.locator("#output input[value=view]").check()
+    expect(note).to_be_visible()
+    selection.check()
+    expect(note).to_be_visible()
+    expect(save).to_have_accessible_description(re.compile("names outside the frame"))
     expect(page.locator("#output-theme")).to_have_value("mocha")
     page.locator("#shape").select_option("wallpaper")
     page.locator("#output-theme").select_option("latte")
     page.locator("#background").check()
     with page.expect_download() as download:
-        page.locator("#save").click()
+        save.click()
     svg = ElementTree.parse(download.value.path()).getroot()
+    assert "names outside the frame" not in "".join(svg.itertext())
     assert (svg.get("width"), svg.get("height")) == ("3840", "2160")
     assert svg.find("./{*}rect").get("fill") == "#eff1f5"
     assert svg.findtext("./{*}text[@class='selected']") == "clock → dial::hands::hour"
@@ -233,6 +241,7 @@ def check_output(page):
     expect(page.locator("#palette")).to_have_value("mocha")
     assert page.evaluate("[bookmark(), history.length]") == before
     open_output(page, mode="paper")
+    expect(note).to_be_hidden()
     page.keyboard.press("Escape")
     assert page.evaluate("[bookmark(), history.length]") == before
     page.keyboard.press("Escape")
@@ -368,7 +377,7 @@ def check_multiple(page):
     page.keyboard.press("Escape")
 
 
-def check(engine, path, crowded, types, dense, seal, nested, workspace, chart):
+def check(engine, path, crowded, types, dense, seal, nested, workspace, chart, parser):
     browser = engine.launch()
     page = browser.new_page(has_touch=True, offline=True)
     errors = []
@@ -391,6 +400,7 @@ def check(engine, path, crowded, types, dense, seal, nested, workspace, chart):
     expect(credit).to_have_attribute("target", "_blank")
     expect(credit).to_have_attribute("rel", re.compile(r"\bnoopener\b"))
     expect(page.locator("#call-key")).to_contain_text("number of call sites")
+    expect(page.locator("#call-key")).to_contain_text("pub(crate)")
     expect(page.locator("nav button")).to_have_text(["Find", "Print & export"])
     page.keyboard.press("Escape")
     check_output(page)
@@ -745,6 +755,13 @@ def check(engine, path, crowded, types, dense, seal, nested, workspace, chart):
     svg = download_svg(page, "view")
     assert svg.get("viewBox") == page.evaluate("['0', '0', innerWidth, innerHeight].join(' ')")
     assert svg.find(".//*[@id='viewport']") is not None
+
+    page.goto(parser.as_uri())
+    page.wait_for_function("snapshot")
+    page.mouse.move(*on_path(page, '[data-kind="operator"] [data-wave]'))
+    expect(page.locator("#caption")).to_have_text("? · operator · 4 occurrences")
+    page.mouse.move(*on_path(page, '[data-kind="call"] [data-wave]'))
+    expect(page.locator("#caption")).to_have_text("strip_prefix · call")
     assert not errors, errors
     browser.close()
     print(engine.name, "OK")
@@ -1487,13 +1504,14 @@ def drawings(folder):
         )
         return target
 
-    clock = "gallery/source/clock.rs"
+    clock = "gallery/clock/clock.rs"
     return (
         draw(clock), draw(crowded), draw(types), draw(dense, "--theme", "latte", "--background"),
         draw(clock, "--item", "dial", "--view", "seal", name="seal.html"),
         draw(nested),
         draw("--workspace", "--manifest-path", manifest, name="workspace.html"),
         draw(clock, "--item", "hands::hour", "--view", "calls", name="chart.html"),
+        draw("gallery/parser/parser.rs"),
     )
 
 

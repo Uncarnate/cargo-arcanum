@@ -1,17 +1,17 @@
 //! The subjects in the gallery are real, small Rust programs.
-#[path = "../gallery/source/automaton.rs"]
+#[path = "../gallery/automaton/automaton.rs"]
 mod automaton;
-#[path = "../gallery/source/clock.rs"]
+#[path = "../gallery/clock/clock.rs"]
 mod clock;
-#[path = "../gallery/source/euclid.rs"]
+#[path = "../gallery/euclid/euclid.rs"]
 mod euclid;
-#[path = "../gallery/source/orbits.rs"]
+#[path = "../gallery/orbits/orbits.rs"]
 mod orbits;
-#[path = "../gallery/source/parser.rs"]
+#[path = "../gallery/parser/parser.rs"]
 mod parser;
-#[path = "../gallery/source/quicksort.rs"]
+#[path = "../gallery/quicksort/quicksort.rs"]
 mod quicksort;
-#[path = "../gallery/source/recursive.rs"]
+#[path = "../gallery/recursive/recursive.rs"]
 mod recursive;
 
 #[test]

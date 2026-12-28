@@ -177,6 +177,7 @@
   .options button:enabled:hover { filter: brightness(1.12) }
   .options button:disabled { opacity: .55; cursor: progress }
   .options small { font-size: 12px; opacity: .87 }
+  #crop-note:empty { display: none }
   #proof {
     background: var(--page); border: 1px solid var(--fine); border-radius: 10px;
     min-height: 290px; display: grid; place-items: center; position: relative; overflow: hidden;
@@ -410,6 +411,10 @@
       <span><strong>Calls</strong> run from dot to arrow in the caller’s colour. Hover over a curve for both names and the number of call sites in the source. Calls that can’t be resolved are left out.</span>
     </p>
     <p>
+      <svg aria-hidden="true" viewBox="0 0 48 42"><path d="M3 15Q24 -3 45 15M5 22Q24 5 43 22M5 21L3 15M14 16L13 9M24 13V6M34 16L35 9M43 22L45 15"/><circle cx="24" cy="31" r="6"/><path d="M24 24V18"/></svg>
+      <span><strong>Gold ticks</strong> on a function ring mark declarations written with <code>pub</code>. Private functions and restricted ones like <code>pub(crate)</code> have a plain rim.</span>
+    </p>
+    <p>
       <svg aria-hidden="true" viewBox="0 0 48 42"><circle cx="24" cy="21" r="7"/><path d="M2 21H14L9 17M14 21L9 25" stroke="var(--in)" stroke-width="2"/><path d="M34 21H46L41 17M46 21L41 25" stroke="var(--out)" stroke-width="2"/></svg>
       <span><strong>Click or tap</strong> to pin a thread. Open a function at the bottom right. <strong>Show traces</strong> frames its callers and callees. Choose <strong>Trace</strong> beside a name to follow one call. <strong>Shift-click</strong> to add or remove a selection. <strong>Show all selected</strong> frames a comparison.</span>
     </p>
@@ -457,7 +462,7 @@
   <section id="syntax-key">
     <p>
       <svg aria-hidden="true" viewBox="0 0 48 42"><path d="M3 13Q24 -5 45 13M9 18Q24 6 39 18M24 15V22M11 22L15 27M37 22L33 27"/><circle cx="24" cy="28" r="4"/><circle cx="15" cy="33" r="4"/><circle cx="33" cy="33" r="4"/></svg>
-      <span><strong>Read from the centre out.</strong> Each band groups spokes by their role in this item. A label like <em>b × 4</em> means four occurrences in that band. Click a spoke to find the same spelling elsewhere.</span>
+      <span><strong>Read from the centre out.</strong> Each band groups spokes by their role in this item. In the operator band, <em>? × 4</em> means <code>?</code> appears four times in the source. Hover to read a spoke or select it to highlight the same spelling elsewhere.</span>
     </p>
     <p>
       <svg aria-hidden="true" viewBox="0 0 48 42"><circle cx="24" cy="21" r="17"/><path d="M14 26Q24 32 32 24C40 12 20 7 19 18Q19 26 26 21M22 18L26 21 23 25"/></svg>
@@ -530,7 +535,8 @@
         <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 7V2H15V7M5 14H2V7H18V14H15M5 11H15V18H5Z"/></svg>
         Print / Save PDF
       </button>
-      <button id="save" hidden>
+      <small id="crop-note"></small>
+      <button id="save" aria-describedby="crop-note output-help" hidden>
         <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2V13M6 9L10 13L14 9M3 13V17H17V13"/></svg>
         Download SVG
       </button>
