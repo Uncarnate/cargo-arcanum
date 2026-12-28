@@ -1,6 +1,6 @@
 ---
 name: arcanum-gallery
-description: Refresh and review cargo-arcanum’s offline HTML examples, SVG previews and public workspace WebPs. Use after viewer changes, when Rust changes affect artwork or call counts, or when updating README examples and project captures.
+description: Refresh and review cargo-arcanum’s offline HTML examples, SVG previews, public workspace WebPs and films. Use after viewer changes, when Rust changes affect artwork or call counts, or when updating README examples and project captures.
 ---
 
 # Refresh the gallery
@@ -30,9 +30,16 @@ for project in bevy rust-analyzer ripgrep
 do
     draw_arcanum_project --workspace --manifest-path "$projects/$project/Cargo.toml" -o "$out/$project.html"
 done
+draw_arcanum_project --workspace --tests --manifest-path "$projects/bevy/Cargo.toml" -o "$out/bevy-with-tests.html"
 python3 gallery/projects/capture.py "$out"
 ```
 
 For a comparison without overwriting the tracked images, copy `capture.py` into a temporary directory and run that copy against the same HTML folder. Compare the results with `gallery/projects/*.webp`. Playwright 1.62.0 with Chromium 151.0.7922.34 reproduced the current set byte for byte. If captures vary, check the browser version, font availability and whether all visible layers have loaded before changing the reference images.
 
 When updating a specimen, verify its source links, counts and named example calls in both READMEs. Keep the distinction between call sites and distinct caller–callee pairs.
+
+## Films and the wall poster
+
+Use the [film guide](../../../gallery/film/README.md) when a change affects the shots, their captions or the orrery print. The movies use the viewer directly. Refresh the inputs with `prepare.py` before judging the change. Check key frames in both orientations before rendering a full film.
+
+The README loop, reduced-motion still, wall scene and downloadable poster come from `render.py --preview`. Compare the SVG with a fresh **Selection** export of the orrery in **Poster · A series** and **Ink**. Keep the large HTML inputs and high-resolution masters in `target/film/` or outside the repository.
