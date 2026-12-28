@@ -1,0 +1,38 @@
+---
+name: arcanum-gallery
+description: Refresh and review cargo-arcanum’s checked-in SVG gallery and public workspace WebP examples. Use when Rust changes affect self-portraits, artwork or call counts, or when updating README examples and project captures.
+---
+
+# Refresh the gallery
+
+Choose the relevant set below. Review `git status --short` first so you can distinguish your output from existing work.
+
+## Local SVGs
+
+Run `sh gallery/render.sh` from the checkout. It draws the examples in `gallery/source/` and two views of the current crate. `gallery/arcanum.svg` is the constellation and `gallery/calls.svg` is the `art` call chart. The latter can change when one of its neighbours changes.
+
+Review `git diff --stat -- gallery` and inspect affected drawings at fit and up close. Check lettering, clipping, arrow direction and the legend. Fix the generator or source example and rerun the script. For changes to the examples also run `cargo test --locked --test gallery`. Repeating the render on the same source should give identical files.
+
+## Public project images
+
+Use [the gallery’s pinned revisions and example paths](../../../gallery/projects/README.md). Use checkouts named after the repositories, since a workspace directory can supply its title. Keep the large HTML files outside Git.
+
+To exercise the current generator, set `projects` to the parent of those checkouts and run the following from the Arcanum root. The last command uses Python Playwright with Chromium and writes the tracked WebPs beside `capture.py`.
+
+```sh
+out=$(mktemp -d)
+draw_arcanum_project() {
+    cargo run --locked --release -- "$@"
+}
+draw_arcanum_project --manifest-path "$projects/cargo-semver-checks/Cargo.toml" -o "$out/cargo-semver-checks.html"
+draw_arcanum_project --manifest-path "$projects/cargo-semver-checks/Cargo.toml" --view calls --item SemverQuery::all_queries -o "$out/cargo-semver-checks-all-queries.html"
+for project in bevy rust-analyzer ripgrep
+do
+    draw_arcanum_project --workspace --manifest-path "$projects/$project/Cargo.toml" -o "$out/$project.html"
+done
+python3 gallery/projects/capture.py "$out"
+```
+
+For a comparison without overwriting the tracked images, copy `capture.py` into a temporary directory and run that copy against the same HTML folder. Compare the results with `gallery/projects/*.webp`. Playwright 1.62.0 with Chromium 151.0.7922.34 reproduced the current set byte for byte. If captures vary, check the browser version, font availability and whether all visible layers have loaded before changing the reference images.
+
+When updating a specimen, verify its source links, counts and named example calls in both READMEs. Keep the distinction between call sites and distinct caller–callee pairs.
