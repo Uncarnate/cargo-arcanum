@@ -31,7 +31,9 @@ function texture(ctx, ring, scale) {
     pen.globalAlpha = .82;
     for (const wave of ring.waves) stroke(pen, wave);
   }
+  ctx.globalAlpha = ring.mini?.blend ?? 1;
   ctx.drawImage(tile, e - width / 2, f - width / 2, width, width);
+  ctx.globalAlpha = 1;
 }
 
 function ink(ctx, el) {
@@ -53,6 +55,7 @@ function reference(el) {
 // are centred circular baselines. A lower arc has the opposite sweep.
 function inscription(ctx, el, size) {
   ctx.save();
+  if (el.fade != null) ctx.globalAlpha *= el.fade;
   ctx.fillStyle = tint(el.getAttribute('fill'));
   const font = size / 100;
   ctx.scale(font, font);
@@ -97,9 +100,10 @@ const readableName = (wave, scale) => wave.em * scale >= 11;
 function spoke(ctx, wave, scale) {
   wave.readable = readableName(wave, scale);
   if (!wave.readable) {
-    ctx.globalAlpha = .82;
+    const alpha = ctx.globalAlpha;
+    ctx.globalAlpha = alpha * .82;
     stroke(ctx, wave);
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = alpha;
     if (wave.diameter * scale < 4) return;
   }
   paintGroup(ctx, spokeLabel(wave), scale, wave.readable);
@@ -124,28 +128,37 @@ function paintGroup(ctx, group, scale, text = true) {
         if (el.omit || el.module?.hidden) break;
         if (el.open && el.full) {
           ctx.save();
+          ctx.globalAlpha *= el.blend;
           ctx.scale(el.gain, el.gain);
           paintGroup(ctx, el.full.element, scale * el.gain, text);
           ctx.restore();
+          if (el.blend < 1) {
+            ctx.save();
+            ctx.globalAlpha *= 1 - el.blend;
+            paintGroup(ctx, el, scale, text);
+            ctx.restore();
+          }
           break;
         }
         if (el.wave && scale > 1 && !visibleSpoke(el.wave.ring, el.wave)) break;
         if (el.ends || el.strength) {
           const visible = el.ends ? (el.inner || outer).visible : el.ring?.visible;
           if (!visible || visible.has(el)) {
-            if (el.strength) ctx.globalAlpha = el.strength;
+            const alpha = el.strength && ctx.globalAlpha;
+            if (el.strength) ctx.globalAlpha = alpha * el.strength;
             stroke(ctx, el.lastElementChild, 0, 1.8 / scale);
-            if (el.strength) ctx.globalAlpha = 1;
+            if (el.strength) ctx.globalAlpha = alpha;
           }
           break;
         }
         const node = el.localName === 'use' ? reference(el) : el;
         const t = transform(el);
-        if (!t) paintGroup(ctx, node, scale, text);
+        if (!t && el.fade == null) paintGroup(ctx, node, scale, text);
         else {
           ctx.save();
-          place(ctx, t);
-          paintGroup(ctx, node, scale * Math.hypot(t.a, t.b), text);
+          if (t) place(ctx, t);
+          if (el.fade != null) ctx.globalAlpha *= el.fade;
+          paintGroup(ctx, node, t ? scale * Math.hypot(t.a, t.b) : scale, text);
           ctx.restore();
         }
         break;

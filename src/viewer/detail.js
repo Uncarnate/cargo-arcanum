@@ -38,6 +38,17 @@ function visibleSpoke(ring, wave, width = innerWidth, height = innerHeight) {
   return x > -px && x < width + px && y > -py && y < height + py;
 }
 
+// The same scale always yields the same ink, even when reversing a zoom.
+function zoomFade(t) {
+  t = Math.max(0, Math.min(1, t));
+  return t * t * (3 - 2 * t);
+}
+
+function revealDetail(element, size, threshold, range = 2) {
+  element.fade = zoomFade(.5 + (size - threshold) / (2 * range));
+  element.omit = element.fade === 0;
+}
+
 function reveal(view, padding = 0) {
   const {width = innerWidth, height = innerHeight} = view;
   // Include the extra border of the cached view, so the next drag
@@ -62,11 +73,20 @@ function reveal(view, padding = 0) {
     ring.hidden = e < -radius || e > width + radius ||
                   f < -radius || f > height + radius;
     if (ring.hidden) continue;
-    // At a distance give the title the room normally used for ticks.
+    // Graduations and counts come into focus together as the 40-unit
+    // inscription grows through 8 px.
+    revealDetail(ring.bezel, 40 * a, 8, 3);
     // Keep the same circular baseline throughout the zoom.
-    ring.bezel.omit = 40 * a < 8;
     const name = ring.name;
     name.preferred = Math.max(name.em, Math.min(name.em * 1.7, 14 / a));
+    const mini = ring.mini;
+    if (mini && mini.blend < 1) {
+      // Both layers print the name. Match their letter spacing while
+      // they overlap (the miniature's radius is 100 instead of 500).
+      const title = mini.labels[0], em = +title.getAttribute('font-size');
+      title.preferred = em + (name.preferred / 5 - em) * mini.blend;
+      name.preferred = 5 * title.preferred;
+    }
     if (ring.children) {
       revealInset(ring, view);
       const m = matrix.multiply(ring.map);
@@ -76,7 +96,7 @@ function reveal(view, padding = 0) {
     }
     ring.compact = ring.waves[0]?.diameter * a < 4;
     ring.visible = !ring.compact && a > 1 ? visible(ring.index ??= traceIndex(ring.traces), e, f, a) : null;
-    for (const el of ring.labels) el.omit = el.em * a < 9;
+    for (const el of ring.labels) revealDetail(el, el.em * a, 9);
     for (const run of ring.expansions) {
       const expand = run.firstElementChild.em * a >= 10;
       run.omit = !expand;

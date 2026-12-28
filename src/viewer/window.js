@@ -32,6 +32,8 @@ function windowCopy({view, width, height, isolate}, ink) {
   if (focused) svg.classList.add('focused');
   function copy(source, parent, unit, text = true) {
     if (source.omit || source.module?.hidden || source.classList.contains('region')) return;
+    // A static proof uses the legibility threshold and full-strength ink.
+    if (source.fade < .5) return;
     if (isolate && ((source.line && outside.has(source.line)) ||
         (source.ring === isolate && /^(in|out) /.test(source.dataset.port)))) return;
     if (source.wave?.ring && unit > 1 && !visibleSpoke(source.wave.ring, source.wave, width, height)) return;

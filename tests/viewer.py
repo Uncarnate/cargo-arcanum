@@ -1171,6 +1171,22 @@ def check_nested_map(page, path):
             sky.leads.every(g => g.strength > 0 && g.strength < .5 &&
                 g.line.dataset.trace === g.dataset.lead && g.line.leads.includes(g));
     }""")
+    # Enlarging a rim through 100 px used to add all the ticks, stars and
+    # counts in a single frame. The same zoom must look identical on return.
+    assert page.evaluate("""() => {
+        const sky = rings.get('sky');
+        const {a, e, f} = sky.position;
+        function opacity(radius) {
+            centerView(e, f, radius / (500 * a));
+            return sky.bezel.omit ? 0 : sky.bezel.fade;
+        }
+        const values = [55, 85, 99, 101, 115, 145].map(opacity);
+        const back = opacity(99);
+        fit();
+        return values[0] === 0 && values.at(-1) === 1 && values[2] === back &&
+            values[3] - values[2] < .05 && values.every((v, i) => !i || v > values[i-1]);
+    }""")
+    page.wait_for_function("zoom === 1 && !queue.size")
     # Pick both an external call and one drawn inside the miniature.
     page.mouse.click(*on_path(page, '[data-from="crate"] [data-trace] path'))
     expect(title).to_have_text("main → " + tick)
@@ -1214,8 +1230,12 @@ def check_nested_map(page, path):
         const wire = currentPin?.local;
         const path = wire.lastElementChild;
         const geometry = path.getAttribute('d');
-        for (const r of [38, 45, 39, 100, 185, 310, 38]) {
+        for (const r of [38, 45, 39, 50, 62, 100, 185, 310, 50, 38]) {
             centerView(e, f, r / (500 * a));
+            if (r === 50 && (Math.abs(ring.mini.blend - .5) > .001 ||
+                ring.name.preferred !== 5 * ring.mini.labels[0].preferred)) return false;
+            if (r < 40 && (ring.mini.blend || ring.mini.labels[0].preferred)) return false;
+            if (r >= 62 && ring.mini.blend !== 1) return false;
             const end = visibleMember(ids.get(name));
             const title = ring.active ? ring.name : ring.mini.labels[0];
             const arc = reference(title.firstElementChild);

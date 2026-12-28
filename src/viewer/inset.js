@@ -32,7 +32,11 @@ function revealInset(ring, view) {
   for (const child of ring.children) {
     const {a, e, f} = world(child);
     const unit = view.scale * a, radius = child.radius * unit + ring.padding;
-    child.open = !!child.full && 100 * unit >= (child.full.children ? 22 : 40);
+    // The detailed and miniature charts share a centre and rim. Blend
+    // their interiors while keeping a single target for tracing and hits.
+    const threshold = child.full?.children ? 22 : 40;
+    child.open = !!child.full && 100 * unit >= threshold;
+    child.blend = child.open ? zoomFade((100 * unit / threshold - 1) * 2) : 0;
     const x = view.cx + view.scale * e, y = view.cy + view.scale * f;
     child.omit = x < -radius || x > width + radius || y < -radius || y > height + radius;
     if (child.omit) continue;
@@ -40,7 +44,8 @@ function revealInset(ring, view) {
       if (view.layers) view.layers.add(ring);
       else scheduleDetail(ring);
     }
-    for (const text of child.labels) text.omit = unit * +text.getAttribute('font-size') < 7;
+    child.labels[0].preferred = null;
+    for (const text of child.labels) revealDetail(text, unit * +text.getAttribute('font-size'), 7);
   }
 }
 

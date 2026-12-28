@@ -2077,6 +2077,17 @@ function visibleSpoke(ring, wave, width = innerWidth, height = innerHeight) {
   return x > -px && x < width + px && y > -py && y < height + py;
 }
 
+// The same scale always yields the same ink, even when reversing a zoom.
+function zoomFade(t) {
+  t = Math.max(0, Math.min(1, t));
+  return t * t * (3 - 2 * t);
+}
+
+function revealDetail(element, size, threshold, range = 2) {
+  element.fade = zoomFade(.5 + (size - threshold) / (2 * range));
+  element.omit = element.fade === 0;
+}
+
 function reveal(view, padding = 0) {
   const {width = innerWidth, height = innerHeight} = view;
   // Include the extra border of the cached view, so the next drag
@@ -2101,11 +2112,20 @@ function reveal(view, padding = 0) {
     ring.hidden = e < -radius || e > width + radius ||
                   f < -radius || f > height + radius;
     if (ring.hidden) continue;
-    // At a distance give the title the room normally used for ticks.
+    // Graduations and counts come into focus together as the 40-unit
+    // inscription grows through 8 px.
+    revealDetail(ring.bezel, 40 * a, 8, 3);
     // Keep the same circular baseline throughout the zoom.
-    ring.bezel.omit = 40 * a < 8;
     const name = ring.name;
     name.preferred = Math.max(name.em, Math.min(name.em * 1.7, 14 / a));
+    const mini = ring.mini;
+    if (mini && mini.blend < 1) {
+      // Both layers print the name. Match their letter spacing while
+      // they overlap (the miniature's radius is 100 instead of 500).
+      const title = mini.labels[0], em = +title.getAttribute('font-size');
+      title.preferred = em + (name.preferred / 5 - em) * mini.blend;
+      name.preferred = 5 * title.preferred;
+    }
     if (ring.children) {
       revealInset(ring, view);
       const m = matrix.multiply(ring.map);
@@ -2115,7 +2135,7 @@ function reveal(view, padding = 0) {
     }
     ring.compact = ring.waves[0]?.diameter * a < 4;
     ring.visible = !ring.compact && a > 1 ? visible(ring.index ??= traceIndex(ring.traces), e, f, a) : null;
-    for (const el of ring.labels) el.omit = el.em * a < 9;
+    for (const el of ring.labels) revealDetail(el, el.em * a, 9);
     for (const run of ring.expansions) {
       const expand = run.firstElementChild.em * a >= 10;
       run.omit = !expand;
@@ -2294,7 +2314,11 @@ function revealInset(ring, view) {
   for (const child of ring.children) {
     const {a, e, f} = world(child);
     const unit = view.scale * a, radius = child.radius * unit + ring.padding;
-    child.open = !!child.full && 100 * unit >= (child.full.children ? 22 : 40);
+    // The detailed and miniature charts share a centre and rim. Blend
+    // their interiors while keeping a single target for tracing and hits.
+    const threshold = child.full?.children ? 22 : 40;
+    child.open = !!child.full && 100 * unit >= threshold;
+    child.blend = child.open ? zoomFade((100 * unit / threshold - 1) * 2) : 0;
     const x = view.cx + view.scale * e, y = view.cy + view.scale * f;
     child.omit = x < -radius || x > width + radius || y < -radius || y > height + radius;
     if (child.omit) continue;
@@ -2302,7 +2326,8 @@ function revealInset(ring, view) {
       if (view.layers) view.layers.add(ring);
       else scheduleDetail(ring);
     }
-    for (const text of child.labels) text.omit = unit * +text.getAttribute('font-size') < 7;
+    child.labels[0].preferred = null;
+    for (const text of child.labels) revealDetail(text, unit * +text.getAttribute('font-size'), 7);
   }
 }
 
@@ -2676,7 +2701,9 @@ function texture(ctx, ring, scale) {
     pen.globalAlpha = .82;
     for (const wave of ring.waves) stroke(pen, wave);
   }
+  ctx.globalAlpha = ring.mini?.blend ?? 1;
   ctx.drawImage(tile, e - width / 2, f - width / 2, width, width);
+  ctx.globalAlpha = 1;
 }
 
 function ink(ctx, el) {
@@ -2698,6 +2725,7 @@ function reference(el) {
 // are centred circular baselines. A lower arc has the opposite sweep.
 function inscription(ctx, el, size) {
   ctx.save();
+  if (el.fade != null) ctx.globalAlpha *= el.fade;
   ctx.fillStyle = tint(el.getAttribute('fill'));
   const font = size / 100;
   ctx.scale(font, font);
@@ -2742,9 +2770,10 @@ const readableName = (wave, scale) => wave.em * scale >= 11;
 function spoke(ctx, wave, scale) {
   wave.readable = readableName(wave, scale);
   if (!wave.readable) {
-    ctx.globalAlpha = .82;
+    const alpha = ctx.globalAlpha;
+    ctx.globalAlpha = alpha * .82;
     stroke(ctx, wave);
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = alpha;
     if (wave.diameter * scale < 4) return;
   }
   paintGroup(ctx, spokeLabel(wave), scale, wave.readable);
@@ -2769,28 +2798,37 @@ function paintGroup(ctx, group, scale, text = true) {
         if (el.omit || el.module?.hidden) break;
         if (el.open && el.full) {
           ctx.save();
+          ctx.globalAlpha *= el.blend;
           ctx.scale(el.gain, el.gain);
           paintGroup(ctx, el.full.element, scale * el.gain, text);
           ctx.restore();
+          if (el.blend < 1) {
+            ctx.save();
+            ctx.globalAlpha *= 1 - el.blend;
+            paintGroup(ctx, el, scale, text);
+            ctx.restore();
+          }
           break;
         }
         if (el.wave && scale > 1 && !visibleSpoke(el.wave.ring, el.wave)) break;
         if (el.ends || el.strength) {
           const visible = el.ends ? (el.inner || outer).visible : el.ring?.visible;
           if (!visible || visible.has(el)) {
-            if (el.strength) ctx.globalAlpha = el.strength;
+            const alpha = el.strength && ctx.globalAlpha;
+            if (el.strength) ctx.globalAlpha = alpha * el.strength;
             stroke(ctx, el.lastElementChild, 0, 1.8 / scale);
-            if (el.strength) ctx.globalAlpha = 1;
+            if (el.strength) ctx.globalAlpha = alpha;
           }
           break;
         }
         const node = el.localName === 'use' ? reference(el) : el;
         const t = transform(el);
-        if (!t) paintGroup(ctx, node, scale, text);
+        if (!t && el.fade == null) paintGroup(ctx, node, scale, text);
         else {
           ctx.save();
-          place(ctx, t);
-          paintGroup(ctx, node, scale * Math.hypot(t.a, t.b), text);
+          if (t) place(ctx, t);
+          if (el.fade != null) ctx.globalAlpha *= el.fade;
+          paintGroup(ctx, node, t ? scale * Math.hypot(t.a, t.b) : scale, text);
           ctx.restore();
         }
         break;
@@ -4006,6 +4044,8 @@ function windowCopy({view, width, height, isolate}, ink) {
   if (focused) svg.classList.add('focused');
   function copy(source, parent, unit, text = true) {
     if (source.omit || source.module?.hidden || source.classList.contains('region')) return;
+    // A static proof uses the legibility threshold and full-strength ink.
+    if (source.fade < .5) return;
     if (isolate && ((source.line && outside.has(source.line)) ||
         (source.ring === isolate && /^(in|out) /.test(source.dataset.port)))) return;
     if (source.wave?.ring && unit > 1 && !visibleSpoke(source.wave.ring, source.wave, width, height)) return;
