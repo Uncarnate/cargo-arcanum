@@ -24,6 +24,10 @@ for (const [parent, path] of atlas?.regions || []) {
   if (!parent) topLevel.set(name, region);
 }
 const ids = new Map(atlas?.nodes.map(([name], id) => [name, id]));
+const chartSignatures = new Map(JSON.parse($('#signatures')?.textContent || '[]'));
+function signature(name) {
+  return atlas ? atlas.nodes[ids.get(name)]?.[2] : chartSignatures.get(name);
+}
 const emptyModules = new Set(atlas?.empty);
 const members = new Map(), ports = new Map();
 const marks = new Map(), scopes = new Set(), rings = new Map();

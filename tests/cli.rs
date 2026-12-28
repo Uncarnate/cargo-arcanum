@@ -288,6 +288,65 @@ fn viewer_contains_the_whole_plate_without_network_or_source_literals() {
 }
 
 #[test]
+fn signatures_stop_at_the_body_and_keep_the_written_types() {
+    let dir = tempdir().unwrap();
+    let dir = dir.path();
+    fs::write(
+        dir.join("glass.rs"),
+        r#"
+        mod api {
+            struct Lens;
+            impl Lens {
+                /// Hidden documentation.
+                #[inline]
+                pub(crate) async unsafe fn focus<'a, const N: usize>(
+                    &'a mut self, /* a private comment */ mask: [u8; N],
+                ) -> &'a mut Self where Self: Sized { let secret_value = 5; self }
+                fn split(self) -> (u32,) { (0,) }
+            }
+            trait Open { fn open(&self); }
+            extern "C" fn launch() {}
+        }
+    "#,
+    )
+    .unwrap();
+    for view in ["constellation", "calls"] {
+        draw(
+            dir,
+            &[
+                "glass.rs",
+                "--item",
+                "api",
+                "--view",
+                view,
+                "-o",
+                "glass.html",
+            ],
+        );
+        let html = fs::read_to_string(dir.join("glass.html")).unwrap();
+        let key = if view == "calls" {
+            "signatures"
+        } else {
+            "index"
+        };
+        let index: serde_json::Value = serde_json::from_str(data(&html, key)).unwrap();
+        let rows = index.get("nodes").unwrap_or(&index).as_array().unwrap();
+        let signature = |name: &str| {
+            let row = rows.iter().find(|row| row[0] == name).unwrap();
+            row.as_array().unwrap().last().unwrap().as_str().unwrap()
+        };
+        assert_eq!(
+            signature("api::Lens::focus"),
+            "pub(crate) async unsafe fn focus<'a, const N: usize>(&'a mut self, mask: [u8; N]) -> &'a mut Self where Self: Sized"
+        );
+        assert_eq!(signature("api::Lens::split"), "fn split(self) -> (u32,)");
+        assert_eq!(signature("api::Open::open"), "fn open(&self)");
+        assert_eq!(signature("api::launch"), r#"extern "C" fn launch()"#);
+        assert!(!html.contains("Hidden documentation") && !html.contains("secret_value"));
+    }
+}
+
+#[test]
 fn selection_respects_inline_modules_impls_and_path_overrides() {
     let dir = tempdir().unwrap();
     let dir = dir.path();

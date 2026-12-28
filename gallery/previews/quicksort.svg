@@ -283,6 +283,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z" fill="#f9e2af"/>
 </g>
 <g transform="translate(0.000 38.000) rotate(0.0000) scale(0.910000)">
+<g class="plot">
 <g class="syntax">
 <circle cx="0.000" cy="0.000" r="453.000" stroke="#cdd6f4" stroke-width="0.800"/>
 <circle cx="0.000" cy="0.000" r="465.000" stroke="#f9e2af" stroke-width="1.250"/>
@@ -1236,6 +1237,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="-57.188" cy="-250.556" r="1.100" fill="#f9e2af"/>
 <!--/spoke--><path data-wave="23.1178" data-badge="45.4185" d="M-34.812 -308.963L-44.842 -397.982" stroke="#fab387" stroke-width="4.500" display="none"/>
 <path class="region" pointer-events="all" d="M-89.676 -392.896A403.000 403.000 0 0 1 0.000 -403.000L0.000 -249.000A249.000 249.000 0 0 0 -55.408 -242.757Z"/>
+</g>
 </g>
 </g>
 </g>

@@ -125,7 +125,7 @@ function dimSurroundings(svg) {
   const group = () => svg.ownerDocument.createElementNS(svg.namespaceURI, 'g');
   const drawing = svg.querySelector(':scope > [clip-path]') || svg;
   const back = group();
-  back.setAttribute('opacity', '.22');
+  back.setAttribute('opacity', svg.querySelector('.poster') ? '.46' : '.22');
   const shapes = drawing.querySelectorAll(':scope > :not(defs, title, rect, .selected)');
   if (!shapes.length) return;
   shapes[0].before(back);
@@ -154,7 +154,7 @@ function inPalette(copy, theme = palette.value) {
   const focused = copy.classList.contains('focused');
   if (focused && theme === 'ink') {
     // Inherit through SVG use instances, including their shadow trees.
-    copy.setAttribute('color', '#bcbcbc');
+    copy.setAttribute('color', copy.querySelector('.poster') ? '#929292' : '#bcbcbc');
     for (const el of copy.querySelectorAll('.neighbour')) el.setAttribute('color', '#707070');
     for (const el of copy.querySelectorAll('.selected, .heading, .map-key')) el.setAttribute('color', 'black');
   } else if (focused) {
@@ -175,7 +175,7 @@ function inPalette(copy, theme = palette.value) {
 const output = $('#output'), shape = $('#shape'), outputTheme = $('#output-theme');
 const background = $('#background'), proofImage = $('#proof img'), statusLine = $('#proof span');
 const saving = () => $('#output [name=format]:checked').value === 'svg';
-let proof, revision = 0;
+let proof, frameChosen, revision = 0;
 for (const option of palette.options) outputTheme.append(option.cloneNode(true));
 
 // A fixed sheet gets extra space on one axis. The other frames use
@@ -205,7 +205,8 @@ function setBackground(svg, fill) {
 }
 
 async function compose(area, ratio, theme, download, cancelled) {
-  if (area === 'whole') return vectorCopy();
+  const poster = ratio === Math.SQRT1_2;
+  if (area === 'whole') return poster ? wholePoster() : vectorCopy();
   const selected = area === 'selection';
   const labels = selected || !download ? captions() : [];
   const ink = theme === 'ink';
@@ -215,6 +216,10 @@ async function compose(area, ratio, theme, download, cancelled) {
     const {waves, lines, disks} = await selectionParts(items);
     if (cancelled()) return;
     single = !lines.length && !disks.length && waves.length === 1 && waves[0];
+    if (poster && atlas && items.length === 1 && !lines.length) {
+      const ring = disks[0] || single?.ring;
+      if (ring) return circlePoster(ring, single, ink, cancelled);
+    }
     // Keep the surrounding dial when the name will still print at
     // roughly eight points or larger on A4 or Letter.
     if (single?.ring && single.em >= 18) disks.push(single.ring);
@@ -297,13 +302,19 @@ async function refreshProof() {
   }
 }
 
+function defaultFrame(area) {
+  const circle = area === 'selection' && pins.size === 1 && rings.has(currentPin.item);
+  return circle && !saving() ? 'poster' : 'auto';
+}
+
 $('#print').onclick = () => {
   if (moving) settle();
   const selection = $('#output [value=selection]');
   selection.disabled = !currentPin;
   const area = currentPin ? 'selection' : cropped() ? 'view' : 'whole';
   $('#output [value=' + area + ']').checked = true;
-  shape.value = 'auto';
+  frameChosen = false;
+  shape.value = defaultFrame(area);
   background.checked = !!art.querySelector(':scope > rect');
   outputTheme.value = saving() ? palette.value : 'ink';
   output.showModal();
@@ -311,6 +322,8 @@ $('#print').onclick = () => {
   refreshProof();
 };
 output.onchange = event => {
+  if (event.target === shape) frameChosen = true;
+  if (event.target.name === 'area' && !frameChosen) shape.value = defaultFrame(event.target.value);
   if (event.target.name === 'format') outputTheme.value = saving() ? palette.value : 'ink';
   refreshProof();
 };

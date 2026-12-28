@@ -25,6 +25,7 @@ const SCRIPT: &str = concat!(
     include_str!("viewer/motion.js"),
     include_str!("viewer/viewport.js"),
     include_str!("viewer/window.js"),
+    include_str!("viewer/poster.js"),
     include_str!("viewer/export.js"),
 );
 
@@ -54,10 +55,23 @@ pub fn render(
     let mut html = header.replace("__NAME__", &escaped);
     html.push_str(drawing);
     html.push_str(&controls.replace("__NAME__", &escaped));
+    writeln!(
+        html,
+        r#"<script type="image/svg+xml" id="poster-border">{}</script>"#,
+        art::poster_border(root)
+    )
+    .unwrap();
     embed(&mut html, "latte", json!(BTreeMap::from(svg::LATTE)));
     type_index(&mut html, root, name, graph);
     if let Some((graph, atlas)) = graph.zip(overview) {
         map_index(&mut html, root, graph, atlas, layers);
+    } else if let Some(graph) = graph {
+        let signatures: Vec<_> = graph
+            .nodes
+            .iter()
+            .filter_map(|n| n.item.signature().map(|sig| (&n.path, sig)))
+            .collect();
+        embed(&mut html, "signatures", json!(signatures));
     }
     html.push_str(&footer.replace("__SCRIPT__", SCRIPT));
     html
@@ -153,7 +167,7 @@ fn map_index(
     let nodes: Vec<_> = graph
         .nodes
         .iter()
-        .map(|n| (&n.path, regions.nodes[n.id]))
+        .map(|n| (&n.path, regions.nodes[n.id], n.item.signature()))
         .collect();
     let empty: Vec<_> = graph
         .nodes

@@ -3,7 +3,7 @@
 use std::{collections::BTreeMap, rc::Rc};
 
 use ra_ap_syntax::{
-    AstNode, SyntaxNode, WalkEvent,
+    AstNode, SyntaxKind, SyntaxNode, WalkEvent,
     ast::{self, HasLoopBody, HasName, HasVisibility},
     match_ast,
 };
@@ -12,7 +12,7 @@ use ra_ap_syntax::{
 pub(super) struct Names {
     pub imports: Vec<Import>,
     pub calls: Vec<Call>,
-    pub function: bool,
+    pub signature: Option<String>,
     pub unrestricted: bool,
     pub crate_root: bool,
     pub implementation: Option<String>,
@@ -170,6 +170,48 @@ fn enter_block(block: &ast::BlockExpr, locals: &mut Bindings, imports: &mut Rc<V
     }
 }
 
+// Stop at the function's own body or semicolon. Braces in const generics
+// and semicolons inside array types are part of the signature.
+fn signature(function: &ast::Fn) -> String {
+    let mut text = String::new();
+    let mut space = false;
+    let mut walk = function.syntax().preorder_with_tokens();
+    while let Some(event) = walk.next() {
+        let WalkEvent::Enter(element) = event else {
+            continue;
+        };
+        if matches!(
+            element.kind(),
+            SyntaxKind::BLOCK_EXPR | SyntaxKind::SEMICOLON
+        ) && element.parent().as_ref() == Some(function.syntax())
+        {
+            break;
+        }
+        if ast::AnyAttr::can_cast(element.kind()) {
+            walk.skip_subtree();
+        } else if let Some(token) = element.into_token() {
+            if token.kind().is_trivia() {
+                space = !text.is_empty() && !text.ends_with('(');
+                continue;
+            }
+            if token.kind() == SyntaxKind::R_PAREN
+                && token
+                    .parent()
+                    .is_some_and(|p| ast::ParamList::can_cast(p.kind()))
+            {
+                if text.ends_with(',') {
+                    text.pop();
+                }
+            } else if space {
+                text.push(' ');
+            }
+            space = false;
+            text.push_str(token.text());
+        }
+    }
+    text
+}
+
 impl Names {
     pub fn module(scope: &SyntaxNode) -> Self {
         let mut names = Self::default();
@@ -208,7 +250,7 @@ impl Names {
 
     pub fn function(function: &ast::Fn) -> Self {
         let mut names = Self {
-            function: true,
+            signature: Some(signature(function)),
             unrestricted: matches!(
                 function.visibility().map(|v| v.kind()),
                 Some(ast::VisibilityKind::Pub)

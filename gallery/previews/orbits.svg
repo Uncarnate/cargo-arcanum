@@ -241,8 +241,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 </g>
 </g>
+<g class="summary">
 <g transform="translate(0.000 -405.000) rotate(0.0000) scale(1.000000)">
 <text y="4.5900" font-size="18.0000" fill="#cdd6f4">1 circle · 9 fn · 14 call sites</text>
+</g>
 </g>
 <g transform="translate(-422.000 394.000) rotate(0.0000) scale(1.000000)">
 <path d="M7 0H317L324 7V69L317 76H7L0 69V7Z" stroke="#9399b2" stroke-width="0.750"/>
@@ -404,6 +406,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="-344.819" cy="377.141" r="1.360" fill="#89b4fa"/>
 <circle cx="443.375" cy="-335.858" r="0.883" fill="#9399b2"/>
 <circle cx="-369.549" cy="341.929" r="0.992" fill="#9399b2"/>
+<g class="plot">
 <g transform="translate(0.000 0.000) rotate(0.0000) scale(4.244186)">
 <g data-functions="9" data-internal="14">
 <g data-kind="module" data-radius="86"><title>orrery</title>
@@ -877,6 +880,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 <!--/spoke--><path data-wave="20.7706" data-badge="46.2644" d="M-90.299 -248.094L-110.986 -304.930" stroke="#eba0ac" stroke-width="4.500" display="none"/>
 <path class="region" pointer-events="all" d="M-205.788 -254.127A327.000 327.000 0 0 1 -5.707 -326.950L-3.512 -201.221A201.252 201.252 0 0 0 -126.652 -156.402Z"/>
+</g>
 </g>
 </g>
 </g>

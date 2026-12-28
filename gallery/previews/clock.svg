@@ -864,8 +864,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 </g>
 </g>
+<g class="summary">
 <g transform="translate(0.000 -405.000) rotate(0.0000) scale(1.000000)">
 <text y="4.5900" font-size="18.0000" fill="#cdd6f4">3 circles · 5 fn · 5 call sites</text>
+</g>
 </g>
 <g transform="translate(-422.000 394.000) rotate(0.0000) scale(1.000000)">
 <path d="M7 0H317L324 7V69L317 76H7L0 69V7Z" stroke="#9399b2" stroke-width="0.750"/>
@@ -1029,6 +1031,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="362.625" cy="347.874" r="1.264" fill="#89b4fa"/>
 <circle cx="-399.391" cy="315.653" r="0.836" fill="#9399b2"/>
 <circle cx="-405.997" cy="327.529" r="0.756" fill="#9399b2"/>
+<g class="plot">
 <g data-from="crate" data-to="dial" data-count="2"><title>crate → dial × 2</title>
 <g data-trace="0 2" data-count="1"><title>clock → dial::hands::hour × 1</title>
 <path d="M73.846 -83.690L73.730 -79.994Q73.614 -76.299 73.715 -75.371Q73.815 -74.443 73.920 -73.516Q74.024 -72.588 74.132 -71.661Q74.241 -70.733 74.353 -69.806Q74.465 -68.879 74.581 -67.952Q74.698 -67.025 74.769 -63.484Q74.840 -59.943 71.664 -29.579Q68.488 0.785 98.480 30.151Q128.472 59.516 144.832 96.756Q161.192 133.996 160.082 174.075Q158.972 214.154 141.101 249.395Q123.230 284.636 92.470 308.501Q61.710 332.366 24.268 340.667Q-13.173 348.968 -13.340 343.657L-13.507 338.345" stroke="#f9e2af" stroke-width="0.873"/>
@@ -1490,6 +1493,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <path d="M15.297 486.760L15.705 499.753" stroke="#cdd6f4" stroke-width="2.500"/>
 <g transform="translate(14.952 475.765) rotate(358.2000) scale(1.000000)">
 <path d="M0 0L-6 16 0 12 6 16Z" fill="#cdd6f4"/>
+</g>
 </g>
 </g>
 </g>

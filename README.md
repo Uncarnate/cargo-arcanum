@@ -114,7 +114,7 @@ Open [the orbits example](gallery/orbits/arcanum.html?raw=true). Pick the [orrer
 
 The rose band groups the four methods of `Orbit`. A free function takes its module’s colour. A method takes its type’s colour. As you zoom in, each stroke opens into a sigil and name in the same colour. Colours can repeat, and identical names share a sigil. Check the path to tell them apart.
 
-Select a type band or choose **Types** in **Find** (`T` opens the filter directly) to browse declarations and their `impl` blocks. Try `Point`. It has fields and no methods, so it appears in the list without an extra spoke. Try `Orbit` and select `velocity` to follow its calls.
+Select a type band or choose **Types** in **Find** (`T` opens the filter directly) to browse declarations and their `impl` blocks. Try `Point`. It has fields and no methods, so it appears in the list without an extra spoke. Open `Orbit` and compare its method signatures. In `pub fn velocity(&self, day: f64) -> Point`, the method borrows the orbit and returns a point. Select it to see the signature alongside its calls.
 
 The index covers structs, enums, unions, traits and type aliases. Methods stay where their impls were written. When the call resolver can identify a declaration in another module, the two entries link to each other. Impl headings use the paths of the type and trait, omitting generic arguments, bounds and lifetimes.
 
@@ -176,7 +176,11 @@ Open **Print & export** to preview a drawing without moving the map. Choose what
 
 **SVG** starts with the viewer’s palette and the file’s background setting. Enable **Fill background** for an opaque image. A standalone SVG includes the font and shows a fixed level of detail. Use the HTML file to explore the nested circles.
 
-For either format you can change the output palette and frame. Square, poster and wallpaper use the dimensions of `--canvas`. A new frame adds space around a whole drawing or shows more context around a close-up. It keeps the original layout and leaves your view untouched.
+**For a wall poster**, select a module or crate, then open **Print & export**. **Print / PDF** starts on **Poster · A series** for a single circle. The circle gets its own border, with the internal calls intact and the neighbouring circles and their wires left off the sheet. Choose **Fit selection** to bring the surroundings back.
+
+For a function on the map, choose **Poster** to put its signature beneath the enclosing circle. A star just outside the rim points to its spoke.
+
+You can also choose **Poster** for the whole drawing or download it as an SVG to print at a larger size. Square, poster and wallpaper use the proportions of `--canvas`. Changing the frame leaves your view untouched.
 
 ## What the reader sees
 

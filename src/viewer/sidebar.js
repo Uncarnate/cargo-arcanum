@@ -345,6 +345,8 @@ function moduleDetails(label) {
 }
 
 function typeDetails(label) {
+  const declaration = signature(label);
+  if (declaration) add(list, 'code', declaration, 'signature');
   const owner = types.has(label) ? label : label.slice(0, Math.max(0, label.lastIndexOf('::')));
   const type = types.get(owner);
   if (type) {

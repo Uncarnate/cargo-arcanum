@@ -94,6 +94,7 @@ pub struct Svg {
     body: String,
     defs: String,
     symbols: usize,
+    pub sector_prefix: &'static str,
     font: lettering::Font,
     theme: Theme,
     scale: f64,
@@ -105,6 +106,7 @@ impl Svg {
             body: String::new(),
             defs: String::new(),
             symbols: 0,
+            sector_prefix: "sector",
             font: lettering::Font::new(),
             theme,
             scale: 1.,
@@ -383,21 +385,16 @@ impl Svg {
         if angles.peek().is_none() {
             return;
         }
-        let id = self.symbols;
+        let id = format!("{}{}", self.sector_prefix, self.symbols);
         self.symbols += 1;
         let start = self.body.len();
         draw(self);
-        writeln!(
-            self.defs,
-            r#"<g id="sector{id}">{}</g>"#,
-            &self.body[start..]
-        )
-        .unwrap();
+        writeln!(self.defs, r#"<g id="{id}">{}</g>"#, &self.body[start..]).unwrap();
         self.body.truncate(start);
         for a in angles {
             writeln!(
                 self.body,
-                r##"<use xlink:href="#sector{id}" transform="rotate({a:.4})"/>"##
+                r##"<use xlink:href="#{id}" transform="rotate({a:.4})"/>"##
             )
             .unwrap();
         }

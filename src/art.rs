@@ -15,6 +15,16 @@ use crate::{
     svg::*,
 };
 
+/// Reuse the print ornaments for a circle chosen after the HTML opens.
+pub fn poster_border(root: &Item) -> String {
+    let mut s = Svg::new(Theme::Mocha);
+    s.sector_prefix = "border";
+    s.group("poster", |s| {
+        margin::draw(s, &root.bands(), root.weight(), Canvas::Poster, |_| {});
+    });
+    s.finish("", Canvas::Poster, false)
+}
+
 pub fn portrait(
     item: &Item,
     name: &str,
@@ -26,7 +36,9 @@ pub fn portrait(
     let mut s = Svg::new(theme);
     margin::heading(&mut s, name, canvas);
     margin::draw(&mut s, &item.bands(), item.weight(), canvas, |s| {
-        s.group("syntax", |s| chart::syntax(s, item, path))
+        s.group("plot", |s| {
+            s.group("syntax", |s| chart::syntax(s, item, path))
+        })
     });
     s.finish(name, canvas, background)
 }
@@ -47,7 +59,7 @@ pub fn calls(
     } else {
         let weight = graph.nodes.iter().map(|node| node.item.weight()).sum();
         margin::draw(&mut s, &graph.bands(), weight, canvas, |s| {
-            chart::draw(s, name, graph, None)
+            s.group("plot", |s| chart::draw(s, name, graph, None))
         });
     }
     s.finish(name, canvas, background)

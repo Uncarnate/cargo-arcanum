@@ -36,7 +36,7 @@ function showType(path) {
   function methods(block) {
     for (const [name, index] of type.methods) {
       if (index !== block) continue;
-      const short = name.slice(path.length + 2);
+      const short = signature(name) || name.slice(path.length + 2);
       if (ids.has(name) || (graph && marks.has(name))) {
         button(results, short, e => { lookup.close(); follow(name, e.shiftKey) }, '›').className = 'method';
       } else {

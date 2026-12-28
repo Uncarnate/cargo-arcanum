@@ -1,7 +1,7 @@
 // Copy just the visible levels of the same world for print and SVG.
 // Definitions in separately compressed modules have local IDs, so import
 // each referenced arc or sigil exactly once and give it a fresh name.
-function windowCopy({view, width, height}, ink) {
+function windowCopy({view, width, height, isolate}, ink) {
   const {scale, cx, cy} = view;
   const make = (name, attrs = {}) => {
     const el = art.ownerDocument.createElementNS(art.namespaceURI, name);
@@ -24,10 +24,16 @@ function windowCopy({view, width, height}, ink) {
   const work = make('g', {transform: 'translate(' + cx + ' ' + cy + ') scale(' + scale + ')'});
   svg.append(clip);
   clip.append(work);
-  const selected = printParts();
-  if (currentPin) svg.classList.add('focused');
+  // A poster of one circle has no neighbouring map. Drop the external
+  // wires all the way down, including any continuations inside children.
+  const outside = new Set(isolate?.leads?.map(lead => lead.line));
+  const focused = currentPin && (!isolate || currentPin.local);
+  const selected = focused ? printParts() : new Map();
+  if (focused) svg.classList.add('focused');
   function copy(source, parent, unit, text = true) {
     if (source.omit || source.module?.hidden || source.classList.contains('region')) return;
+    if (isolate && ((source.line && outside.has(source.line)) ||
+        (source.ring === isolate && /^(in|out) /.test(source.dataset.port)))) return;
     if (source.wave?.ring && unit > 1 && !visibleSpoke(source.wave.ring, source.wave, width, height)) return;
     if (source.detail !== undefined) {
       const readable = readableName(source, unit);
@@ -86,8 +92,14 @@ function windowCopy({view, width, height}, ink) {
     parent.append(node);
     return node;
   }
-  for (const child of art.children) {
-    if (!['defs', 'title', 'rect'].includes(child.localName)) copy(child, work, scale);
+  if (isolate) {
+    const unit = scale * world(isolate.element).a;
+    work.setAttribute('transform', 'translate(' + width/2 + ' ' + height/2 + ') scale(' + unit + ')');
+    copy(isolate.element, work, unit);
+  } else {
+    for (const child of art.children) {
+      if (!['defs', 'title', 'rect'].includes(child.localName)) copy(child, work, scale);
+    }
   }
   return svg;
 }

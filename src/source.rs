@@ -59,7 +59,11 @@ impl Item {
     }
 
     pub fn is_function(&self) -> bool {
-        self.names.function
+        self.signature().is_some()
+    }
+
+    pub fn signature(&self) -> Option<&str> {
+        self.names.signature.as_deref()
     }
 
     /// Only the written `pub`. Enclosing modules and re-exports can affect reachability.

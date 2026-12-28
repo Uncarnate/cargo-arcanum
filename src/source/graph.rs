@@ -113,7 +113,7 @@ impl<'paths, 'a> Index<'paths, 'a> {
                 .collect(),
         };
         for (id, (path, item)) in nodes.iter().enumerate() {
-            if !item.names.function {
+            if !item.is_function() {
                 continue;
             }
             index.insert(path.to_string(), id);
@@ -316,12 +316,12 @@ impl<'a> Graph<'a> {
         let mut nodes: Vec<_> = paths
             .iter()
             .filter(|(_, item)| {
-                item.names.function
+                item.is_function()
                     || (item.role == Role::Module
                         && !item.children.iter().any(|c| {
                             c.role == Role::Module
-                                || c.names.function
-                                || c.children.iter().any(|m| m.names.function)
+                                || c.is_function()
+                                || c.children.iter().any(Item::is_function)
                         }))
             })
             .collect();

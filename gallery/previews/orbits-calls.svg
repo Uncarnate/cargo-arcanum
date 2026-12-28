@@ -277,6 +277,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="443.375" cy="-335.858" r="0.883" fill="#9399b2"/>
 <circle cx="-369.549" cy="341.929" r="0.992" fill="#9399b2"/>
 <g transform="translate(0.000 38.000) rotate(0.0000) scale(0.910000)">
+<g class="plot">
 <use xlink:href="#sector0" transform="rotate(120.0000)"/>
 <use xlink:href="#sector0" transform="rotate(160.0000)"/>
 <use xlink:href="#sector0" transform="rotate(240.0000)"/>
@@ -784,6 +785,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 <!--/spoke--><path data-wave="25.7212" data-badge="55.1000" d="M-107.942 -296.567L-133.559 -366.950" stroke="#eba0ac" stroke-width="4.500" display="none"/>
 <path class="region" pointer-events="all" d="M-247.323 -305.418A393.000 393.000 0 0 1 -6.859 -392.940L-4.258 -243.963A244.000 244.000 0 0 0 -153.554 -189.624Z"/>
+</g>
 </g>
 </g>
 </svg>

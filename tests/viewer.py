@@ -163,8 +163,10 @@ def open_output(page, area=None, mode=None):
     page.wait_for_function("proof && proofImage.complete && proofImage.naturalWidth > 0")
 
 
-def download_svg(page, area):
+def download_svg(page, area, frame=None):
     open_output(page, area, "svg")
+    if frame:
+        page.locator("#shape").select_option(frame)
     with page.expect_download() as download:
         page.locator("#save").click()
     expect(page.locator("#output")).to_be_hidden()
@@ -188,6 +190,9 @@ def check_output(page):
     expect(selection).to_be_disabled()
     expect(page.locator("#output-theme")).to_have_value("ink")
     assert page.evaluate("!!proof.svg.querySelector('.map-key')")
+    page.locator("#shape").select_option("poster")
+    page.wait_for_function("proof && proof.svg.querySelector('.poster .map-key')")
+    assert page.evaluate("!!proof.svg.querySelector('.poster .heading')")
     page.keyboard.press("Escape")
 
     curve = on_path(page, '[data-from="crate"][data-to="dial"] [data-trace] path')
@@ -248,6 +253,53 @@ def check_output(page):
     open_output(page)
     expect(page.locator("#output input[value=view]")).to_be_checked()
     expect(selection).to_be_disabled()
+    page.keyboard.press("Escape")
+    page.keyboard.press("0")
+
+
+def check_poster(page):
+    """A wall print contains a complete dial, independent of the live crop."""
+    page.locator("#trace").select_option("dial")
+    page.evaluate("centerView(-450, -450, 5)")
+    before = page.evaluate("[bookmark(), history.length]")
+    open_output(page)
+    expect(page.locator("#shape")).to_have_value("poster")
+    assert page.evaluate("""() => {
+        const svg = proof.svg;
+        const ids = [...svg.querySelectorAll('[id]')].map(el => el.id);
+        return ids.length === new Set(ids).size &&
+            [...svg.querySelectorAll('use, textPath')].every(el => ids.includes(el.href.baseVal.slice(1))) &&
+            svg.querySelectorAll('#lettering').length === 1 &&
+            svg.querySelectorAll('[data-kind=module]').length === 1 &&
+            !svg.querySelector('[data-from], [data-lead], [data-port^="in "], [data-port^="out "]') &&
+            svg.querySelectorAll('[data-trace]').length === 2 &&
+            svg.querySelector('.poster').textContent.includes('clock::dial');
+    }""")
+    if page.context.browser.browser_type.name == "chromium":
+        for paper in ("A4", "Letter"):
+            pdf = page.pdf(format=paper, prefer_css_page_size=True)
+            assert len(re.findall(rb"/Type\s*/Page\b", pdf)) == 1
+    page.locator("#output input[value=svg]").check()
+    with page.expect_download() as download:
+        page.locator("#save").click()
+    svg = ElementTree.parse(download.value.path()).getroot()
+    assert (svg.get("width"), svg.get("height")) == ("2160", "3055")
+    assert svg.find(".//*[@class='poster']") is not None
+    assert svg.find(".//{*}image") is None
+    assert page.evaluate("[bookmark(), history.length]") == before
+    page.keyboard.press("Escape")
+    page.keyboard.press("0")
+    page.keyboard.press("/")
+    page.get_by_role("searchbox").fill("dial::hands::hour")
+    page.keyboard.press("Enter")
+    expect(page.locator(".selection")).to_have_text("dial::hands::hour")
+    open_output(page, mode="paper")
+    expect(page.locator("#shape")).to_have_value("auto")
+    page.locator("#shape").select_option("poster")
+    page.wait_for_function("proof && proof.svg.querySelector('.poster')")
+    assert page.evaluate("proof.svg.querySelector('.poster').textContent.includes('pub fn hour(')")
+    assert page.evaluate("!!proof.svg.querySelector('[data-kind=member].selected')")
+    page.keyboard.press("Escape")
     page.keyboard.press("Escape")
     page.keyboard.press("0")
 
@@ -404,6 +456,7 @@ def check(engine, path, crowded, types, dense, seal, nested, workspace, chart, p
     expect(page.locator("nav button")).to_have_text(["Find", "Print & export"])
     page.keyboard.press("Escape")
     check_output(page)
+    check_poster(page)
     check_wheel(page)
     check_multiple(page)
     check_list_traces(page)
@@ -791,10 +844,12 @@ def check_types(page, path):
     results.get_by_role("button", name="optics::Lens").tap()
     expect(results.locator("h3")).to_have_text("impl optics::Lens")
     expect(results.locator("h4")).to_have_count(2)
+    expect(results).to_contain_text("fn focus(&mut self) -> f64")
     results.locator("button.method").filter(has_text="focus").tap()
     expect(page.locator(".selection")).to_have_text("optics::Lens::focus")
     open_details(page)
     expect(page.locator("aside")).to_contain_text("impl Adjust for Lens")
+    expect(page.locator("aside .signature")).to_have_text("fn focus(&mut self) -> f64")
     expect(page.get_by_role("button", name="optics::Lens::polish", exact=True)).to_be_visible()
 
     page.locator("#up").tap()
@@ -1320,7 +1375,17 @@ def check_workspace(page, path):
         const pixels = context(overlay).getImageData(e*d-r, f*d-r, 2*r, 2*r);
         return !overlay.hidden && pixels.data.every((v, i) => i%4 !== 3 || v === 0);
     }""", library)
-    svg = download_svg(page, "selection")
+    open_output(page, "selection", "paper")
+    page.locator("#shape").select_option("poster")
+    page.wait_for_function("proof && proof.svg.querySelector('.poster')")
+    assert page.evaluate("""() => {
+        const svg = proof.svg;
+        return svg.querySelectorAll('.crate-frame').length === 1 &&
+            !svg.querySelector('[data-lead], [data-from]') &&
+            !!svg.querySelector('[data-trace]');
+    }""")
+    page.keyboard.press("Escape")
+    svg = download_svg(page, "selection", "auto")
     inside = svg.findall(".//*[@data-kind='crate'][@class='selected']//*[@data-lead]")
     assert len(inside) == 2 and all(float(g.get("stroke-opacity")) < 1 for g in inside)
     # Only the segment through the enclosing package is emphasized.
@@ -1448,7 +1513,7 @@ def drawings(folder):
             struct Data;
             mod filters { mod colour { fn red() {} fn blue() {} } }
             impl Lens { fn polish(&self) {} }
-            impl Adjust for Lens { fn focus(&self) { self.polish(); } }
+            impl Adjust for Lens { fn focus(&mut self) -> f64 { self.polish(); 0.5 } }
         }
     """, encoding="utf-8")
     dense = Path(folder) / "dense.rs"

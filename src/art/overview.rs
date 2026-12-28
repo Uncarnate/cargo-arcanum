@@ -35,16 +35,20 @@ pub fn draw(
         "circles"
     };
     let summary = format!("{circles} {unit} · {}", super::summary(graph));
-    s.at(Point(0., 95. - height / 2.), 0., 1., |s| {
-        s.identifier(&summary, 0., 408., 18., SILVER);
+    s.group("summary", |s| {
+        s.at(Point(0., 95. - height / 2.), 0., 1., |s| {
+            s.identifier(&summary, 0., 408., 18., SILVER);
+        });
     });
     legend(s, width, height, cargo);
     let disks = layout::constellation(atlas, canvas);
     margin::sky(s, &graph.bands(), canvas, &disks);
 
     let mut ends = chart::Terminals::new(atlas);
-    connect(s, atlas, graph, &disks, &mut ends, false);
-    draw_circles(s, atlas, graph, &disks, ends, canvas, layers);
+    s.group("plot", |s| {
+        connect(s, atlas, graph, &disks, &mut ends, false);
+        draw_circles(s, atlas, graph, &disks, ends, canvas, layers);
+    });
 }
 
 // A nested layer contains only the insides of its circles. Their positions

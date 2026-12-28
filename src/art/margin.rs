@@ -67,6 +67,7 @@ pub(super) fn sky(s: &mut Svg, bands: &[u32; 32], canvas: Canvas, disks: &[Disk]
             let (x, y) = (p.0.abs(), p.1.abs());
             if x.hypot(y) < 485.
                 || (p.1 < 100. - height / 2. && x < 440.)
+                || (canvas == Canvas::Poster && p.1 > height / 2. - 110. && x < 440.)
                 || (!disks.is_empty() && y > height / 2. - 110.)
                 || disks
                     .iter()

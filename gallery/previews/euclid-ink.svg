@@ -219,10 +219,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="-446.950" cy="396.608" r="0.934" fill="#000"/>
 <circle cx="378.269" cy="-600.409" r="0.672" fill="#000"/>
 <circle cx="-407.456" cy="-574.977" r="0.799" fill="#000"/>
-<g transform="translate(333.524 609.093) rotate(0.0000) scale(0.657471)">
-<path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z" fill="#000"/>
-</g>
-<circle cx="419.298" cy="-413.139" r="1.450" fill="#000"/>
+<circle cx="-282.328" cy="458.182" r="0.654" fill="#000"/>
+<circle cx="-430.175" cy="412.651" r="1.276" fill="#000"/>
 <circle cx="-290.578" cy="-601.366" r="1.033" fill="#000"/>
 <circle cx="418.735" cy="-576.270" r="1.204" fill="#000"/>
 <circle cx="-383.779" cy="-570.285" r="1.089" fill="#000"/>
@@ -239,7 +237,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="279.389" cy="586.285" r="0.975" fill="#000"/>
 <circle cx="331.438" cy="-456.109" r="0.906" fill="#000"/>
 <circle cx="-391.963" cy="567.791" r="1.342" fill="#000"/>
-<circle cx="184.236" cy="637.711" r="0.885" fill="#000"/>
+<circle cx="-194.222" cy="-515.014" r="0.940" fill="#000"/>
 <circle cx="349.660" cy="-336.936" r="0.957" fill="#000"/>
 <circle cx="-367.285" cy="-445.824" r="0.786" fill="#000"/>
 <circle cx="-271.268" cy="-557.996" r="0.988" fill="#000"/>
@@ -267,15 +265,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z" fill="#000"/>
 </g>
 <circle cx="377.485" cy="-517.616" r="1.074" fill="#000"/>
-<circle cx="194.715" cy="619.658" r="1.336" fill="#000"/>
+<circle cx="220.878" cy="513.291" r="1.109" fill="#000"/>
 <circle cx="-237.104" cy="-554.389" r="1.288" fill="#000"/>
 <circle cx="313.041" cy="-380.152" r="0.706" fill="#000"/>
 <circle cx="243.687" cy="441.476" r="1.471" fill="#000"/>
 <circle cx="-435.240" cy="382.990" r="0.646" fill="#000"/>
-<circle cx="340.084" cy="639.757" r="0.604" fill="#000"/>
-<circle cx="-324.131" cy="645.470" r="1.295" fill="#000"/>
-<circle cx="-209.227" cy="-461.308" r="1.074" fill="#000"/>
-<circle cx="249.317" cy="653.525" r="0.748" fill="#000"/>
+<circle cx="-443.794" cy="312.331" r="0.844" fill="#000"/>
+<circle cx="-314.851" cy="593.324" r="0.705" fill="#000"/>
+<circle cx="-357.152" cy="448.049" r="0.642" fill="#000"/>
+<circle cx="-237.619" cy="-429.023" r="0.786" fill="#000"/>
 <g transform="translate(-265.066 -540.539) rotate(0.0000) scale(0.664115)">
 <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z" fill="#000"/>
 </g>
@@ -288,7 +286,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <circle cx="-281.495" cy="-520.495" r="1.090" fill="#000"/>
 <circle cx="277.989" cy="466.328" r="1.428" fill="#000"/>
 <circle cx="289.354" cy="501.904" r="1.083" fill="#000"/>
-<circle cx="-137.284" cy="641.903" r="0.867" fill="#000"/>
+<circle cx="-158.975" cy="-483.280" r="1.048" fill="#000"/>
 <circle cx="377.627" cy="-496.801" r="1.253" fill="#000"/>
 <circle cx="376.563" cy="539.653" r="1.456" fill="#000"/>
 <circle cx="314.858" cy="-392.344" r="1.171" fill="#000"/>
@@ -473,6 +471,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 </g>
 </g>
+<g class="plot">
 <g class="syntax">
 <circle cx="0.000" cy="0.000" r="453.000" stroke="#000" stroke-width="0.800"/>
 <circle cx="0.000" cy="0.000" r="465.000" stroke="#000" stroke-width="1.250"/>
@@ -950,6 +949,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 <!--/spoke--><path data-wave="29.0000" data-badge="56.0000" d="M-83.489 -311.584L-103.379 -385.815" stroke="#000" stroke-width="4.500" display="none"/>
 <path class="region" pointer-events="all" d="M-201.500 -349.008A403.000 403.000 0 0 1 -0.000 -403.000L-0.000 -249.000A249.000 249.000 0 0 0 -124.500 -215.640Z"/>
+</g>
 </g>
 </g>
 </svg>
