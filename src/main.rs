@@ -46,6 +46,10 @@ struct Args {
     #[arg(long)]
     workspace: bool,
 
+    /// Include test functions, test-only code and Cargo integration tests
+    #[arg(long)]
+    tests: bool,
+
     /// Path to the Cargo.toml to read
     #[arg(long)]
     manifest_path: Option<PathBuf>,
@@ -99,12 +103,13 @@ fn main() -> Result<()> {
     }
 
     let root = if let Some(file) = &args.file {
-        source::standalone(file)?
+        source::standalone(file, args.tests)?
     } else {
         source::cargo(
             args.manifest_path.as_deref(),
             args.package.as_deref(),
             args.workspace,
+            args.tests,
         )?
     };
 

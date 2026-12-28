@@ -2,6 +2,7 @@
 //! including inline modules and literal #[path] attributes.
 mod atlas;
 mod calls;
+mod filter;
 mod graph;
 mod marks;
 
@@ -156,17 +157,29 @@ impl Item {
     }
 }
 
-pub fn standalone(file: &Path) -> Result<Item> {
+fn test_hint(tests: bool) -> &'static str {
+    if tests {
+        ""
+    } else {
+        ". Pass --tests to include test code"
+    }
+}
+
+pub fn standalone(file: &Path, tests: bool) -> Result<Item> {
     let name = file
         .file_stem()
         .context("expected a Rust file")?
         .to_string_lossy();
-    let mut root = Reader::new(Edition::CURRENT).file(file, name.into_owned(), true)?;
-    ensure!(
-        !root.children.is_empty(),
-        "no named Rust items in {}",
-        file.display()
-    );
+    let mut root = Reader::new(Edition::CURRENT, tests)
+        .file(file, name.into_owned(), true)?
+        .filter(|root| !root.children.is_empty())
+        .with_context(|| {
+            format!(
+                "no named Rust items in {}{}",
+                file.display(),
+                test_hint(tests)
+            )
+        })?;
     // A file containing just an algorithm should be a portrait of that algorithm.
     if root.children.len() == 1 && root.children[0].role != Role::Module {
         return Ok(root.children.remove(0));
@@ -175,7 +188,12 @@ pub fn standalone(file: &Path) -> Result<Item> {
     Ok(root)
 }
 
-pub fn cargo(manifest: Option<&Path>, package: Option<&str>, workspace: bool) -> Result<Item> {
+pub fn cargo(
+    manifest: Option<&Path>,
+    package: Option<&str>,
+    workspace: bool,
+    tests: bool,
+) -> Result<Item> {
     let mut cmd = MetadataCommand::new();
     if let Some(path) = manifest {
         cmd.manifest_path(path);
@@ -198,8 +216,17 @@ pub fn cargo(manifest: Option<&Path>, package: Option<&str>, workspace: bool) ->
     };
     packages.sort_by_key(|p| &p.name);
     ensure!(!packages.is_empty(), "no packages to render");
-    if let [pkg] = packages.as_slice() {
-        return read_package(pkg);
+    let mut roots = packages
+        .into_iter()
+        .filter_map(|pkg| read_package(pkg, tests).transpose())
+        .collect::<Result<Vec<_>>>()?;
+    ensure!(
+        !roots.is_empty(),
+        "no Cargo targets to draw{}",
+        test_hint(tests)
+    );
+    if roots.len() == 1 {
+        return Ok(roots.remove(0));
     }
     // A virtual workspace has no package of its own. Use its directory
     // even when invoked inside a member or with an absolute manifest path.
@@ -211,59 +238,62 @@ pub fn cargo(manifest: Option<&Path>, package: Option<&str>, workspace: bool) ->
         .or_else(|| meta.workspace_root.file_name())
         .filter(|name| !name.contains("::") && !name.chars().any(char::is_control))
         .unwrap_or("workspace");
-    let roots = packages
-        .into_iter()
-        .map(read_package)
-        .collect::<Result<_>>()?;
     Ok(Item::module(name.into(), roots))
 }
 
-fn read_package(pkg: &Package) -> Result<Item> {
-    let mut targets = Vec::new();
-    let included = pkg
+fn read_package(pkg: &Package, tests: bool) -> Result<Option<Item>> {
+    let mut targets: Vec<Item> = Vec::new();
+    let mut included: Vec<_> = pkg
         .targets
         .iter()
-        .filter(|t| !(t.is_example() || t.is_test() || t.is_bench() || t.is_custom_build()));
-    for t in included.clone() {
-        let mut name = t.name.replace('-', "_");
-        // Cargo substitutes underscores in library names but keeps hyphens in binaries.
-        if t.is_bin()
-            && included
-                .clone()
-                .any(|other| !other.is_bin() && other.name.replace('-', "_") == name)
-        {
-            name.push_str("_bin");
+        .filter(|t| !(t.is_example() || t.is_bench() || t.is_custom_build()))
+        .filter(|t| tests || !t.is_test())
+        .collect();
+    // Reserve the library's import name first. Adding integration tests
+    // must never rename a library or binary that a call already points to.
+    included.sort_by_key(|t| (t.is_test(), t.is_bin()));
+    for t in included {
+        let used = |name: &str| targets.iter().any(|target| target.name == name);
+        let mut base = t.name.replace('-', "_");
+        if t.is_test() {
+            base.push_str("_test");
+        } else if t.is_bin() && used(&base) {
+            base.push_str("_bin");
         }
-        let mut reader = Reader::new(t.edition.as_str().parse()?);
-        let mut target = reader.file(t.src_path.as_std_path(), name, true)?;
-        target.names.crate_root = true;
-        targets.push(target);
+        let mut name = base.clone();
+        let mut suffix = 1;
+        while used(&name) {
+            suffix += 1;
+            name = format!("{base}_{suffix}");
+        }
+        let mut reader = Reader::new(t.edition.as_str().parse()?, tests);
+        if let Some(mut target) = reader.file(t.src_path.as_std_path(), name, true)? {
+            target.names.crate_root = true;
+            targets.push(target);
+        }
     }
-    ensure!(
-        !targets.is_empty(),
-        "no library or binary targets in {}",
-        pkg.name
-    );
-    if targets.len() == 1 {
-        return Ok(targets.remove(0));
-    }
-    Ok(Item::module(pkg.name.replace('-', "_"), targets))
+    Ok(match targets.len() {
+        0 | 1 => targets.pop(),
+        _ => Some(Item::module(pkg.name.replace('-', "_"), targets)),
+    })
 }
 
 struct Reader {
     edition: Edition,
+    tests: bool,
     stack: Vec<PathBuf>,
 }
 
 impl Reader {
-    fn new(edition: Edition) -> Self {
+    fn new(edition: Edition, tests: bool) -> Self {
         Self {
             edition,
+            tests,
             stack: Vec::new(),
         }
     }
 
-    fn file(&mut self, file: &Path, name: String, root: bool) -> Result<Item> {
+    fn file(&mut self, file: &Path, name: String, root: bool) -> Result<Option<Item>> {
         let absolute = file
             .canonicalize()
             .with_context(|| format!("cannot open {}", file.display()))?;
@@ -281,6 +311,13 @@ impl Reader {
             let line = source[..offset].bytes().filter(|&b| b == b'\n').count() + 1;
             bail!("{}:{line}: {err}", file.display());
         }
+        let mut syntax = parsed.tree().syntax().clone();
+        if !self.tests {
+            let Some(filtered) = filter::without_tests(syntax) else {
+                return Ok(None);
+            };
+            syntax = filtered;
+        }
         let parent = file.parent().context("missing parent directory")?;
         let dir = if root || file.ends_with("mod.rs") {
             parent.to_owned()
@@ -288,11 +325,11 @@ impl Reader {
             file.with_extension("")
         };
         self.stack.push(absolute);
-        let items = self.items(parsed.tree().syntax(), &dir, parent)?;
+        let items = self.items(&syntax, &dir, parent)?;
         self.stack.pop();
         let mut module = Item::module(name, items);
-        module.names = calls::Names::module(parsed.tree().syntax());
-        Ok(module)
+        module.names = calls::Names::module(&syntax);
+        Ok(Some(module))
     }
 
     fn items(&mut self, scope: &SyntaxNode, dir: &Path, attr_dir: &Path) -> Result<Vec<Item>> {
@@ -302,7 +339,7 @@ impl Reader {
             use ast::Item::*;
             let role = match &item {
                 Module(m) => {
-                    items.push(self.module(m, dir, attr_dir)?);
+                    items.extend(self.module(m, dir, attr_dir)?);
                     continue;
                 }
                 Impl(block) => {
@@ -395,7 +432,7 @@ impl Reader {
         Ok(items)
     }
 
-    fn module(&mut self, m: &ast::Module, dir: &Path, attr_dir: &Path) -> Result<Item> {
+    fn module(&mut self, m: &ast::Module, dir: &Path, attr_dir: &Path) -> Result<Option<Item>> {
         let name = m.name().context("missing module name")?.text().to_string();
         let stem = name.trim_start_matches("r#");
         let path = m.attrs().find_map(|attr| {
@@ -415,7 +452,7 @@ impl Reader {
             let subdir = path.unwrap_or_else(|| dir.join(stem));
             let mut module = Item::module(name, self.items(list.syntax(), &subdir, &subdir)?);
             module.names = calls::Names::module(list.syntax());
-            return Ok(module);
+            return Ok(Some(module));
         }
         if let Some(path) = path {
             return self.file(&path, name, true);
@@ -433,7 +470,7 @@ impl Reader {
             "warning: could not locate module '{name}' in {}",
             dir.display()
         );
-        Ok(Item::module(name, Vec::new()))
+        Ok(Some(Item::module(name, Vec::new())))
     }
 }
 

@@ -300,7 +300,7 @@ fn signatures_stop_at_the_body_and_keep_the_written_types() {
                 /// Hidden documentation.
                 #[inline]
                 pub(crate) async unsafe fn focus<'a, const N: usize>(
-                    &'a mut self, /* a private comment */ mask: [u8; N],
+                    &'a mut self, #[cfg(test)] log: bool, /* a private comment */ mask: [u8; N],
                 ) -> &'a mut Self where Self: Sized { let secret_value = 5; self }
                 fn split(self) -> (u32,) { (0,) }
             }
@@ -344,6 +344,61 @@ fn signatures_stop_at_the_body_and_keep_the_written_types() {
         assert_eq!(signature("api::launch"), r#"extern "C" fn launch()"#);
         assert!(!html.contains("Hidden documentation") && !html.contains("secret_value"));
     }
+}
+
+#[test]
+fn tests_are_opt_in_for_source_files_and_nested_modules() {
+    let dir = tempdir().unwrap();
+    let dir = dir.path();
+    fs::write(
+        dir.join("sky.rs"),
+        r#"
+        mod tests { pub fn public_api() {} }
+        #[cfg(feature = "test")] fn optional() {}
+        #[cfg(any(test, feature = "mock"))] fn shared() {}
+        #[cfg(not(test))] fn normal() {}
+        #[test] fn unit() {}
+        #[tokio::test(flavor = "current_thread")] async fn asynchronous() {}
+        #[cfg(all(unix, test))] mod helpers { pub struct Fixture; }
+        #[cfg(not(any(unix, not(test))))] fn nested() {}
+        #[cfg(any(test, false))] fn boolean() {}
+        #[cfg_attr(not(test), cfg(test))] fn conditional() {}
+        fn hidden() { #![cfg(test)] }
+        mod inline { #![cfg(test)] fn inside() {} }
+        mod outside;
+    "#,
+    )
+    .unwrap();
+    fs::write(dir.join("outside.rs"), "#![cfg(test)] fn outside() {}").unwrap();
+    assert_eq!(
+        draw(dir, &["sky.rs", "--list"]),
+        "sky\nsky::normal\nsky::optional\nsky::shared\nsky::tests\nsky::tests::public_api\n"
+    );
+    let all = draw(dir, &["sky.rs", "--tests", "--list"]);
+    for path in [
+        "normal",
+        "unit",
+        "asynchronous",
+        "helpers::Fixture",
+        "nested",
+        "boolean",
+        "conditional",
+        "hidden",
+        "inline::inside",
+        "outside::outside",
+    ] {
+        assert!(all.contains(&format!("sky::{path}\n")), "{all}");
+    }
+    fails(dir, &["sky.rs", "-i", "unit"], "no item");
+    fails(dir, &["outside.rs", "--list"], "--tests");
+    assert_eq!(draw(dir, &["outside.rs", "--list", "--tests"]), "outside\n");
+
+    fs::write(
+        dir.join("night.rs"),
+        r#"#[cfg(test)] #[path="absent.rs"] mod fixtures; fn star() {}"#,
+    )
+    .unwrap();
+    assert_eq!(draw(dir, &["night.rs", "--list"]), "star\n");
 }
 
 #[test]
@@ -632,6 +687,30 @@ fn bad_inputs_fail_without_overwriting_source_or_an_existing_drawing() {
 }
 
 #[test]
+fn integration_tests_keep_the_library_importable_when_names_collide() {
+    let dir = tempdir().unwrap();
+    let dir = dir.path();
+    fs::write(
+        dir.join("Cargo.toml"),
+        "[package]\nname='fixture-test'\nversion='0.1.0'\nedition='2024'\n[lib]\npath='lib.rs'",
+    )
+    .unwrap();
+    fs::write(dir.join("lib.rs"), "pub fn shine() {}").unwrap();
+    fs::create_dir(dir.join("tests")).unwrap();
+    fs::write(
+        dir.join("tests/fixture.rs"),
+        "#[test] fn outside() { fixture_test::shine() }",
+    )
+    .unwrap();
+    assert_eq!(
+        draw(dir, &["--list"]),
+        "fixture_test\nfixture_test::shine\n"
+    );
+    let map = draw(dir, &["--tests", "-o", "-"]);
+    assert!(map.contains("fixture_test_2::outside → fixture_test::shine × 1"));
+}
+
+#[test]
 fn cargo_obeys_workspace_selection_and_keeps_library_and_binary_distinct() {
     let temp = tempdir().unwrap();
     let dir = temp.path();
@@ -684,10 +763,16 @@ fn cargo_obeys_workspace_selection_and_keeps_library_and_binary_distinct() {
     write("comet-trail/src/head/tail/mod.rs", "fn linger() {}");
     // Use deliberately invalid syntax in targets that should never be read.
     write("comet-trail/examples/ignored.rs", "fn bad(");
+    write("comet-trail/benches/ignored.rs", "fn bad(");
+    write(
+        "comet-trail/tests/comet-trail.rs",
+        "#[test] fn bright() { dust::sparkle() }",
+    );
     write("comet-trail/build.rs", "fn bad(");
     let paths = draw(dir, &["--list"]);
     assert!(paths.contains("comet_trail::comet_trail::head::tail::linger"));
     assert!(paths.contains("comet_trail::comet_trail_bin::main"));
+    assert!(!paths.contains("bright"));
     assert!(!paths.contains("dust"));
     let all = draw(dir, &["--workspace", "--list"]);
     let name = dir.file_name().unwrap().to_str().unwrap();
@@ -708,6 +793,9 @@ fn cargo_obeys_workspace_selection_and_keeps_library_and_binary_distinct() {
     assert!(map.contains(r#"data-from="comet_trail" data-to="dust" data-count="2""#));
     assert!(map.contains("comet_trail::comet_trail_bin::main → dust::sparkle × 2"));
     assert!(!map.contains(r#"data-to="sky""#));
+    let tested = draw(dir, &["--workspace", "--tests", "-o", "-"]);
+    assert!(tested.contains("comet_trail::comet_trail_test::bright → dust::sparkle × 1"));
+    assert!(tested.contains("comet_trail::comet_trail_bin::main → dust::sparkle × 2"));
     fails(dir, &["-p", "missing"], "not in this workspace");
     assert!(!dir.join("target").exists());
 

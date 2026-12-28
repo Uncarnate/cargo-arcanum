@@ -39,6 +39,31 @@ fn assert_edges<const N: usize>(svg: &str, expected: [((&str, &str), usize); N])
 const CLOCK: &str = include_str!("../gallery/clock/clock.rs");
 
 #[test]
+fn test_only_statements_and_imports_do_not_contribute_calls() {
+    let source = r#"
+        mod dial { pub fn angle() {} }
+        #[cfg(test)] use dial::angle as check;
+        fn now() {
+            dial::angle();
+            #[cfg(test)] check();
+            #[cfg(test)] { dial::angle(); }
+        }
+        #[test] fn noon() { check(); }
+    "#;
+    let normal = draw(source, &[]);
+    assert!(normal.contains("<title>now → dial::angle × 1</title>"));
+    assert!(!normal.contains("noon"));
+    let bare = "mod dial { pub fn angle() {} } fn now() { dial::angle(); }";
+    assert!(
+        normal == draw(bare, &[]),
+        "tests changed the default drawing"
+    );
+    let tested = draw(source, &["--tests"]);
+    assert!(tested.contains("<title>now → dial::angle × 3</title>"));
+    assert!(tested.contains("<title>noon → dial::angle × 1</title>"));
+}
+
+#[test]
 fn even_a_small_project_uses_one_constellation_with_directed_calls() {
     let svg = draw(CLOCK, &[]);
     for flags in [
