@@ -58,6 +58,10 @@ function windowCopy({view, width, height, isolate}, ink) {
       if (visible && !visible.has(source) && !selected.has(source)) return;
     }
     if (!text && source.localName === 'text') return;
+    // Reading a transform can consolidate rotations and scales into a
+    // matrix. Do it before cloning so even the first proof uses the same
+    // coordinates as a later one made after zooming.
+    const t = transform(source);
     const node = source.cloneNode(false);
     if (selected.has(source)) {
       node.classList.add(selected.get(source));
@@ -83,7 +87,6 @@ function windowCopy({view, width, height, isolate}, ink) {
       if (role === 'neighbour') weight = Math.max(connection.minWidth, Math.min(connection.maxWidth, width));
       node.setAttribute('stroke-width', weight / unit);
     }
-    const t = transform(source);
     if (t) unit *= Math.hypot(t.a, t.b);
     if (source.children.length) {
       for (const child of source.children) copy(child, node, unit, text);

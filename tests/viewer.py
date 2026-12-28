@@ -260,10 +260,14 @@ def check_output(page):
 def check_poster(page):
     """A wall print contains a complete dial, independent of the live crop."""
     page.locator("#trace").select_option("dial")
+    open_output(page)
+    on_screen = page.evaluate("proof.svg.outerHTML")
+    page.keyboard.press("Escape")
     page.evaluate("centerView(-450, -450, 5)")
     before = page.evaluate("[bookmark(), history.length]")
     open_output(page)
     expect(page.locator("#shape")).to_have_value("poster")
+    assert page.evaluate("proof.svg.outerHTML") == on_screen
     assert page.evaluate("""() => {
         const svg = proof.svg;
         const ids = [...svg.querySelectorAll('[id]')].map(el => el.id);
