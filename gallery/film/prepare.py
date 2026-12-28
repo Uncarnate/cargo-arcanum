@@ -1,22 +1,24 @@
 """Generate the offline film inputs from the current checkout and public examples."""
 
 import argparse
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "target" / "film"
+BEVY = "257d66e43afe776153eedb680bbf9171cd712f27"
 SEMVER = "f7714a1c3ebfc1ba3e72af7515158df2fcaa8eff"
 
 
-def prepare(projects):
+def prepare(projects, short):
     inputs = BUILD / "inputs"
     inputs.mkdir(parents=True, exist_ok=True)
 
     def draw(name, *args):
         subprocess.run(
             ["cargo", "run", "--locked", "--release", "--", *args, "-o", inputs / f"{name}.html"],
-            cwd=ROOT, check=True,
+            cwd=ROOT,
+            check=True,
         )
 
     def checkout(name, revision):
@@ -27,6 +29,9 @@ def prepare(projects):
         return project / "Cargo.toml"
 
     manifest = checkout("cargo-semver-checks", SEMVER)
+    if not short:
+        draw("bevy", "--workspace", "--manifest-path", checkout("bevy", BEVY))
+    draw("orbits", "gallery/orbits/orbits.rs")
     draw("arcanum")
     draw("cargo-semver-checks", "--manifest-path", manifest)
 
@@ -34,4 +39,6 @@ def prepare(projects):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("projects", type=Path, help="Parent directory of the public checkouts")
-    prepare(parser.parse_args().projects.resolve())
+    parser.add_argument("--short", action="store_true", help="Skip Bevy for the short and previews")
+    args = parser.parse_args()
+    prepare(args.projects.resolve(), args.short)

@@ -1,0 +1,54 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.920
+[Celesta and plucked strings]
+Arcanum maps the Rust crates in Bevy.
+
+00:00:04.000 --> 00:00:07.200
+Zoom into bevy_ecs.
+Each circle holds a module.
+
+00:00:07.250 --> 00:00:10.580
+Inside world, ribbons of calls
+connect smaller circles.
+
+00:00:10.700 --> 00:00:13.300
+Press / to find World::new.
+
+00:00:13.350 --> 00:00:16.150
+The map zooms in on its sigil.
+
+00:00:16.250 --> 00:00:19.900
+[The strings swell]
+Choose Show traces.
+
+00:00:19.950 --> 00:00:23.850
+Threads from 748 callers light up
+across the workspace.
+
+00:00:24.050 --> 00:00:27.790
+In cargo-semver-checks,
+a star follows one thread from main().
+
+00:00:27.850 --> 00:00:31.930
+It crosses into the library
+and reaches SemverQuery::all_queries().
+
+00:00:32.080 --> 00:00:35.060
+On the orrery, ticks along the rim
+mark functions declared pub.
+
+00:00:35.100 --> 00:00:37.720
+The velocity method returns a Point.
+
+00:00:37.800 --> 00:00:40.600
+Choose Print &amp; export, then Poster.
+The colours turn to ink.
+
+00:00:40.640 --> 00:00:43.380
+The same circle hangs on a wall,
+framed beside a brass orrery.
+
+00:00:43.460 --> 00:00:47.940
+Run cargo arcanum for one offline HTML file.
+[The last notes fade]

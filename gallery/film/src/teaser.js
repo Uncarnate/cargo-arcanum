@@ -1,6 +1,6 @@
 function makeFrames(film, motion, art) {
   const { canvas, ctx: c, paintGroup, glyph, sigils, wire, len, ramp, along, mapAt, pen } = film;
-  const { pose, distance, project } = motion;
+  const { pose, project } = motion;
   const {
     night,
     glow,
@@ -11,20 +11,15 @@ function makeFrames(film, motion, art) {
     emblem,
     label,
     separator,
-    cx,
-    cy,
     ink,
-    base,
     star,
     moon,
     pearl,
     blue,
     mint,
-    lavender,
-    rose,
     tau,
   } = art;
-  const framed = [61, 57, 1.045, 786, 360, 0.16];
+  const framed = [...pose(10.9).slice(0, 3), 786, 360, 0.16];
   const v = mapAt(...framed);
   const x = 287;
   const screen = (D) => project(v, along(D));
@@ -55,9 +50,11 @@ function makeFrames(film, motion, art) {
   c.scale(1.11, 1.11);
   emblem(0, glyph, star, -110, 42);
   label('Arcanum', 9, 105, star);
-  label('Follow a Rust call', 93, 40, moon);
+  label('Explore a Rust workspace', 93, 36, moon);
   separator(133);
-  label('cargo-semver-checks', 170, 23, mint, { code: true });
+  c.fillStyle = mint;
+  c.fill(new Path2D('M-167 160L-150 170L-167 180Z'));
+  label('Watch the tour · 0:48', 170, 24, mint, { code: true, x: 16 });
   c.restore();
   const mark = (a, b, g, col) => {
     c.save();
@@ -68,20 +65,16 @@ function makeFrames(film, motion, art) {
     paintGroup(c, g, 1.85);
     c.restore();
   };
-  const S = stop[0],
-    T = stop[1],
-    X = start[0],
-    Y = start[1];
   const guide = (src, dx, dy, name, col, g) => {
     const [x, y] = src,
       ax = x + dx,
       ay = y + dy;
     streak('M' + (x + 11) + ' ' + y + ' L' + (ax - 29) + ' ' + ay, col, 1.2, 0.8);
     mark(ax, ay, g, col);
-    label(name, ay, 40, col, { x: ax + (name === 'main()' ? 93 : 140) });
+    label(name, ay, 38, col, { x: ax + (name === 'main()' ? 93 : 140) });
   };
-  guide(stop, 1002 - stop[0], -78, 'all_queries()', blue, sigils[1]);
-  guide(start, 1002 - start[0], -57, 'main()', mint, sigils[0]);
+  guide(stop, 1016 - stop[0], -78, 'all_queries()', blue, sigils[1]);
+  guide(start, 1016 - start[0], -57, 'main()', mint, sigils[0]);
   const image = document.createElement('canvas');
   image.width = canvas.width;
   image.height = canvas.height;

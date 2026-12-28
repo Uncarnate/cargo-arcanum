@@ -1,9 +1,6 @@
 function makeFrames(film, motion, art) {
   const {
-    W,
-    H,
     vertical,
-    px,
     canvas,
     ctx: c,
     glyph,
@@ -31,15 +28,11 @@ function makeFrames(film, motion, art) {
     separator,
     cx,
     cy,
-    ink,
-    base,
     star,
     moon,
     pearl,
     blue,
     mint,
-    lavender,
-    rose,
     tau,
   } = art;
   function title(t) {
@@ -156,12 +149,12 @@ function makeFrames(film, motion, art) {
       }
       c.restore();
     };
-    flash(...project(v, [10.56958, 301.19478]), 6.8, 78, mint);
+    flash(...project(v, film.ends[0].badge), 6.8, 78, mint);
     flash(...screen(0), 7.36, 53, star);
     flash(...screen(firstLen), 10.28, 48, mint);
     flash(...screen(lastLen), 11.14, 48, mint);
     flash(...screen(len), 14.98, 78, star);
-    flash(...project(v, [156.14256, -132.06934]), 15.47, 60, blue);
+    flash(...project(v, film.ends[1].badge), 15.47, 60, blue);
     if (!op) return;
     c.save();
     c.globalAlpha *= op;
@@ -198,48 +191,14 @@ function makeFrames(film, motion, art) {
     point(x, y, 3.2, '#ffffff');
     c.restore();
   }
-  // Use a short shutter on fast portions of the move only. The map is
-  // planar, so projecting the same chart at neighbouring instants traces
-  // the in-frame motion of each line exactly. Type and glints stay sharp.
-  const aux = document.createElement('canvas');
-  aux.width = canvas.width;
-  aux.height = canvas.height;
-  const a = aux.getContext('2d', { alpha: false, willReadFrequently: true });
-  function shutter(t, v) {
-    const exposure = 0.265 / 60;
-    const left = pose(t - exposure / 2),
-      right = pose(t + exposure / 2);
-    let speed = Math.abs((right[2] - left[2]) / v.scale) * 430;
-    speed += Math.hypot((right[0] - left[0]) * v.scale, (right[1] - left[1]) * v.scale);
-    if (speed < 0.48) return;
-    const n = 2 * Math.ceil(clamp((speed * px) / 4.4, 1, 3)) + 1;
-    a.save();
-    a.resetTransform();
-    a.drawImage(canvas, 0, 0);
-    let k = 1;
-    for (let i = 1; i < n; i++) {
-      const time = t + (exposure * (i % 2 ? -1 : 1) * Math.ceil(i / 2)) / n;
-      const [x, y, s, tx, ty] = pose(time),
-        gain = s / v.scale;
-      const dx = (tx - x * s - v.cx * gain) * px,
-        dy = (ty - y * s - v.cy * gain) * px;
-      a.globalAlpha = 1 / ++k;
-      a.drawImage(canvas, dx, dy, canvas.width * gain, canvas.height * gain);
-    }
-    a.restore();
-    c.save();
-    c.resetTransform();
-    c.globalAlpha = ramp(speed, 0.48, 1.72);
-    c.drawImage(aux, 0, 0);
-    c.restore();
-  }
-  return (t, fmt = 'image/png', quality = 0.98) => {
+  const shutter = motionBlur(film, pose);
+  return (t, fmt = 'image/png', quality = 0.98, titles = title, clock = t) => {
     const v = mapAt(...pose(t));
     guide(t, v);
     shutter(t, v);
-    night(t, v);
+    night(clock, v);
     comet(t, v);
-    title(t);
+    titles(t);
     return fmt === 'none' ? '' : canvas.toDataURL(fmt, quality).split(',')[1];
   };
 }

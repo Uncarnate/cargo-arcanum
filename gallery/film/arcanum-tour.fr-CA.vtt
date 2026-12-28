@@ -1,0 +1,54 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.920
+[Célesta et cordes pincées]
+Arcanum cartographie les crates de Bevy.
+
+00:00:04.000 --> 00:00:07.200
+Zoomez sur bevy_ecs.
+Chaque cercle contient un module.
+
+00:00:07.250 --> 00:00:10.580
+Dans world, des rubans d’appels
+relient de plus petits cercles.
+
+00:00:10.700 --> 00:00:13.300
+Tapez / pour chercher World::new.
+
+00:00:13.350 --> 00:00:16.150
+La carte se rapproche de son symbole.
+
+00:00:16.250 --> 00:00:19.900
+[Les cordes prennent de l’ampleur]
+Choisissez Show traces.
+
+00:00:19.950 --> 00:00:23.850
+Les fils des 748 fonctions appelantes
+s’illuminent sur la carte.
+
+00:00:24.050 --> 00:00:27.790
+Dans cargo-semver-checks, une étoile
+suit un fil qui part de main().
+
+00:00:27.850 --> 00:00:31.930
+Elle entre dans la bibliothèque
+et rejoint SemverQuery::all_queries().
+
+00:00:32.080 --> 00:00:35.060
+Sur le planétaire, les graduations
+indiquent les fonctions déclarées pub.
+
+00:00:35.100 --> 00:00:37.720
+La méthode velocity renvoie un Point.
+
+00:00:37.800 --> 00:00:40.600
+Choisissez Print &amp; export, puis Poster.
+Les couleurs passent au noir.
+
+00:00:40.640 --> 00:00:43.380
+L’affiche encadrée est au mur,
+à côté d’un planétaire en laiton.
+
+00:00:43.460 --> 00:00:47.940
+cargo arcanum crée un fichier HTML
+à consulter hors ligne. [La musique s’éteint]

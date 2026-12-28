@@ -3,14 +3,12 @@ function lettering(film) {
   const pi = Math.PI,
     tau = 2 * pi;
   const ink = '#1e1e2e',
-    base = '#141421',
     star = '#f9e2af',
     moon = '#e4e9ff',
     pearl = '#fff8dd',
     blue = '#89b4fa',
     mint = '#94e2d5',
-    lavender = '#cba6f7',
-    rose = '#f2cdcd';
+    lavender = '#cba6f7';
   const cx = vertical ? 360 : 270,
     cy = vertical ? 264 : 353;
   const glow = (x, y, r, col, op = 1) => {
@@ -238,14 +236,12 @@ function lettering(film) {
     cx,
     cy,
     ink,
-    base,
     star,
     moon,
     pearl,
     blue,
     mint,
     lavender,
-    rose,
     tau,
   };
 }
