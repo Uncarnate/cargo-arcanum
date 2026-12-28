@@ -275,6 +275,18 @@ def check_poster(page):
             svg.querySelectorAll('[data-trace]').length === 2 &&
             svg.querySelector('.poster').textContent.includes('clock::dial');
     }""")
+    # Firefox snapshots a synchronous print before new <use> elements paint.
+    # All their strokes must already be present when beforeprint returns.
+    assert page.evaluate("""() => {
+        const svg = proof.svg, copies = [...svg.querySelectorAll('use')];
+        const marks = node => node.querySelectorAll('path, circle').length;
+        const expected = copies.reduce((n, copy) =>
+            n + marks(svg.getElementById(copy.href.baseVal.slice(1))), marks(svg));
+        window.dispatchEvent(new Event('beforeprint'));
+        const complete = copies.length && !plate.querySelector('use') && marks(plate) === expected;
+        window.dispatchEvent(new Event('afterprint'));
+        return complete;
+    }""")
     if page.context.browser.browser_type.name == "chromium":
         for paper in ("A4", "Letter"):
             pdf = page.pdf(format=paper, prefer_css_page_size=True)
@@ -285,6 +297,7 @@ def check_poster(page):
     svg = ElementTree.parse(download.value.path()).getroot()
     assert (svg.get("width"), svg.get("height")) == ("2160", "3055")
     assert svg.find(".//*[@class='poster']") is not None
+    assert svg.find(".//{*}use") is not None
     assert svg.find(".//{*}image") is None
     assert page.evaluate("[bookmark(), history.length]") == before
     page.keyboard.press("Escape")

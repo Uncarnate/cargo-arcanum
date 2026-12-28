@@ -4270,6 +4270,15 @@ function printSheet(svg) {
   const box = svg.viewBox.baseVal;
   code.textContent = '@page { size: ' + (box.width > box.height ? 'landscape' : 'portrait') + ' }';
   plate.replaceChildren(code, svg);
+  // Firefox can snapshot the page before a newly inserted <use> has
+  // painted its sector. The print shortcut cannot wait for another frame.
+  // Expand the rotated groups on the print plate only.
+  for (const use of svg.querySelectorAll('use')) {
+    const sector = reference(use).cloneNode(true);
+    sector.removeAttribute('id');
+    sector.setAttribute('transform', use.getAttribute('transform'));
+    use.replaceWith(sector);
+  }
 }
 
 // The browser's own print command runs synchronously. Keep the current
