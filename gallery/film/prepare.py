@@ -30,7 +30,7 @@ def prepare(projects, short):
 
     manifest = checkout("cargo-semver-checks", SEMVER)
     if not short:
-        draw("bevy", "--workspace", "--manifest-path", checkout("bevy", BEVY))
+        draw("bevy", "--workspace", "--tests", "--manifest-path", checkout("bevy", BEVY))
     draw("orbits", "gallery/orbits/orbits.rs")
     draw("arcanum")
     draw("cargo-semver-checks", "--manifest-path", manifest)

@@ -84,18 +84,19 @@ def previews(browser, width):
     frame = stage(browser, width, portrait=False, short=True, preview=True)
     fps = 24
     pictures = [picture(frame, i / fps + 3.08) for i in range(8 * fps)]
-    pictures[0].save(BUILD / "follow-a-call-still.webp", quality=94, method=6)
+    pictures[0].save(BUILD / "follow-a-call-still.webp", quality=98, method=6)
     times = [round(i * 1000 / fps) for i in range(len(pictures) + 1)]
+    # Coarser WebP frame differences leave a dim trail where the star was,
+    # especially visible when the loop returns to its first frame.
     pictures[0].save(
         BUILD / "follow-a-call.webp",
         save_all=True,
         append_images=pictures[1:],
         duration=[b - a for a, b in pairwise(times)],
         loop=0,
-        quality=88,
+        quality=98,
         method=5,
         minimize_size=True,
-        allow_mixed=True,
     )
 
 
@@ -108,13 +109,19 @@ def movie(frame, size, portrait, short):
         w, h = h, w
     draft = size == "draft"
     fps = 24 if draft else 60
-    quality = {"draft": 25, "web": 24, "hd": 16, "4k": 16}[size]
+    quality = {"draft": 25, "web": 25, "hd": 16, "4k": 16}[size]
     film = "follow-a-call" if short else "arcanum-tour"
     name = film + ("-portrait" if portrait else "")
     title = "Arcanum · Follow a Call" if short else "Arcanum · A Rust workspace tour"
     score = "thread.m4a" if short else "tour.m4a"
     dest = BUILD / (name + ("" if size == "web" else "-" + size) + ".mp4")
     temp = dest.with_suffix(".part.mp4")
+    # Chromium supplies RGB stills. Tag the converted frames as well as
+    # choosing the conversion matrix so players agree on the night sky.
+    filters = (
+        f"scale={w}:{h}:out_color_matrix=bt709:flags=lanczos+accurate_rnd,"
+        "format=yuv420p,setsar=1,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709"
+    )
     # fmt: off
     command = [
         "ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps),
@@ -122,9 +129,8 @@ def movie(frame, size, portrait, short):
         "-i", SRC.parent / f"{film}.en.vtt", "-i", SRC.parent / f"{film}.fr-CA.vtt",
         "-map", "0:v", "-map", "1:a", "-map", "2:s", "-map", "3:s",
         "-map_metadata", "-1", "-metadata", "title=" + title, "-filter_threads", "2",
-        "-vf", f"scale={w}:{h}:out_color_matrix=bt709:flags=lanczos+accurate_rnd,format=yuv420p,setsar=1",
+        "-vf", filters,
         "-c:v", "libx264", "-crf", str(quality), "-preset", "veryfast" if draft else "fast",
-        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-c:a", "copy", "-c:s", "mov_text",
         "-metadata:s:s:0", "language=eng", "-metadata:s:s:0", "handler_name=English",
         "-metadata:s:s:1", "language=fra", "-metadata:s:s:1", "handler_name=Français (Canada)",

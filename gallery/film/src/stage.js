@@ -112,14 +112,14 @@ async function stageThread(scene) {
     };
     return { path, m, length: n * m.a, pos };
   }
-  const wire = [
-    line.leads.find((g) => g.ring === bin),
-    line,
-    line.leads.find((g) => g.ring === lib),
-  ].map(readEdge);
+  // A small crate can put main directly on its rim. Larger ones split
+  // the thread into one piece per level, loaded in no particular order.
+  const pieces = (name) =>
+    (line.leads || [])
+      .filter((lead) => name.startsWith(lead.ring.label + '::'))
+      .sort((a, b) => a.ring.label.length - b.ring.label.length);
+  const wire = [...pieces(names[0]).reverse(), line, ...pieces(names[1])].map(readEdge);
   const len = wire.reduce((a, s) => a + s.length, 0);
-  const firstLen = wire[0].length,
-    lastLen = firstLen + wire[1].length;
   function along(dist) {
     for (const seg of wire) {
       if (dist <= seg.length) return seg.pos(clamp(dist / seg.length));
@@ -127,6 +127,19 @@ async function stageThread(scene) {
     }
     return wire.at(-1).pos(1);
   }
+  // Locate both flashes on the actual path, even without a break at the rim.
+  function crossing(ring, inside, outside) {
+    const { a, e, f } = ring.position;
+    while (Math.abs(outside - inside) > 0.001) {
+      const mid = (inside + outside) / 2;
+      const [x, y] = along(mid);
+      if (Math.hypot(x - e, y - f) < ring.radius * a) inside = mid;
+      else outside = mid;
+    }
+    return inside;
+  }
+  const firstLen = crossing(bin, 0, len),
+    lastLen = crossing(lib, len, 0);
   pin(line);
   return { ...scene, ends, sigils, lib, bin, wire, len, firstLen, lastLen, along };
 }

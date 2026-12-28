@@ -1,15 +1,15 @@
 # cargo-arcanum
 
-Turn Rust source into a spell circle. Follow the calls between modules, print a function in black ink, or make a wallpaper from your favourite crate.
+Turn Rust source into a spell circle. Zoom into a module, follow a call across crates, or print your favourite part of the map as a wall poster.
 
-<a href="gallery/film/follow-a-call.mp4?raw=true">
+<a href="gallery/film/arcanum-tour.mp4?raw=true">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="gallery/film/follow-a-call.webp">
-    <img src="gallery/film/follow-a-call-still.webp" alt="Follow a Rust call in cargo-semver-checks. A gold star traces the thread from main in the binary to SemverQuery::all_queries in the library.">
+    <img src="gallery/film/follow-a-call-still.webp" alt="Watch the Arcanum tour. A gold star follows the thread from main to SemverQuery::all_queries in cargo-semver-checks.">
   </picture>
 </a>
 
-[Full film with sound (24 seconds, MP4)](gallery/film/follow-a-call.mp4?raw=true) · [Why two calls in `main` share one thread](#cargo-semver-checks)
+[Watch the tour with sound (48 seconds, MP4)](gallery/film/arcanum-tour.mp4?raw=true) · [Captions and film source](gallery/film/)
 
 ## Try it
 
@@ -47,7 +47,8 @@ To explore the example on the left without installing anything, run `cargo run -
 
 | What to draw | Command |
 | --- | --- |
-| A whole project | `cargo arcanum` |
+| A project without its tests | `cargo arcanum` |
+| The same project with unit and integration tests | `cargo arcanum --tests -o with-tests.html` |
 | A standalone source file | `cargo arcanum gallery/clock/clock.rs -o clock.html` |
 | Available item paths | `cargo arcanum --list` |
 | The modules and calls inside `art` | `cargo arcanum --item art -o art.html` |
@@ -60,11 +61,11 @@ Projects and modules open as constellations. An individual function or type open
 
 | [Inside the library](gallery/projects/cargo-semver-checks-lib.webp) | [Calls around `SemverQuery::all_queries`](gallery/projects/cargo-semver-checks-all-queries.webp) |
 | --- | --- |
-| [![Eleven modules inside the cargo-semver-checks library](gallery/projects/cargo-semver-checks-lib.webp)](gallery/projects/cargo-semver-checks-lib.webp) | [![A thread from main at the top left leads to all_queries on the right](gallery/projects/cargo-semver-checks-all-queries.webp)](gallery/projects/cargo-semver-checks-all-queries.webp) |
+| [![Eleven circles inside the cargo-semver-checks library](gallery/projects/cargo-semver-checks-lib.webp)](gallery/projects/cargo-semver-checks-lib.webp) | [![A thread from main at the top left leads to all_queries in the centre](gallery/projects/cargo-semver-checks-all-queries.webp)](gallery/projects/cargo-semver-checks-all-queries.webp) |
 
 Why does the thread from `main` to `all_queries` say **×2**? In [cargo-semver-checks](https://github.com/obi1kenobi/cargo-semver-checks/tree/f7714a1c3ebfc1ba3e72af7515158df2fcaa8eff), [`--list`](https://github.com/obi1kenobi/cargo-semver-checks/blob/f7714a1c3ebfc1ba3e72af7515158df2fcaa8eff/src/main.rs#L94-L99) loads the lints to list them all. [`--explain`](https://github.com/obi1kenobi/cargo-semver-checks/blob/f7714a1c3ebfc1ba3e72af7515158df2fcaa8eff/src/main.rs#L126-L131) loads them to look up one ID. Both paths call the [same library function](https://github.com/obi1kenobi/cargo-semver-checks/blob/f7714a1c3ebfc1ba3e72af7515158df2fcaa8eff/src/query.rs#L173-L191), so two call sites share one curve.
 
-To follow the film’s route, [draw the package](gallery/projects/README.md#make-the-interactive-files) at that revision. Press `/`, search for `cargo_semver_checks_bin::main` and press Enter twice. Expand **Calls (13)** and choose **Trace** beside `all_queries ×2`. Browser Back returns to the list. The travelling star is part of the film.
+To follow the route in [Follow a Call (24 seconds, MP4)](gallery/film/follow-a-call.mp4?raw=true), [draw the package](gallery/projects/README.md#make-the-interactive-files) at that revision. Press `/`, search for `cargo_semver_checks_bin::main` and press Enter twice. Expand **Calls (13)** and choose **Trace** beside `all_queries ×2`. Browser Back returns to the list. The travelling star is part of the film.
 
 For the close-up on the right, run this command in the same checkout.
 
@@ -78,9 +79,9 @@ cargo arcanum --view calls --item SemverQuery::all_queries -o all-queries.html
 | --- | --- | --- |
 | [![The Bevy workspace](gallery/projects/bevy.webp)](gallery/projects/bevy.webp) | [![The rust-analyzer workspace](gallery/projects/rust-analyzer.webp)](gallery/projects/rust-analyzer.webp) | [![The ripgrep workspace](gallery/projects/ripgrep.webp)](gallery/projects/ripgrep.webp) |
 
-Run `cargo arcanum --workspace -o workspace.html`. Each workspace member gets a hexagon. Inside a package with several targets, each library and binary gets its own hexagon. Modules are round. A thread between packages means Arcanum resolved a call across that boundary. A dependency declaration alone draws no thread.
+Run `cargo arcanum --workspace -o workspace.html`. Each workspace member gets a hexagon. Zoom into a package with several targets to see a smaller hexagon for each target. Modules are round. A thread between packages means Arcanum resolved a call across that boundary. A dependency declaration alone draws no thread.
 
-The [project gallery](gallery/projects) follows a call in each project and links the drawings to the Rust source.
+To reproduce the tour’s view of [Bevy](gallery/projects/README.md#bevy), run `cargo arcanum --workspace --tests`. Including tests brings the caller count for `World::new` from 6 to 748 at the revision in the gallery.
 
 ### Inside a constellation
 
@@ -176,21 +177,28 @@ Open **Print & export** to preview a drawing without moving the map. Choose what
 
 **SVG** starts with the viewer’s palette and the file’s background setting. Enable **Fill background** for an opaque image. A standalone SVG includes the font and shows a fixed level of detail. Use the HTML file to explore the nested circles.
 
-**For a wall poster**, select a module or crate, then open **Print & export**. **Print / PDF** starts on **Poster · A series** for a single circle. The circle gets its own border, with the internal calls intact and the neighbouring circles and their wires left off the sheet. Choose **Fit selection** to bring the surroundings back.
+### Print a wall poster
+
+[![A framed ink print of the orrery above a desk with a brass model and a vase](gallery/film/orrery-poster.webp)](gallery/film/orrery-ink.svg?raw=true)
+
+[Download the orrery from the film (SVG)](gallery/film/orrery-ink.svg?raw=true) or make one from your own code.
+
+Select a module or crate and open **Print & export**. For one circle, **Print / PDF** starts on **Poster · A series**. The circle gets its own border, with the internal calls intact and the neighbouring circles and their wires left off the sheet. Choose **Fit selection** to bring the surroundings back.
 
 For a function on the map, choose **Poster** to put its signature beneath the enclosing circle. A star just outside the rim points to its spoke.
 
-You can also choose **Poster** for the whole drawing or download it as an SVG to print at a larger size. Square, poster and wallpaper use the proportions of `--canvas`. Changing the frame leaves your view untouched.
+Try it with the [interactive orrery](gallery/orbits/arcanum.html?raw=true). Select its rim and keep **Ink** for black on white, or try **Mocha** for the night sky. The same SVG scales from an A4 proof to an A2 poster. You can also choose **Poster** for the whole drawing. Changing the frame leaves your view untouched.
 
 ## What the reader sees
 
-- With no file, Arcanum reads the default Cargo workspace members. `--workspace` includes all members, `-p NAME` selects one package, and `--manifest-path PATH` points to a particular `Cargo.toml`. Library and binary targets participate. Separate example, test, benchmark and build-script targets are skipped.
+- With no file, Arcanum reads the libraries and binaries of the default Cargo workspace members. `--workspace` includes all members, `-p NAME` selects one package, and `--manifest-path PATH` points to a particular `Cargo.toml`. Examples, benchmarks and build scripts are skipped.
+- By default, Arcanum skips functions marked `#[test]` or `#[tokio::test]` and code that requires [`cfg(test)`](https://doc.rust-lang.org/reference/conditional-compilation.html#test). It keeps ordinary modules named `tests` and alternatives like `#[cfg(any(test, feature = "mock"))]`. Pass `--tests` to include test code in a file or project. In Cargo projects this also adds [integration test targets](https://doc.rust-lang.org/cargo/reference/cargo-targets.html#integration-tests) with a `_test` suffix.
 - With several packages selected, the title comes from the root package or, for a virtual workspace, the directory containing the workspace manifest. A named re-export can lead directly to another selected crate. Packages outside the selection have no hexagons.
 - A file with a single named non-module item opens directly on that item. With several items, the whole file becomes the subject.
 - `--list` prints paths. `--item` accepts a full path, a name, or a unique suffix such as `art::glyph::glyph`. For identical paths, `@1` and `@2` distinguish declarations in source order.
 - Cargo supplies crate roots through [`cargo metadata --no-deps`](https://doc.rust-lang.org/cargo/commands/cargo-metadata.html). From there, [rust-analyzer’s syntax crate](https://docs.rs/ra_ap_syntax/) reads inline and file modules, including literal `#[path]` overrides. Arcanum does not build the subject project.
 
-The graph is a **source-level approximation**. It follows explicit paths, imports, some re-exports, `Self`, `self` and simple receivers with a visible type. It skips macro expansion, type checking and conditional compilation. Both sides of a `cfg` choice can appear. Inferred receivers, indirect calls, shadowing and ambiguous names can lead to missing or incorrect links. A missing conventional module produces a warning. The output contains identifiers, so inspect it before sharing private work.
+The graph is a **source-level approximation**. It follows explicit paths, imports, some re-exports, `Self`, `self` and simple receivers with a visible type. Arcanum skips macro expansion and type checking. It leaves feature and platform choices open, so both sides of a `cfg` choice can appear. Inferred receivers, indirect calls, shadowing and ambiguous names can lead to missing or incorrect links. A missing conventional module produces a warning. The output contains identifiers, so inspect it before sharing private work.
 
 ## License and credits
 

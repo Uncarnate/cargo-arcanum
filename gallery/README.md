@@ -20,3 +20,5 @@ cargo arcanum parser.rs
 ```
 
 For larger maps, [explore four Cargo projects](projects/). The [SVG previews](previews/) are the still drawings used in the [reader’s guide](../README.md#read-the-map).
+
+The [film project](film/) includes both movies, the scripts to rebuild them and [the printable orrery](film/orrery-ink.svg?raw=true) from the last shot of the tour.

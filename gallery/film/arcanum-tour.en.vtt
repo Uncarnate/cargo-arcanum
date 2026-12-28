@@ -23,8 +23,8 @@ The map zooms in on its sigil.
 Choose Show traces.
 
 00:00:19.950 --> 00:00:23.850
-Threads from 748 callers light up
-across the workspace.
+With --tests, threads from 748 callers
+light up across the workspace.
 
 00:00:24.050 --> 00:00:27.790
 In cargo-semver-checks,
@@ -50,5 +50,5 @@ The same circle hangs on a wall,
 framed beside a brass orrery.
 
 00:00:43.460 --> 00:00:47.940
-Run cargo arcanum for one offline HTML file.
-[The last notes fade]
+A spell scroll for your code.
+cargo arcanum [The last notes fade]

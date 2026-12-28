@@ -23,8 +23,8 @@ La carte se rapproche de son symbole.
 Choisissez Show traces.
 
 00:00:19.950 --> 00:00:23.850
-Les fils des 748 fonctions appelantes
-s’illuminent sur la carte.
+Avec --tests, les fils de 748 fonctions
+appelantes s’illuminent sur la carte.
 
 00:00:24.050 --> 00:00:27.790
 Dans cargo-semver-checks, une étoile
@@ -50,5 +50,5 @@ L’affiche encadrée est au mur,
 à côté d’un planétaire en laiton.
 
 00:00:43.460 --> 00:00:47.940
-cargo arcanum crée un fichier HTML
-à consulter hors ligne. [La musique s’éteint]
+Un parchemin magique pour votre code.
+cargo arcanum [La musique s’éteint]

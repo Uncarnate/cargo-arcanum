@@ -121,8 +121,9 @@ async function workspace(scene, art, card) {
       emblem(t, sigil, star, -122, 38);
       label('Show traces', -16, 65, star);
       label('World::new', 50, 27, mint, { code: true });
-      separator(100);
-      label(incoming.length + ' callers', 155, 43, moon);
+      separator(94);
+      label(incoming.length + ' callers', 144, 43, moon);
+      label('with --tests', 191, 23, mint, { code: true });
     });
   };
 }

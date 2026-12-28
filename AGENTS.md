@@ -7,6 +7,7 @@ Arcanum draws Rust source as SVG and as a single offline HTML file. Start with [
 - `src/source/` reads Rust and Cargo inputs, resolves calls and groups the graph. Counts are estimates from source. Several call sites between the same two functions share one thread.
 - `src/art/` lays out and draws the map, call chart and syntax seal. `src/svg/` handles lettering. Keep a function’s sigil and colour consistent across scales.
 - `src/viewer.rs` assembles the HTML, drawing, indexes and JavaScript. The viewer keeps one map in place as the reader zooms. Preserve offline use, vector print and SVG download.
+- [`gallery/film/`](gallery/film/) holds the editable tour and short film. The [rebuild guide](gallery/film/README.md) covers the pinned projects, camera shots, captions, scores and the poster on the wall.
 
 Prefer small changes to the shared code over another rendering mode. Reproduce problems with a small Rust example before reaching for a whole workspace. Only check in generated HTML for the small public examples in [the gallery](gallery/). Keep private source, paths, screenshots and drawings out of Git.
 
