@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.480
+[Célesta et cordes pincées]
+Un projet Rust prend la forme d’une carte du ciel.
+
+00:00:03.640 --> 00:00:08.160
+On s’approche de main(), la fonction appelante
+du programme cargo-semver-checks.
+
+00:00:08.360 --> 00:00:11.390
+Dans main(), --list et --explain
+appellent la même fonction.
+
+00:00:11.500 --> 00:00:14.550
+Une étoile suit le fil qui relie
+les deux hexagones.
+
+00:00:14.720 --> 00:00:19.080
+[Une note cristalline]
+SemverQuery::all_queries() charge les règles.
+
+00:00:19.230 --> 00:00:23.980
+Tracez votre carte avec Arcanum.
+cargo arcanum -o map.html

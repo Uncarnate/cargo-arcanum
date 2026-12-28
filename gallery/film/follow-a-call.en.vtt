@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.480
+[Celesta and plucked strings]
+A Rust project appears as a star map.
+
+00:00:03.640 --> 00:00:08.160
+We zoom into main(), the caller
+in the cargo-semver-checks binary.
+
+00:00:08.360 --> 00:00:11.390
+In main(), --list and --explain
+call the same library function.
+
+00:00:11.500 --> 00:00:14.550
+A star follows their shared thread
+across the two hexagons.
+
+00:00:14.720 --> 00:00:19.080
+[A bright chime]
+SemverQuery::all_queries() loads the lints.
+
+00:00:19.230 --> 00:00:23.980
+Draw your own map with Arcanum.
+cargo arcanum -o map.html
