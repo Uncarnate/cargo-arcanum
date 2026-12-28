@@ -38,7 +38,7 @@ function windowCopy({view, width, height, isolate}, ink) {
         (source.ring === isolate && /^(in|out) /.test(source.dataset.port)))) return;
     if (source.wave?.ring && unit > 1 && !visibleSpoke(source.wave.ring, source.wave, width, height)) return;
     if (source.detail !== undefined) {
-      const readable = readableName(source, unit);
+      const readable = source.em * unit >= 11;
       if (!readable || source.ring?.compact) {
         const bar = source.cloneNode(false);
         bar.removeAttribute('display');

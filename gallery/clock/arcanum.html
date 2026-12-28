@@ -3321,9 +3321,9 @@ function reference(el) {
 
 // Straight runs keep shaping and kerning. All textPaths in the drawing
 // are centred circular baselines. A lower arc has the opposite sweep.
-function inscription(ctx, el, size) {
+function inscription(ctx, el, size, opacity) {
   ctx.save();
-  if (el.fade != null) ctx.globalAlpha *= el.fade;
+  ctx.globalAlpha *= opacity * (el.fade ?? 1);
   ctx.fillStyle = tint(el.getAttribute('fill'));
   const font = size / 100;
   ctx.scale(font, font);
@@ -3363,21 +3363,23 @@ function spokeLabel(wave) {
   return wave.label;
 }
 
-const readableName = (wave, scale) => wave.em * scale >= 11;
-
 function spoke(ctx, wave, scale) {
-  wave.readable = readableName(wave, scale);
-  if (!wave.readable) {
-    const alpha = ctx.globalAlpha;
-    ctx.globalAlpha = alpha * .82;
+  // A whole circle of names can become legible in the same frame. Fade
+  // the strokes a little ahead of the letters so they don't obscure them.
+  const size = wave.em * scale, alpha = ctx.globalAlpha;
+  if (size < 11) {
+    ctx.globalAlpha = alpha * .82 * zoomFade((11 - size) / 4);
     stroke(ctx, wave);
     ctx.globalAlpha = alpha;
-    if (wave.diameter * scale < 4) return;
   }
-  paintGroup(ctx, spokeLabel(wave), scale, wave.readable);
+  const badge = zoomFade((wave.diameter * scale - 4) / 3);
+  if (!badge) return;
+  ctx.globalAlpha = alpha * badge;
+  paintGroup(ctx, spokeLabel(wave), scale, zoomFade((size - 8) / 4));
+  ctx.globalAlpha = alpha;
 }
 
-function paintGroup(ctx, group, scale, text = true) {
+function paintGroup(ctx, group, scale, text = 1) {
   const children = group.disk?.compact ? group.disk.summary : (group.elements ??= [...group.children]);
   for (const el of children) {
     switch (el.localName) {
@@ -3388,7 +3390,7 @@ function paintGroup(ctx, group, scale, text = true) {
         break;
       case 'text':
         if (text && !el.omit) {
-          inscription(ctx, el, el.preferred || +el.getAttribute('font-size'));
+          inscription(ctx, el, el.preferred || +el.getAttribute('font-size'), text);
         }
         break;
       case 'g':
@@ -4648,7 +4650,7 @@ function windowCopy({view, width, height, isolate}, ink) {
         (source.ring === isolate && /^(in|out) /.test(source.dataset.port)))) return;
     if (source.wave?.ring && unit > 1 && !visibleSpoke(source.wave.ring, source.wave, width, height)) return;
     if (source.detail !== undefined) {
-      const readable = readableName(source, unit);
+      const readable = source.em * unit >= 11;
       if (!readable || source.ring?.compact) {
         const bar = source.cloneNode(false);
         bar.removeAttribute('display');

@@ -1023,10 +1023,25 @@ def check_dense_map(page, path):
     page.mouse.move(15, 15)
     wait_lit(page, "[data-trace]", 3)
     page.get_by_role("button", name="Zoom to function").click()
+    # Watch one actual spoke change from a stroke to a name. Drawing it
+    # on the way back out must restore the same opacity, even inside a fade.
     assert page.evaluate("""() => {
         const {ring, wave} = activeTrace;
-        return wave.readable && wave.label.querySelector('text') &&
-            wave.em * ring.screen.a >= 15;
+        if (!wave.label.querySelector('text') || wave.em * ring.screen.a < 15) return false;
+        const ctx = context(document.createElement('canvas'));
+        ctx.globalAlpha = .5;
+        let bar, name;
+        ctx.stroke = path => { if (path === pen(wave)) bar = ctx.globalAlpha; };
+        ctx.fillText = () => { name = ctx.globalAlpha; };
+        function sample(size) {
+            bar = name = 0;
+            spoke(ctx, wave, size / wave.em);
+            return [bar, name];
+        }
+        const [a, b, c, back] = [7, 10, 13, 10].map(sample);
+        return a[0] > b[0] && b[0] > c[0] && !c[0] &&
+            !a[1] && a[1] < b[1] && b[1] < c[1] && c[1] === .5 &&
+            b[0] === back[0] && b[1] === back[1] && ctx.globalAlpha === .5;
     }""")
     page.mouse.move(390, 370)
     page.mouse.down()
