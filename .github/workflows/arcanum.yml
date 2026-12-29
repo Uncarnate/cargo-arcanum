@@ -1,0 +1,32 @@
+name: Arcanum
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: arcanum
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Draw this crate
+        run: cargo run --locked -- --background -o arcanum.svg
+
+      - name: Publish to the arcanum branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan arcanum
+          git add arcanum.svg
+          git commit -m "Draw $GITHUB_SHA"
+          git push --force origin arcanum
