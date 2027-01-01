@@ -1,0 +1,48 @@
+name: Publish to crates.io
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'Uncarnate/cargo-arcanum' &&
+      github.event.repository.visibility == 'public' &&
+      !github.event.release.prerelease &&
+      github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up stable Rust
+        run: rustup toolchain install stable --profile minimal --default --no-self-update
+      - name: Check the tag against Cargo.toml
+        run: bash .github/check-tag.sh
+
+      # crates.io can only trust a workflow after the crate exists.
+      - name: Publish the first version with the temporary environment secret
+        if: github.ref_name == 'v0.1.0'
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          : "${CARGO_REGISTRY_TOKEN:?Set CARGO_REGISTRY_TOKEN in the crates-io environment.}"
+          cargo publish --locked --registry crates-io
+
+      - name: Request a short-lived crates.io token
+        if: github.ref_name != 'v0.1.0'
+        id: auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+      - name: Publish with Trusted Publishing
+        if: github.ref_name != 'v0.1.0'
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish --locked --registry crates-io

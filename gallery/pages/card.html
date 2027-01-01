@@ -1,0 +1,13 @@
+      <li id="{name}" class="{kind}">
+        <a href="{name}.html" class="drawing">
+          <div class="preview"><img src="{preview}.webp" loading="lazy" alt=""></div>
+          <h3>{title} <svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+        </a>
+        <p>{hint}</p>
+        <div class="links">
+          <a href="{source}" aria-label="Rust source for {title}">
+            <svg aria-hidden="true"><use href="#code"/></svg>Source</a>
+          <a href="{name}.html" download="{download}" aria-label="Download {title} as HTML">
+            <svg aria-hidden="true"><use href="#download"/></svg>HTML <small>{size}</small></a>
+        </div>
+      </li>

@@ -1,0 +1,40 @@
+name: GitHub release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    if: ${{ !github.event.deleted }}
+    uses: ./.github/workflows/ci.yml
+
+  draft:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the tag against Cargo.toml
+        run: bash .github/check-tag.sh
+      - name: Create a draft release from the annotated tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$GITHUB_REF_NAME
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "$tag moved while checks were running."
+            exit 0
+          fi
+          if ! gh release view "$tag" --json tagName > /dev/null; then
+            gh release create "$tag" --verify-tag --draft \
+              --title "Arcanum $tag" --notes-from-tag
+          fi

@@ -1,0 +1,40 @@
+<a id="gallery-link" href="./#MAP_ID" aria-label="Back to the gallery" title="Back to the gallery">
+  <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none"
+    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 10H3m6-6-6 6 6 6"/>
+  </svg>
+  <span>Gallery</span>
+</a>
+<style id="gallery-style">
+  #gallery-link {
+    display: flex; align-items: center; gap: 6px; justify-content: center; flex: none;
+    min-width: 40px; min-height: 40px; font: 500 14px system-ui;
+    color: var(--accent); text-decoration: none; margin-right: 12px;
+  }
+  #gallery-link:hover { text-decoration: underline }
+  @media (max-width: 740px) {
+    header { padding-inline: 8px }
+    #gallery-link { margin: 0 }
+  }
+  @media (max-width: 560px) {
+    #print span { display: none }
+    h1 { gap: 4px }
+  }
+  @media (max-width: 350px), (max-width: 640px) and (orientation: landscape) {
+    #gallery-link span { display: none }
+  }
+</style>
+<script>
+  if (location.protocol === 'file:') {
+    document.getElementById('gallery-link').remove();
+    document.getElementById('gallery-style').remove();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('loading-map').remove();
+    if (location.protocol === 'file:') return;
+    const guide = document.createElement('a');
+    guide.href = 'guide.html#inside-a-constellation';
+    guide.textContent = 'Illustrated reader’s guide';
+    document.querySelector('#guide small').prepend(guide, ' · ');
+  });
+</script>

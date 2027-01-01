@@ -1,0 +1,57 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.840
+[Celesta and plucked strings]
+Arcanum maps Bevy’s crates.
+
+00:00:02.900 --> 00:00:07.000
+Zoom into the bevy_ecs hexagon,
+then into its world module.
+
+00:00:07.080 --> 00:00:10.800
+Press / to find World::new.
+The map zooms in on its sigil.
+
+00:00:10.900 --> 00:00:13.100
+Choose Zoom to traces.
+
+00:00:13.160 --> 00:00:15.930
+With --tests, 748 callers light up.
+
+00:00:16.050 --> 00:00:19.790
+[The strings swell]
+A star follows a call from main().
+
+00:00:19.850 --> 00:00:23.930
+It crosses into the library
+and reaches SemverQuery::all_queries().
+
+00:00:24.050 --> 00:00:26.080
+On lights(), choose Show signature.
+
+00:00:26.140 --> 00:00:28.930
+Dashes lead to the parameter types
+Lighthouse and Buoy.
+
+00:00:29.020 --> 00:00:31.280
+Select the scalloped Beacon trait.
+
+00:00:31.350 --> 00:00:33.940
+Gold dots mark the two types
+that implement it.
+
+00:00:34.060 --> 00:00:37.720
+On the orrery, gold ticks mark
+the public method velocity.
+
+00:00:37.800 --> 00:00:40.600
+Choose Print &amp; export, then Poster.
+Switch to Ink.
+
+00:00:40.640 --> 00:00:43.380
+The framed print hangs beside
+a brass orrery.
+
+00:00:43.460 --> 00:00:47.940
+A spell scroll for your code.
+cargo arcanum [The last notes fade]

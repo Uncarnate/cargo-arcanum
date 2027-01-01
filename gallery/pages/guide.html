@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reader’s guide · Arcanum</title>
+  <meta name="description" content="Learn to read Arcanum’s Rust maps. Trace a call between clock hands, compare types and traits, and print your own spell circle.">
+  <link rel="icon" href="sigil.svg">
+  <link rel="preload" href="Almendra-Italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+  <a href="#read-the-map" class="skip">Skip to the guide</a>
+  <header>
+    <a href="./" class="brand"><img src="sigil.svg" alt="" width="42" height="42">Arcanum</a>
+    <nav aria-label="Main">
+      <a href="./#gallery">Gallery</a>
+      <a href="guide.html" aria-current="page"><span>Reader’s</span> guide</a>
+      <a href="https://github.com/Uncarnate/cargo-arcanum">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="lesson" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Reader’s <em>guide</em></h1>
+        <p>Both hands of a clock call the same function to turn time into an angle. Follow the hour hand from the dot to the arrow.</p>
+        <div class="actions">
+          <button hidden id="trace" aria-controls="dial" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="4" cy="17" r="2" fill="currentColor"/><path d="M6 17C14 17 9 6 20 6M16 2l4 4-4 4"/></svg>
+            Trace hour → angle
+          </button>
+          <a href="clock.html#module=dial">Open Clock <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <div id="dial">
+        <img src="illustrations/dial.webp" fetchpriority="high" alt="Two threads meet at angle. One starts at hour and one at minute.">
+        <img src="illustrations/hour-angle.webp" alt="The highlighted thread starts at hour inside hands and crosses the rim to angle in dial." hidden>
+        <span class="caller" aria-hidden="true">Caller <code>hour</code></span>
+        <span class="callee" aria-hidden="true">Callee <code>angle</code></span>
+      </div>
+    </section>
+
+    <div class="book">
+      <nav aria-label="Contents" class="index">
+        <details open>
+          <summary>On this page</summary>
+          <!-- contents -->
+        </details>
+      </nav>
+      <!-- guide -->
+    </div>
+  </main>
+  <footer>
+    <img src="sigil.svg" width="32" height="32" alt="">
+    <a href="./#gallery">Explore the gallery</a>
+    <a href="https://github.com/Uncarnate/cargo-arcanum/blob/main/GUIDE.md">Markdown</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <script>
+    const trace = document.querySelector('#trace');
+    const [whole, call] = document.querySelectorAll('#dial img');
+    trace.hidden = false;
+    trace.onclick = () => {
+      whole.hidden = !whole.hidden;
+      call.hidden = !whole.hidden;
+      trace.setAttribute('aria-pressed', whole.hidden);
+    };
+
+    const index = document.querySelector('.index details');
+    const menu = index.parentElement;
+    const compact = matchMedia('(max-width: 840px)');
+    const resize = () => { index.open = !compact.matches };
+    compact.addEventListener('change', resize);
+    resize();
+    index.addEventListener('toggle', () => {
+      if (!index.open) return;
+      if (compact.matches) index.scrollIntoView({block: 'start'});
+      else markSection();
+    });
+    const links = [...index.querySelectorAll('a')];
+    const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+    let current;
+    function markSection() {
+      const limit = compact.matches ? 90 : 48;
+      const i = sections.findLastIndex(heading => heading.getBoundingClientRect().top <= limit);
+      const link = links[Math.max(0, i)];
+      if (link !== current) {
+        current?.removeAttribute('aria-current');
+        current = link;
+        current.setAttribute('aria-current', 'location');
+      }
+      // The same link may be clipped after resizing or reopening the list.
+      // Move only the menu so the article stays under the reader's eyes.
+      if (compact.matches || !index.open) return;
+      const y = link.offsetTop - menu.scrollTop;
+      if (y < 0 || y + link.offsetHeight > menu.clientHeight) {
+        menu.scrollTop = link.offsetTop - menu.clientHeight / 2;
+      }
+    }
+    index.addEventListener('click', e => {
+      if (compact.matches && e.target.closest('a')) index.open = false;
+    });
+    index.addEventListener('keydown', e => {
+      if (compact.matches && e.key === 'Escape') {
+        index.open = false;
+        index.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('scroll', markSection, {passive: true});
+    window.addEventListener('resize', markSection);
+    markSection();
+  </script>
+</body>
+</html>

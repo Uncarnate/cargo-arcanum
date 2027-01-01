@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.840
+[Célesta et cordes pincées]
+Arcanum cartographie Bevy.
+
+00:00:02.900 --> 00:00:07.000
+Zoomez sur l’hexagone bevy_ecs,
+puis sur son module world.
+
+00:00:07.080 --> 00:00:10.800
+Tapez / pour chercher World::new.
+La carte se rapproche de son symbole.
+
+00:00:10.900 --> 00:00:13.100
+Choisissez Zoom to traces.
+
+00:00:13.160 --> 00:00:15.930
+Avec --tests, 748 fonctions appelantes
+s’illuminent.
+
+00:00:16.050 --> 00:00:19.790
+[Les cordes prennent de l’ampleur]
+Une étoile suit un appel de main().
+
+00:00:19.850 --> 00:00:23.930
+Elle entre dans la bibliothèque
+et rejoint SemverQuery::all_queries().
+
+00:00:24.050 --> 00:00:26.080
+Sur lights(), activez Show signature.
+
+00:00:26.140 --> 00:00:28.930
+Les tirets mènent aux types
+Lighthouse et Buoy.
+
+00:00:29.020 --> 00:00:31.280
+Sélectionnez Beacon, le trait
+au bord festonné.
+
+00:00:31.350 --> 00:00:33.940
+Les points dorés marquent
+ses deux implémentations.
+
+00:00:34.060 --> 00:00:37.720
+Sur le planétaire, les graduations
+marquent la méthode publique velocity.
+
+00:00:37.800 --> 00:00:40.600
+Choisissez Print &amp; export, puis Poster.
+Passez à Ink.
+
+00:00:40.640 --> 00:00:43.380
+L’affiche est encadrée à côté
+d’un planétaire en laiton.
+
+00:00:43.460 --> 00:00:47.940
+Un parchemin magique pour votre code.
+cargo arcanum [La musique s’éteint]

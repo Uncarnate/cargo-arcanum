@@ -1,0 +1,149 @@
+[
+  {
+    "name": "bevy",
+    "title": "Bevy",
+    "hint": "Find <code>World::new</code> or <a href=\"bevy-with-tests.html\">include tests</a> ({tests_size}) to see the callers from the film.",
+    "project": {
+      "owner": "bevyengine",
+      "revision": "257d66e43afe776153eedb680bbf9171cd712f27",
+      "module": "bevy_ecs"
+    }
+  },
+  {
+    "name": "orbits",
+    "title": "Orrery",
+    "hint": "Open <a href=\"orbits.html#type=orrery::Orbit\"><code>Orbit</code></a>. Compare the gold ticks above <code>velocity</code> with the plain rim above its private helper <code>rate</code>."
+  },
+  {
+    "name": "rust-analyzer",
+    "title": "rust-analyzer",
+    "hint": "Step inside <code>syntax</code>, the crate Arcanum uses to read Rust source.",
+    "project": {
+      "owner": "rust-lang",
+      "revision": "28ea28964d5e8630bceedf6edb1bc86b325add4a",
+      "module": "syntax"
+    }
+  },
+  {
+    "name": "beacons",
+    "title": "Harbour lights",
+    "hint": "Find <code>lights()</code> in the <a href=\"beacons.html#module=harbour\">harbour</a> and choose Show signature. Both types implement <code>Beacon</code>."
+  },
+  {
+    "name": "clock",
+    "title": "Clock",
+    "hint": "Open the <a href=\"clock.html#module=dial\">dial</a>. The hour and minute hands both call <code>angle</code>."
+  },
+  {
+    "name": "ripgrep",
+    "title": "ripgrep",
+    "hint": "Trace <code>matcher_rust</code> from the command line into the regex engine.",
+    "project": {
+      "owner": "BurntSushi",
+      "revision": "496a9db8afade4e21334133af92fabff15f7cf4e",
+      "module": "rg"
+    }
+  },
+  {
+    "name": "rover",
+    "title": "Mars rover",
+    "hint": "Which move checks for rocks? Follow the thread from <code>mission</code> to <code>terrain</code>."
+  },
+  {
+    "name": "arcanum",
+    "title": "Arcanum",
+    "hint": "Explore this tool’s own source. Find the sigils between the modules in <a href=\"arcanum.html#module=art\"><code>art</code></a>."
+  },
+  {
+    "name": "snowflake",
+    "title": "Koch snowflake",
+    "hint": "Find <code>edge</code>. Why do its four recursive calls share a single loop?"
+  },
+  {
+    "name": "cargo-semver-checks",
+    "title": "cargo-semver-checks",
+    "hint": "Follow the thread from <code>main</code> in the binary to <code>all_queries</code> in the library.",
+    "project": {
+      "owner": "obi1kenobi",
+      "revision": "f7714a1c3ebfc1ba3e72af7515158df2fcaa8eff",
+      "module": "cargo_semver_checks",
+      "package": true
+    }
+  },
+  {
+    "name": "uemulator",
+    "title": "uemulator",
+    "hint": "How does a frame reach the screen? Follow <code>Presenter::poll</code> from the <a href=\"uemulator.html#module=uemulator_cli\">CLI</a> into the renderer.",
+    "project": {
+      "owner": "edera-dev",
+      "revision": "d1840f72abce301aa1b34b6997b2e9e5e6a106cd",
+      "module": "uemulator_cli"
+    }
+  },
+  {
+    "name": "simd-json",
+    "title": "simd-json",
+    "hint": "Find <code>Deserializer::from_slice</code> in <a href=\"simd-json.html#module=lib.rs\">lib.rs</a>. Which two versions of <code>to_value</code> call it?",
+    "project": {
+      "owner": "simd-lite",
+      "revision": "00a71f6a931f7f365c23d7fc8d1f84ad693304d3",
+      "module": "lib.rs"
+    }
+  },
+  {
+    "name": "hyperfine",
+    "title": "hyperfine",
+    "hint": "In the <a href=\"hyperfine.html#module=benchmark\">benchmark module</a>, why does <code>validate_measurement</code> have one caller and two call sites?",
+    "project": {
+      "owner": "sharkdp",
+      "revision": "c5161524980522320c7d3425e714cc0965a869a5",
+      "module": "benchmark"
+    }
+  },
+  {
+    "name": "fish-shell",
+    "title": "fish",
+    "hint": "How does fish complete a name after <code>$</code>? Find <code>complete_variable</code> in the <a href=\"fish-shell.html#module=fish::fish::complete\">completion module</a>.",
+    "project": {
+      "owner": "fish-shell",
+      "revision": "f3a384229114c3802675fef4cdfe99013ddece04",
+      "module": "fish::fish::complete"
+    }
+  },
+  {
+    "name": "atuin",
+    "title": "Atuin",
+    "hint": "What shows up in an empty history search? Trace <code>SearchState::recent</code> into <a href=\"atuin.html#module=atuin_client\">the database client</a>.",
+    "project": {
+      "owner": "atuinsh",
+      "revision": "633f54663d3b5ad2484b43b9b51c3bab2a7f568a",
+      "module": "atuin_client"
+    }
+  },
+  {
+    "name": "zola",
+    "title": "Zola",
+    "hint": "Follow <code>State::end_heading</code> to see how a <a href=\"zola.html#module=markdown::markdown\">Markdown heading</a> gets a unique ID.",
+    "project": {
+      "owner": "getzola",
+      "revision": "9e243b4e303ef706175d7a9bb1310710d7eca2d3",
+      "module": "markdown::markdown"
+    }
+  },
+  {
+    "name": "rose",
+    "title": "Rose window",
+    "hint": "The <a href=\"window.svg\">finished window</a> has twelve petals. Why is there only one call site for <code>petal</code>?"
+  },
+  {
+    "name": "resvg",
+    "title": "resvg",
+    "hint": "Open the <a href=\"resvg.html#module=resvg::path\">path renderer</a>. Why does <code>render</code> have two call sites each for <code>fill_path</code> and <code>stroke_path</code>?",
+    "project": {
+      "owner": "linebender",
+      "revision": "b923c756ac3fbbbac9d456a1485bdd8158438b7f",
+      "module": "resvg::path",
+      "package": true
+    }
+  }
+]

@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stable:
+    name: Stable Rust, gallery and viewer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up stable Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --default --no-self-update
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Run Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Run tests including the viewer in Chrome
+        run: cargo test --locked
+      - name: Verify the crates.io package without uploading
+        run: cargo publish --dry-run --locked --registry crates-io
+      - name: Check the gallery is up to date
+        run: |
+          ./gallery/render.sh
+          changes=$(git status --porcelain -- gallery)
+          if [[ -n "$changes" ]]; then
+            echo "$changes"
+            echo "::error::Run ./gallery/render.sh and commit the updated gallery."
+            exit 1
+          fi
+
+  msrv:
+    name: Minimum Rust (1.98.0) and Firefox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.98.0 --profile minimal --no-self-update
+      - name: Run tests including the viewer in Firefox
+        env:
+          ARCANUM_BROWSER: firefox
+        run: cargo +1.98.0 test --locked
